@@ -3,20 +3,19 @@ using UnityEngine.InputSystem;
 
 namespace Ustten
 {
-    /// Joscelin: sekiz yöne yürür, Shift ile sessiz yürür, kutu iter ve çeker, karanlıkta durunca gizlenir.
+    /// Joscelin: sekiz yöne yürür, kutu iter ve çeker, Q ile gölgeye dalar.
     public class Hero : MonoBehaviour
     {
-        public float runSpeed = 4.6f, sneakSpeed = 2.2f;
-        public float hideTime = 0.5f;
+        public float runSpeed = 4.6f;
         public SpriteRenderer view;
 
-        [System.NonSerialized] public bool hasHandle, hasIronKey;
+        [System.NonSerialized] public bool hasHandle, hasIronKey, hasBronzeKey, hasSilverKey, hasClapper;
         [System.NonSerialized] public int memories;
         [System.NonSerialized] public Vector2Int checkpoint;
         public readonly int[] clues = new int[4]; // clues[sıra] = sembol + 1, 0 = bulunmadı
 
         // Girdi. external açıkken klavye okunmaz (test için).
-        [System.NonSerialized] public bool external, sneak, hold;
+        [System.NonSerialized] public bool external, hold;
         [System.NonSerialized] public Vector2 move;
         bool use, dive;
         public void PressUse() { use = true; }
@@ -24,15 +23,15 @@ namespace Ustten
 
         public Vector2 Pos { get; private set; }
         public Vector2Int Facing { get; private set; }
-        public bool Hidden { get; private set; }
-        /// Gölgenin içinde yüzüyor (yalnız sahnede Ink varsa).
+        /// Gölgenin içinde yüzüyor: görülmez, yakalanmaz, ses çıkarmaz.
         public bool Diving { get; private set; }
         public Thing Target { get; private set; }
 
         const float HalfW = 0.28f, HalfH = 0.2f;
-        float pushTime, stillTime, stepAt, walk;
+        float pushTime, trailAt, stepAt, walk;
         Vector2 slideFrom, slideTo;
         float slide = 1f;
+        bool facesLeft;
         Level L { get { return Level.I; } }
 
         void Awake()
@@ -44,13 +43,16 @@ namespace Ustten
 
         void Start()
         {
+            Level.Stand(transform);
             var s = Level.Draw("Golge", Art.Shadow, Pos, -60, transform);
             s.transform.localPosition = new Vector3(0f, 0.02f, 0f);
+            CastShadow.Add(view);
+            Show(false);
         }
 
         public void LearnClue(int symbol, int notches) { clues[notches - 1] = symbol + 1; }
 
-        public void Teleport(Vector2Int c) { Pos = c; slide = 1f; Hidden = Diving = false; stillTime = 0f; Show(false); }
+        public void Teleport(Vector2Int c) { Pos = c; slide = 1f; Diving = false; Show(false); }
 
         /// Gövdesi bu kareye değiyor mu?
         public bool Touches(Vector2Int c) { return Mathf.Abs(Pos.x - c.x) < 0.5f + HalfW && Mathf.Abs(Pos.y - c.y) < 0.5f + HalfH; }
@@ -63,7 +65,6 @@ namespace Ustten
             {
                 move.x = (k.dKey.isPressed || k.rightArrowKey.isPressed ? 1 : 0) - (k.aKey.isPressed || k.leftArrowKey.isPressed ? 1 : 0);
                 move.y = (k.wKey.isPressed || k.upArrowKey.isPressed ? 1 : 0) - (k.sKey.isPressed || k.downArrowKey.isPressed ? 1 : 0);
-                sneak = k.leftShiftKey.isPressed || k.rightShiftKey.isPressed;
                 hold = k.eKey.isPressed;
                 if (k.eKey.wasPressedThisFrame) use = true;
                 if (k.qKey.wasPressedThisFrame) dive = true;
@@ -79,7 +80,7 @@ namespace Ustten
                 return;
             }
 
-            if (Ink.I != null) UpdateDive();
+            UpdateDive();
             dive = false;
             if (Diving) { Swim(dt); return; }
 
@@ -95,7 +96,7 @@ namespace Ustten
             if (v.sqrMagnitude > 0.01f)
                 Facing = Mathf.Abs(v.x) >= Mathf.Abs(v.y) ? new Vector2Int(v.x > 0 ? 1 : -1, 0) : new Vector2Int(0, v.y > 0 ? 1 : -1);
             char ground = L.Ground(Level.Cell(Pos));
-            float speed = (sneak ? sneakSpeed : runSpeed) * (ground == ',' ? 0.7f : ground == '~' ? 0.65f : 1f);
+            float speed = runSpeed * (ground == ',' ? 0.7f : ground == '~' ? 0.65f : 1f);
             Vector2 before = Pos;
             MoveAxis(new Vector2(v.x * speed * dt, 0f));
             MoveAxis(new Vector2(0f, v.y * speed * dt));
@@ -106,12 +107,12 @@ namespace Ustten
             Steps(ground, moved);
             if (L.IsCheckpoint(Level.Cell(Pos))) checkpoint = Level.Cell(Pos);
 
-            stillTime = v.sqrMagnitude < 0.01f ? stillTime + dt : 0f;
-            Hidden = Ink.I == null && stillTime > 0f && !L.IsLit(Pos) && (Hidden || (stillTime >= hideTime && !Guard.AnyoneSees()));
             Show(moved);
         }
 
         // --- Gölgeye dalma ---
+        void LateUpdate() { Ses.Golge(Diving && Time.timeScale > 0f, Ink.I != null ? Mathf.Clamp01(Ink.I.Breath / Ink.I.breathTime) : 1f); }
+
         void UpdateDive()
         {
             if (Diving && Ink.I.Breath <= 0f)
@@ -134,8 +135,8 @@ namespace Ustten
             else if (dive)
             {
                 if (Ink.I.Breath < Ink.I.minBreath) Game.I.Say("Nefesin dolmadı, biraz bekle.");
-                else if (Ink.I.Dark(Pos) || SnapToDark()) { Diving = Hidden = true; Ses.Cal("golge_dal"); }
-                else Game.I.Say("Burada gölge yok. Mor gölgenin üstüne gel.");
+                else if (Ink.I.Dark(Pos) || SnapToDark()) { Diving = true; Splash(); Ses.Cal("golge_dal"); }
+                else Game.I.Say("Burada gölge yok. Koyu gölgenin üstüne gel.");
             }
         }
 
@@ -156,8 +157,10 @@ namespace Ustten
 
         void Surface()
         {
-            Diving = Hidden = false;
-            stillTime = 0f;
+            Ses.Cal("golge_cik");
+            Diving = false;
+            Splash();
+            if (L.boss != null) L.boss.Strike(Pos);
             var c = Level.Cell(Pos);
             if (!L.Solid(c)) return;
             // Parmaklığın altında kaldıysa en yakın boş kareye çıkar
@@ -173,6 +176,14 @@ namespace Ustten
             Pos = best;
         }
 
+        // Dalarken ve çıkarken sıçrayan gölge damlaları
+        void Splash()
+        {
+            Fx.Burst(Pos, 22, new Color(0.45f, 0.3f, 0.9f), 3.2f, 0.24f, 0.45f, 0.8f);
+            Fx.Play(Diving ? Fx.Sound.Dive : Fx.Sound.Surface, 0.35f);
+            CameraRig.Shake(0.08f);
+        }
+
         void Swim(float dt)
         {
             Target = null;
@@ -182,6 +193,7 @@ namespace Ustten
             {
                 Facing = Mathf.Abs(v.x) >= Mathf.Abs(v.y) ? new Vector2Int(v.x > 0 ? 1 : -1, 0) : new Vector2Int(0, v.y > 0 ? 1 : -1);
                 // Uzun adım ince gölgeyi atlamasın; ışığa çarpınca kenar boyunca kay
+                if (Time.time > trailAt) { trailAt = Time.time + 0.03f; Fx.Add(Pos + Random.insideUnitCircle * 0.2f, -v * 0.6f, new Color(0.7f, 0.55f, 1f, 0.8f), 0.2f, 0.4f); }
                 int n = Mathf.CeilToInt(Ink.I.swimSpeed * dt / 0.08f);
                 float step = Ink.I.swimSpeed * dt / n;
                 for (int i = 0; i < n; i++)
@@ -207,10 +219,13 @@ namespace Ustten
             for (int i = 0; i < 4; i++)
             {
                 var c = Level.Cell(p + new Vector2((i & 1) == 0 ? -HalfW : HalfW, i < 2 ? -HalfH : HalfH));
-                if (L.Solid(c) && !(Diving && L.At(c) is Gate) && !Touches(c)) return false;
+                if (L.Solid(c) && !(Diving && Under(c)) && !Touches(c)) return false;
             }
             return true;
         }
+
+        // Parmaklığın altından yüzülür, boss kapısının altından yüzülmez
+        bool Under(Vector2Int c) { var g = L.At(c) as Gate; return g != null && g.group != 8; }
 
         void MoveAxis(Vector2 d)
         {
@@ -260,12 +275,13 @@ namespace Ustten
             slide = 0f;
         }
 
+        /// Ayağının kaldırdığı toz. Adımlar ses çıkarmaz.
         void Steps(char ground, bool moved)
         {
             if (!moved || Time.time < stepAt) return;
-            stepAt = Time.time + (sneak ? 0.45f : 0.28f);
-            if (ground == ',' && (Hikaye.I == null || !Hikaye.I.Sessiz(Pos))) Ses.Cal("adim_saman", sneak ? 0.3f : 0.6f);
-            Noise.Emit(Pos, Noise.Radius(ground, sneak), ground);
+            stepAt = Time.time + 0.28f;
+            var dust = ground == '~' ? new Color(0.6f, 0.8f, 1f, 0.7f) : ground == ';' ? new Color(0.8f, 0.45f, 0.3f, 0.8f) : new Color(0.65f, 0.58f, 0.48f, 0.4f);
+            for (int i = 0; i < 3; i++) Fx.Add(Pos + Random.insideUnitCircle * 0.15f, new Vector2(Random.Range(-0.6f, 0.6f), Random.Range(0.2f, 0.7f)), dust, 0.13f, 0.35f);
         }
 
         Thing FindTarget()
@@ -287,11 +303,15 @@ namespace Ustten
         {
             transform.position = Pos;
             view.sortingOrder = Level.Order(Pos.y - 0.1f);
-            walk = moving ? walk + Time.deltaTime * (sneak ? 5f : 9f) : 0f;
+            walk = moving ? walk + Time.deltaTime * 9f : 0f;
             int step = moving ? (int)walk % 2 + 1 : 0;
-            view.sprite = Art.Hero(Facing.y > 0 ? 1 : Facing.x != 0 ? 2 : 0, step);
-            view.flipX = Facing.x < 0;
-            view.color = Hidden ? new Color(0.55f, 0.65f, 1f, 0.65f) : L.IsLit(Pos) ? Color.white : new Color(0.75f, 0.8f, 1f);
+            if (Facing.x != 0) facesLeft = Facing.x < 0;
+            var drawn = moving ? Art.Frame("mahkum_kos", 6, Time.time, 11f)
+                : Art.Frame("mahkum_bekle", 4, Time.time, 4f);
+            view.sprite = drawn != null ? drawn : Art.Hero(Facing.y > 0 ? 1 : Facing.x != 0 ? 2 : 0, step);
+            view.flipX = drawn != null ? facesLeft : Facing.x < 0;
+            Level.Breathe(transform, moving, 0f);
+            view.color = L.IsLit(Pos) ? Color.white : new Color(0.75f, 0.8f, 1f);
         }
     }
 }

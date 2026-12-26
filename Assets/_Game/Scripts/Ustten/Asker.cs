@@ -62,6 +62,7 @@ namespace Ustten
         {
             var r = Level.Draw("Sus asker", Art.Guard(0, 0), at, Level.Order(at.y - 0.1f), ust);
             Level.Draw("Golge", Art.Shadow, at, -60, r.transform);
+            CastShadow.Add(r);
             var a = r.gameObject.AddComponent<SusAsker>();
             a.view = r;
             a.yol = new[] { at };
@@ -88,6 +89,7 @@ namespace Ustten
             int kare = yuruyor ? (int)adim % 2 + 1 : 0;
             bool yan = Mathf.Abs(bak.x) >= Mathf.Abs(bak.y);
             view.flipX = bak.x < 0f && yan;
+            Level.Breathe(transform, yuruyor, p.x * 3.1f + p.y);
             Sprite s = null;
             if (oturan) { int f = (int)(Time.time * 1.1f + p.x * 0.37f) % 2; s = Bolum.I.Cizim("asker_otur" + f, Bolum.I.Cizim("gardiyan_kart" + f)); }
             else if (cizim != null) s = Bolum.I.Cizim(cizim + "_" + kare);

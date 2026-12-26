@@ -52,7 +52,7 @@ namespace Ustten
         {
             Oku();
             if (string.IsNullOrEmpty(Game.I.titleText))
-                Game.I.titleText = "Harput Kalesi'nin zindanı, gece.\nBelek Gazi'nin atlıları dönüş yolunda. Onlar varmadan kaç.\n\nYürü: WASD veya oklar     Sessiz yürü: Shift\nE: al, konuş, kapı aç, meşale söndür\nQ: mor gölgenin içine dal, görünmez ol\nKutu: üstüne yürü, it     E basılı tut, geri çek\n\nKoşarsan ve kırık çömleğe basarsan duyulursun. Saman sessizdir.\n\nBaşla: Space veya Enter";
+                Game.I.titleText = "Harput Kalesi'nin zindanı, gece.\nBelek Gazi'nin atlıları dönüş yolunda. Onlar varmadan kaç.\n\nYürü: WASD veya oklar\nE: al, konuş, kapı aç, meşale söndür\nQ: koyu gölgenin içine dal\nKutu: üstüne yürü, it     E basılı tut, geri çek\n\nBaşla: Space veya Enter";
             L.hero.external = true;
             L.hero.move = Vector2.zero;
             sahne = StartCoroutine(Acilis());

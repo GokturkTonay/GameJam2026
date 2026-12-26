@@ -8,7 +8,128 @@ namespace Ustten
     public static class Art
     {
         static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
-        static readonly Vector2 Mid = new Vector2(0.5f, 0.5f);
+        public static readonly Vector2 Mid = new Vector2(0.5f, 0.5f);
+
+        static Dictionary<string, Sprite> set;
+
+        /// Ekibin dilimlenmiş çizimlerinden (UsttenSet) adıyla sprite bulur. Yoksa null.
+        public static Sprite Named(string name)
+        {
+            if (set == null)
+            {
+                set = new Dictionary<string, Sprite>();
+                var list = Resources.Load<ArtSet>("UsttenSet");
+                if (list != null) foreach (var s in list.sprites) if (s != null) set[s.name] = s;
+            }
+            Sprite found;
+            return set.TryGetValue(name, out found) ? found : null;
+        }
+
+        /// Canlandırma karesi: ad_0, ad_1... time saniye, fps saniyedeki kare.
+        public static Sprite Frame(string name, int count, float time, float fps) { return Named(name + "_" + (int)(time * fps) % count); }
+
+        static int Mod(int a, int b) { return (a % b + b) % b; }
+        public static Sprite StoneAt(Vector2Int c) { return Named("zemin_" + Mod(-c.y, 4) + "_" + Mod(c.x, 8)); }
+        /// Zemin görünüşü: 't' toprak, 'k' toprak ve saman, 's' saman, 'm' mavi taş (iç mekân), 'b' burç taşı, boş ise taş.
+        public static Sprite GroundAt(char look, Vector2Int c)
+        {
+            if (look == '\0') return StoneAt(c);
+            if (look == 'm') return Named("zemin_mavi_tas_" + Mod(-c.y, 8) + "_" + Mod(c.x, 8)) ?? StoneAt(c);
+            if (look == 'b') return Named("sur_zemin_" + Mod(-c.y, 8) + "_" + Mod(c.x, 8)) ?? StoneAt(c);
+            return Named((look == 't' ? "zemin_toprak_" : look == 'k' ? "zemin_karisik_" : "zemin_saman_") + Mod(-c.y, 8) + "_" + Mod(c.x, 8)) ?? StoneAt(c);
+        }
+        /// Çizimden bir parça keser (piksel, sol alttan). Yoksa null.
+        public static Sprite Piece(string name, int x, int y, int w, int h, Vector2 pivot)
+        {
+            string key = name + ":" + x + "," + y + ":" + w + "x" + h;
+            Sprite s;
+            if (cache.TryGetValue(key, out s) && s != null) return s;
+            var from = Named(name);
+            if (from == null) return null;
+            s = Sprite.Create(from.texture, new Rect(from.rect.x + x, from.rect.y + y, w, h), pivot, 16f);
+            cache[key] = s;
+            return s;
+        }
+        /// Taş işlemeli iç duvar, üç kare yüksek. row: 0 alt.
+        public static Sprite InnerWall(int x, int row) { return Piece("ic_duvar", Mod(x, 6) * 16, row * 16, 16, 16, Mid); }
+        /// Mangalın sapsız alevi.
+        public static Sprite Flame(float time)
+        {
+            string n = "mesale_yanan_" + (int)(time * 8f) % 6;
+            var from = Named(n);
+            if (from == null) return null;
+            int h = Mathf.RoundToInt(from.rect.height), cut = Mathf.RoundToInt(h * 0.42f);
+            return Piece(n, 0, cut, Mathf.RoundToInt(from.rect.width), h - cut, new Vector2(0.5f, 0f));
+        }
+        // --- Malzemeler ---
+        static Material plain, floorMat, tallMat, bodyMat, itemMat, propMat, glowMat, shadeMat;
+        static Material Lit(ref Material m, float floor, float min, float max, float relief)
+        {
+            if (m != null) return m;
+            var s = Resources.Load<Shader>("Golgelendirici/Isikli");
+            if (s == null || !s.isSupported) return Plain;
+            m = new Material(s);
+            m.SetFloat("_Zemin", floor); m.SetFloat("_EnAz", min); m.SetFloat("_EnCok", max); m.SetFloat("_Kabartma", relief);
+            return m;
+        }
+        /// Işıktan etkilenmeyen sade çizim (alev, yazı, çubuk).
+        public static Material Plain
+        {
+            get
+            {
+                if (plain != null) return plain;
+                // Unity'nin sprite'lara kendiliğinden verdiği malzeme
+                var g = new GameObject("Malzeme");
+                plain = g.AddComponent<SpriteRenderer>().sharedMaterial;
+                UnityEngine.Object.Destroy(g);
+                return plain;
+            }
+        }
+        /// Yere serili: üstüne gölge düşer.
+        public static Material FloorMat { get { return Lit(ref floorMat, 1f, 0f, 9f, 1.1f); } }
+        /// Dik duran: duvar ve eşya.
+        public static Material TallMat { get { return Lit(ref tallMat, 0f, 0f, 1.45f, 1.2f); } }
+        /// Karakterler karanlıkta da seçilir.
+        public static Material BodyMat { get { return Lit(ref bodyMat, 0f, 0.72f, 1.02f, 0.4f); } }
+        public static Material ItemMat { get { return Lit(ref itemMat, 0f, 0.95f, 1.1f, 0.4f); } }
+        /// Eşya: duvardan daha az parlar, ahşap ateşin dibinde yanmış görünmez.
+        public static Material PropMat { get { return Lit(ref propMat, 0f, 0.3f, 1.12f, 0.9f); } }
+        /// Havadaki ışık (hale, huzme).
+        public static Material GlowMat { get { if (glowMat == null) { var s = Resources.Load<Shader>("Golgelendirici/Parlak"); glowMat = s != null && s.isSupported ? new Material(s) : Plain; } return glowMat; } }
+
+        /// Karakterlerin yere düşen gölgesi. Desteklenmezse boş döner, gölge çizilmez.
+        public static Material ShadeMat { get { if (shadeMat == null) { var s = Resources.Load<Shader>("Golgelendirici/DusenGolge"); if (s != null && s.isSupported) shadeMat = new Material(s); } return shadeMat; } }
+
+        /// Nöbetçinin görüş alanı. Her nöbetçinin rengi ve yönü ayrı olduğu için malzemesi de ayrıdır.
+        public static Material NewSight()
+        {
+            var s = Resources.Load<Shader>("Golgelendirici/Gorus");
+            return new Material(s != null && s.isSupported ? s : Shader.Find("Sprites/Default"));
+        }
+
+        /// Ateşin çevresindeki yumuşak ışık yuvarlağı.
+        public static Sprite Halo { get { return Make("hale", 96, 96, Mid, (x, y) =>
+        {
+            float d = new Vector2(x - 47.5f, y - 47.5f).magnitude / 48f, a = Mathf.Pow(Mathf.Clamp01(1f - d), 1.7f) * 0.62f + Mathf.Pow(Mathf.Clamp01(1f - d * 3f), 1.5f) * 0.38f;
+            return new Color(1f, 1f, 1f, a);
+        }); } }
+        /// Pencereden inen ay huzmesi: aşağı doğru genişler ve söner. Üstten asılır.
+        public static Sprite Beam { get { return Make("huzme", 48, 64, new Vector2(0.5f, 1f), (x, y) =>
+        {
+            float t = 1f - y / 63f, half = 11f + 12f * t, dx = (x - 23.5f) / half;
+            if (Mathf.Abs(dx) > 1f) return Color.clear;
+            float bars = Mathf.Repeat(dx * 2f, 1f) < 0.16f ? 0.55f : 1f;
+            return new Color(1f, 1f, 1f, Mathf.Clamp01((1f - Mathf.Abs(dx)) * 5f) * bars * Mathf.Lerp(1f, 0.35f, t));
+        }); } }
+        /// Duvarın üstündeki kapak taşı: duvar dokusunun orta sırası. width: 16 tam, 6 köşe parçası.
+        public static Sprite WallCap(int x, int width = 16) { return Piece("duvar_1_0", Mod(x, 8) * 16, 11, width, 10, Mid); }
+        /// Mavi odanın kapak ve kenar taşları.
+        public static Sprite InnerCap(int x, int width = 16) { return Piece("ic_duvar", Mod(x, 6) * 16, 53, width, 10, Mid); }
+        public static Sprite InnerSide(int x) { return Piece("ic_duvar", Mod(x, 6) * 16, 57, 16, 6, Mid); }
+        /// Yan duvarın üst kenarı, 90 derece döndürülerek konur.
+        public static Sprite WallSide(int x) { return Piece("duvar_1_0", Mod(x, 8) * 16, 13, 16, 6, Mid); }
+        /// Yüksek duvarın bir karesi. row: 0 üst, 1 alt.
+        public static Sprite WallAt(int x, int row) { return Named("duvar_" + row + "_" + Mod(x, 8)); }
 
         static Color C(int hex, float a = 1f) { return new Color((hex >> 16 & 255) / 255f, (hex >> 8 & 255) / 255f, (hex & 255) / 255f, a); }
         static float Rnd(int x, int y, int s) { float f = Mathf.Sin(x * 12.99f + y * 78.23f + s * 37.7f) * 43758.55f; return f - Mathf.Floor(f); }
@@ -69,7 +190,7 @@ namespace Ustten
             if (kind == ';') return Make("pot" + v, 16, 16, Mid, (x, y) =>
             {
                 float n = Rnd(x / 3, y / 2, v + 9);
-                return n > 0.72f ? (Rnd(x, y, 1) > 0.5f ? C(0xd8794a) : C(0xb3552f)) : n > 0.66f ? C(0x6e2f1c) : Stone(x, y, v);
+                return n > 0.72f ? (Rnd(x, y, 1) > 0.5f ? C(0xd8794a) : C(0xb3552f)) : n > 0.66f ? C(0x6e2f1c) : Color.clear;
             });
             return Make("stone" + v, 16, 16, Mid, (x, y) => Stone(x, y, v));
         }
@@ -136,7 +257,7 @@ namespace Ustten
         // --- Eşyalar ---
         static readonly Vector2 Base = new Vector2(0.5f, 0.4f);
 
-        public static Sprite Crate { get { return Make("crate", 16, 20, Base, (x, y) =>
+        public static Sprite Crate { get { return Named("kutu") ?? Make("crate", 16, 20, Base, (x, y) =>
         {
             bool edge = x == 0 || x == 15 || y == 0 || y == 19 || y == 12;
             if (edge) return C(0x2c1a10);
@@ -147,20 +268,26 @@ namespace Ustten
 
         public static Sprite Bars(bool open) { return Make((open ? "bars_open" : "bars_closed"), 16, 24, new Vector2(0.5f, 1f / 3f), (x, y) =>
         {
-            if (open) return y < 2 && x % 4 == 1 ? C(0x3a3f50) : Color.clear;
-            if (y == 5 || y == 18) return C(0x6d7488);
             int m = x % 4;
-            return m == 1 ? C(0x9aa2b6) : m == 2 ? C(0x4a5064) : Color.clear;
+            if (open) return y < 2 && (m == 1 || m == 2) ? C(0x3a3f50) : Color.clear;
+            int k = y >= 4 && y <= 7 ? y - 4 : y >= 17 && y <= 20 ? y - 17 : -1; // iki yatay kuşak
+            bool rust = Rnd(x / 2, y / 3, 6) > 0.78f;
+            if (k >= 0) return k == 0 || k == 3 ? C(0x151824) : m == 1 && k == 2 ? C(0xe2eaf2) : k == 2 ? C(rust ? 0x9a5a34 : 0x8d9bb2) : C(rust ? 0x6e3a22 : 0x55627c);
+            if (y == 23) return m == 1 ? C(0xb6c4d6) : Color.clear;
+            return m == 0 ? C(0x151824) : m == 1 ? C(rust ? 0xa5663c : 0xa4b2c8) : m == 2 ? C(rust ? 0x74402a : 0x5e6c86) : C(0x151824, 0.55f);
         }); } 
 
-        public static Sprite DoorClosed { get { return Make("door", 16, 24, new Vector2(0.5f, 1f / 3f), (x, y) =>
+        public static Sprite DoorClosed { get { return Door(false); } }
+        public static Sprite DoorBronze { get { return Door(true); } }
+        static Sprite Door(bool bronze) { return Make(bronze ? "door_bronze" : "door", 16, 24, new Vector2(0.5f, 1f / 3f), (x, y) =>
         {
             if (x == 0 || x == 15 || y == 0 || y == 23) return C(0x1d120c);
             if (y == 5 || y == 17) return C(0x8b93a6);
             float tx = Mathf.Abs(x - 7.5f), ty = y - 9;
-            if (ty >= 0 && ty <= 4 && tx <= (4 - ty) * 0.75f + 0.5f) return C(0xffd45a); // üçgen kilit
+            if (bronze) { float r = new Vector2(tx, y - 11f).magnitude; if (r > 1.6f && r < 3.2f) return C(0xe0a050); } // daire kilit
+            else if (ty >= 0 && ty <= 4 && tx <= (4 - ty) * 0.75f + 0.5f) return C(0xffd45a); // üçgen kilit
             return x % 4 == 0 ? C(0x4d2f1a) : C(0x7a4e2a);
-        }); } }
+        }); }
 
         public static Sprite Torch(bool on, int f) { return Make((on ? "torch_on" + f : "torch_off"), 16, 16, Mid, (x, y) =>
         {
@@ -203,8 +330,44 @@ namespace Ustten
 
         public static Sprite Stairs { get { return Make("stairs", 16, 16, Mid, (x, y) => y % 4 == 3 ? C(0xe8f4ff) : y % 4 == 0 ? C(0x3b3a4a) : Color.Lerp(C(0x5b596c), C(0xa8c4dc), y / 16f)); } }
 
-        public static Sprite IronKey { get { return Rows("key", Mid,
+        public static Sprite Bell(bool clapper) { return Make(clapper ? "bell" : "bell_empty", 16, 24, new Vector2(0.5f, 1f / 3f), (x, y) =>
+        {
+            if (y >= 21) return C(0x4d2f1a);
+            if ((x < 2 || x > 13) && y < 21) return x == 0 || x == 15 ? C(0x2c1a10) : C(0x7a4e2a);
+            float dx = Mathf.Abs(x - 7.5f), half = y > 17 ? 1.5f : y > 9 ? 3.5f : y > 7 ? 5f : -1f;
+            if (dx <= half) return dx > half - 1f ? C(0x6b4a18) : x < 7 ? C(0xe0b050) : C(0xb98a34);
+            if (clapper && y >= 5 && y <= 7 && dx < 1.6f) return C(0x9aa2b6);
+            return Color.clear;
+        }); }
+
+        public static Sprite Clapper { get { return Rows("clapper", Mid,
+            "....kkk.....", "....kgk.....", "....kgk.....", "....kgk.....", "....kgk.....", "...kkgkk....", "..kgllggk...", "..kglgggk...", "..kgggggk...", "...kkkkk...."); } }
+
+        /// Çayda Çıra tabağı: ortasında yanan mum.
+        public static Sprite CandlePlate { get { return Rows("candle_plate", Mid,
+            ".....ff.....", ".....yf.....", ".....yy.....", ".....ww.....", ".....wc.....", ".....wc.....", ".kkkkwckkkk.", "koooyyyyoook", ".kkooooookk.", "...kkkkkk..."); } }
+
+        /// Kürsübaşı: örtülü alçak masa.
+        public static Sprite Kursu { get { return Rows("kursu", Mid,
+            "..kkkkkkkkkkkk..", ".kryrryrryrryrk.", "krrrrrrrrrrrrrrk", "kryrryrryrryrryk", "krrrrrrrrrrrrrrk", "kddddddddddddddk", "kdydydydydydydyk", ".kddddddddddddk.", "..kkkkkkkkkkkk.."); } }
+
+        /// Mangal çanağı: alevi Torch çizer.
+        public static Sprite Brazier { get { return Named("mangal") ?? Rows("mangal", new Vector2(0.5f, 0.3f),
+            "................", ".kkkkkkkkkkkkkk.", "klgglgfffflgglgk", "knggggggggggggnk", ".knnggggggggnnk.", "..kknnnnnnnnkk..", "....kknnnnkk....",
+            ".....kkggkk.....", "......kgnk......", ".....kkgnkk.....", "....kgkgnkgk....", "...kgk.kk.kgk...", "..kkk......kkk.."); } }
+        public static Sprite Lantern { get { return Rows("fener", Mid,
+            "..kkk..", ".k...k.", ".kkkkk.", "kgyyygk", "kyfffyk", "kyfffyk", "kgyyygk", ".kkkkk."); } }
+        public static Sprite Soot { get { return Rows("is_kesesi", Mid,
+            "....kk....", "...kbbk...", "..kobbok..", "...kkkk...", "..knnnnk..", ".knnnnnnk.", "knngnnnnnk", "knnnnnnnnk", ".knnnnnnk.", "..kkkkkk.."); } }
+        public static Sprite Ice { get { return Rows("buz", Mid,
+            "....kkk...", "..kkmmmk..", ".kmmwwmuk.", "kmwwmmuuk.", "kmwmmuuuk.", ".kmmuuuk..", "..kkkkk..."); } }
+        public static Sprite Relief { get { return Rows("kabartma", Mid,
+            ".kkkkkkkkk.", "klllllllllk", "klgnglgnglk", "klgnggnnglk", "klnnnglnglk", "klgnglgnnlk", "klllllllgk.", ".kkkkkkkk.."); } }
+        public static Sprite SilverKey { get { return Named("anahtar_3_sur_0") ?? IronKey; } }
+        public static Sprite IronKey { get { return Named("anahtar_1_zindan_0") ?? Rows("key", Mid,
             ".....kk.....", "....kllk....", "...klkklk...", "..klkkkklk..", "..kllllllk..", "...kkllkk...", "....kllk....", "....kllk....", "....klllk...", "....kllk....", "....klllk...", ".....kkk...."); } }
+
+        public static Sprite BronzeKey { get { return Named("anahtar_2_kale_0") ?? IronKey; } }
 
         public static Sprite Handle { get { return Rows("handle", Mid,
             "..........kkk.", ".........kyyyk", ".........kyyyk", "........kokkk.", ".......kok....", "......kok.....", ".....kok......", "..kkkok.......", ".kgggk........", ".kgggk........", "..kkk........."); } }

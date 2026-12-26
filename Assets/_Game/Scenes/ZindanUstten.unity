@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &54988073
+--- !u!1 &25734079
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,8 +127,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 54988075}
-  - component: {fileID: 54988074}
+  - component: {fileID: 25734081}
+  - component: {fileID: 25734080}
   m_Layer: 0
   m_Name: Oyun
   m_TagString: Untagged
@@ -136,26 +136,27 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &54988074
+--- !u!114 &25734080
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 54988073}
+  m_GameObject: {fileID: 25734079}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5546d088ffde4fb4b94760cfcbc3262e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ustten.Game
-  timeLimit: 480
---- !u!4 &54988075
+  timeLimit: 600
+  titleText: 
+--- !u!4 &25734081
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 54988073}
+  m_GameObject: {fileID: 25734079}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -164,7 +165,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &454225426
+--- !u!1 &1272496700
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -172,10 +173,66 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 454225430}
-  - component: {fileID: 454225429}
-  - component: {fileID: 454225428}
-  - component: {fileID: 454225427}
+  - component: {fileID: 1272496702}
+  - component: {fileID: 1272496701}
+  m_Layer: 0
+  m_Name: Harita
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1272496701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272496700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 613eaeb9f8e20c34bbf7d7355813a00f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ustten.Level
+  map: {fileID: 4900000, guid: 6912ec8f3394184498433dfc6544438f, type: 3}
+  intro: 
+  winTitle: "Zindandan \xE7\u0131kt\u0131n!"
+  nextScene: KaleIci
+  nextTitle: "Kale i\xE7i"
+  darkness: 0.8
+  torchRadius: 5.2
+  darkView: 4
+  hero: {fileID: 0}
+  skyShadow: 2.6
+  moonOpenTime: 5
+  moonCloudTime: 4.5
+--- !u!4 &1272496702
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272496700}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1409279727
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1409279731}
+  - component: {fileID: 1409279730}
+  - component: {fileID: 1409279729}
+  - component: {fileID: 1409279728}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -183,36 +240,37 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &454225427
+--- !u!114 &1409279728
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 454225426}
+  m_GameObject: {fileID: 1409279727}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6888e389c6b27104b8371cecfd7db576, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ustten.CameraRig
   size: 6.2
+  tilt: 0.8
   lookAhead: 0.9
   smooth: 0.18
---- !u!81 &454225428
+--- !u!81 &1409279729
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 454225426}
+  m_GameObject: {fileID: 1409279727}
   m_Enabled: 1
---- !u!20 &454225429
+--- !u!20 &1409279730
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 454225426}
+  m_GameObject: {fileID: 1409279727}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -257,65 +315,16 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &454225430
+--- !u!4 &1409279731
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 454225426}
+  m_GameObject: {fileID: 1409279727}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -10}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1184623471
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1184623473}
-  - component: {fileID: 1184623472}
-  m_Layer: 0
-  m_Name: Harita
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1184623472
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1184623471}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 613eaeb9f8e20c34bbf7d7355813a00f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Ustten.Level
-  map: {fileID: 4900000, guid: 6912ec8f3394184498433dfc6544438f, type: 3}
-  darkness: 0.8
-  torchRadius: 5.2
-  darkView: 4
-  hero: {fileID: 0}
---- !u!4 &1184623473
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1184623471}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -325,6 +334,6 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 54988075}
-  - {fileID: 1184623473}
-  - {fileID: 454225430}
+  - {fileID: 25734081}
+  - {fileID: 1272496702}
+  - {fileID: 1409279731}

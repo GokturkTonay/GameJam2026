@@ -2,24 +2,12 @@ using UnityEngine;
 
 namespace Ustten
 {
-    /// Ses halkası: nöbetçilere haber verir ve ne kadar uzağa duyulduğunu gösterir.
+    /// Eşyanın çıkardığı ses (çan, çark, kapı, kutu): nöbetçilere haber verir ve ne kadar uzağa duyulduğunu gösterir. Adımlar ses çıkarmaz.
     public class Noise : MonoBehaviour
     {
         LineRenderer line;
         float radius, age;
         const float Life = 0.4f;
-
-        /// Tasarım dosyasındaki tablo: sesin kaç kare uzağa duyulduğu.
-        public static float Radius(char ground, bool sneak)
-        {
-            switch (ground)
-            {
-                case ',': return 0f;
-                case '~': return sneak ? 3f : 8f;
-                case ';': return sneak ? 8f : 10f;
-                default: return sneak ? 1f : 4f;
-            }
-        }
 
         public static void Emit(Vector2 pos, float radius, char ground)
         {
@@ -29,14 +17,14 @@ namespace Ustten
             var n = g.AddComponent<Noise>();
             n.radius = radius;
             n.line = g.AddComponent<LineRenderer>();
-            n.line.sharedMaterial = Level.I.hero.view.sharedMaterial;
+            n.line.sharedMaterial = Art.Plain;
             n.line.useWorldSpace = false;
             n.line.loop = true;
             n.line.positionCount = 40;
             n.line.sortingOrder = 5001;
             n.Draw();
             var kind = ground == '~' ? Surface.Kind.Water : ground == ';' ? Surface.Kind.Pottery : Surface.Kind.Stone;
-            if (!Ses.Cal(ground == ';' ? "comlek_kirik" : "adim_tas", Mathf.Clamp01(radius / 8f))) global::Noise.Play(kind, pos, Mathf.Clamp01(radius / 12f));
+            if (ground != ';' || !Ses.Cal("comlek_kirik", Mathf.Clamp01(radius / 8f))) global::Noise.Play(kind, pos, Mathf.Clamp01(radius / 12f));
             foreach (var guard in Level.I.guards) guard.Hear(pos, radius);
         }
 

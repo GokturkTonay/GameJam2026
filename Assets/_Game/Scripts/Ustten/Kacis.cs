@@ -42,7 +42,7 @@ namespace Ustten
         readonly List<SpriteRenderer> akinti = new List<SpriteRenderer>();
         readonly List<KeyValuePair<float, SpriteRenderer>> bitki = new List<KeyValuePair<float, SpriteRenderer>>(); // surun dışındaki ağaçlar
         float odunY, koseYol;
-        readonly List<SpriteRenderer> cayir = new List<SpriteRenderer>();
+        readonly List<SpriteRenderer> cayir = new List<SpriteRenderer>(), yerGolge = new List<SpriteRenderer>();
         Camera cam;
         System.Random zar;
         float yol, zaman, hy, vy, vx, bas, sonraki, bitis, kiyi, ad, geri, sendele, temiz, adim;
@@ -69,12 +69,13 @@ namespace Ustten
             odun = Ciz("odun_bos", 0f, SuY, 540);
             for (int i = 0; i < 3; i++) sur.Add(Ciz("sur", 0f, SurY, -100));
             kose = Ciz("kose", 0f, KoseY, -99);
-            for (int i = 0; i < 3; i++) { mesale.Add(Ciz("mesale_0", 0f, 1.45f, -50)); isik.Add(Ciz("isik", 0f, 3.2f, 500)); }
+            for (int i = 0; i < 3; i++) { mesale.Add(Ciz("mesale_0", 0f, 1.45f, -50)); isik.Add(Ciz("isik", 0f, 2.5f, 500)); }
             kule = Ciz("kule", 0f, 0f, -60);
             for (int i = 0; i < askerX.Length; i++) asker.Add(Ciz(i % 2 == 0 ? "asker_a_dur" : "asker_b_dur", 0f, askerY[i], Sira(askerY[i])));
             for (int i = 0; i < 6; i++) karsi.Add(Ciz(i % 2 == 0 ? "asker_b_dur" : "asker_a_dur", 0f, 20f, 0));
             general = Ciz("general_0", 0f, 0.4f, Sira(0.4f) + 1);
             golge = Level.Draw("Golge", Art.Shadow, new Vector2(HX, 0f), -40, transform);
+            for (int i = 0; i < asker.Count + karsi.Count + 1; i++) yerGolge.Add(Level.Draw("Golge", Art.Shadow, new Vector2(0f, 40f), -41, transform));
             adam = Ciz("dur", HX, 0f, Sira(0f));
             sicrama = Ciz("sicrama_0", 0f, SuY, 600);
             sicrama.enabled = false;
@@ -373,7 +374,7 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); Soyl
                 mesale[i].enabled = isik[i].enabled = var;
                 mesale[i].transform.position = new Vector2(Ekran(d + 15f), 1.45f);
                 mesale[i].sprite = C("mesale_" + (int)(t * 7f + i) % 2);
-                isik[i].transform.position = new Vector2(Ekran(d + 15f), 3.3f);
+                isik[i].transform.position = new Vector2(Ekran(d + 15f), 2.5f);
             }
             kose.enabled = bitis < float.MaxValue;
             kose.transform.position = new Vector2(Ekran(bitis) + 7.5f, KoseY);
@@ -421,7 +422,9 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); Soyl
                 string tur = i % 2 == 0 ? "asker_a_" : "asker_b_";
                 asker[i].sprite = C(tur + (kosuyor ? ((int)(t * 11f + i * 1.7f) % 6).ToString() : "dur"));
                 float x = (Simdi >= Durum.Atlama ? Ekran(koseYol) : HX) - geri - askerX[i];
-                asker[i].transform.position = new Vector2(x, askerY[i] + (Simdi == Durum.Kosu ? Hop(x) : 0f));
+                float hop = Simdi == Durum.Kosu ? Hop(x) : 0f;
+                asker[i].transform.position = new Vector2(x, askerY[i] + hop);
+                YerGolgesi(i, asker[i], x, askerY[i], hop);
             }
             // Dönüşten gelenler
             bool sikisti = Simdi >= Durum.Kose;
@@ -431,11 +434,13 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); Soyl
                 float y0 = -2.7f - i / 3 * 1.3f - i % 3 * 0.25f, y = sikisti ? Mathf.MoveTowards(karsi[i].transform.position.y, y0, 6.5f * dt) : -10f - i * 0.6f; // aşağıdan yukarı koşarlar
                 karsi[i].transform.position = new Vector2(Ekran(bitis) + 5.2f + i % 3 * 1.7f, y);
                 karsi[i].flipX = false;
+                YerGolgesi(asker.Count + i, karsi[i], karsi[i].transform.position.x, y, 0f);
                 karsi[i].sortingOrder = Sira(y);
                 karsi[i].sprite = C((i % 2 == 0 ? "asker_b_" : "asker_a_") + (y < y0 ? ((int)(t * 11f + i * 1.7f) % 6).ToString() : "dur"));
             }
             general.sprite = C("general_" + (int)(t * 2f) % 2);
             general.transform.position = new Vector2(Ekran(-4.4f), 0.4f);
+            YerGolgesi(asker.Count + karsi.Count, general, Ekran(-4.4f), 0.4f, 0f);
 
             // Joscelin
             bool havada = Simdi == Durum.Atlama;
@@ -476,6 +481,14 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); Soyl
             Vector2 h = Simdi >= Durum.Atlama ? new Vector2(0f, -2.6f) : Simdi == Durum.Kose ? new Vector2(0f, -1.9f) : new Vector2(0f, 0.8f);
             float yum = 1f - Mathf.Exp(-4f * dt);
             cam.transform.position = Simdi < Durum.Kose ? new Vector3(h.x, h.y, -10f) : new Vector3(Mathf.Lerp(c.x, h.x, yum), Mathf.Lerp(c.y, h.y, yum), -10f);
+        }
+
+        // Gölge yerde kalır: asker zıplarken küçülür.
+        void YerGolgesi(int i, SpriteRenderer kim, float x, float y, float yukseklik)
+        {
+            yerGolge[i].enabled = kim.enabled;
+            yerGolge[i].transform.position = new Vector2(x, y + 0.03f);
+            yerGolge[i].transform.localScale = Vector3.one * (1f - 0.18f * yukseklik);
         }
 
         // Askerler de yığınların üstünden atlar.

@@ -117,6 +117,7 @@ namespace Ustten
             var c = new Vector2Int(int.Parse(yer[0]), l.H - 1 - int.Parse(yer[1]));
             var m = p[3].Split('|');
             var r = Level.Draw("Hatira " + p[1], Hikaye.Cizim("hatira_" + p[1], Art.Jug), c, Level.Order(c.y), l.transform);
+            Level.Stand(r.transform);
             var t = r.gameObject.AddComponent<HarputHatirasi>();
             t.cell = c;
             t.view = r;
