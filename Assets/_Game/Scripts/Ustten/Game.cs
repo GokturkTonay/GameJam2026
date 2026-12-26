@@ -13,6 +13,9 @@ namespace Ustten
 
         [TextArea(3, 10), Tooltip("Boşsa zindanın açılış yazısı kullanılır")] public string titleText = "";
 
+        /// Hikâyedeki Harput hatırası sayısı: zindanda 4, avluda 1, surlarda 1. Eski zindanda 2.
+        static int HatiraSayisi { get { return Gecis.Hikayede ? 6 : 2; } }
+
         public State Current { get; private set; }
         public float Elapsed { get; private set; }
         public int CaughtCount { get; private set; }
@@ -74,6 +77,9 @@ namespace Ustten
         public void Say(string text) { hint = text; hintUntil = Time.time + 4f; }
         public void Win() { if (Current != State.Playing) return; Set(State.Won); if (Gecis.Hikayede) { Ses.Muzik("muzik_bitis"); Ses.Ortam(null); } }
         public void Memory(string title, string text) { memoryTitle = title; memoryText = text; Set(State.Memory); }
+
+        /// Koşu sahnesinde yakalandı: sayılır ama harita olmadığı için ışınlanma yoktur.
+        public void KosudaYakalandi() { CaughtCount++; Ses.Cal("yakalandin"); }
 
         public void Caught()
         {
@@ -161,7 +167,7 @@ namespace Ustten
             }
             if (Current == State.Leaving) { GUI.depth = -2; Box(new Rect(0, 0, w, Screen.height), new Color(0f, 0f, 0f, leaving)); return; }
             Box(new Rect(0, 0, w, Screen.height), new Color(0.03f, 0.04f, 0.1f, 0.85f));
-            string hatira = (hero != null ? hero.memories : Tasinan.hatira) + "/2";
+            string hatira = (hero != null ? hero.memories : Tasinan.hatira) + "/" + HatiraSayisi;
             string title = "", body = "";
             switch (Current)
             {
@@ -174,8 +180,8 @@ namespace Ustten
                 case State.Paused: title = "Durakladı"; body = "Devam: Esc     " + (Gecis.Hikayede ? "Bölümü baştan başlat: R" : "Baştan başla: R"); break;
                 case State.Won:
                     title = Gecis.Hikayede ? "Harput'tan kaçtın!" : "Zindandan çıktın!";
-                    body = "Süre: " + Mathf.FloorToInt(Elapsed / 60f) + " dk " + Mathf.FloorToInt(Elapsed % 60f) + " sn     Yakalanma: " + CaughtCount + (Gecis.Hikayede ? "" : "     Hatıra: " + hatira);
-                    if (Gecis.Hikayede) body += "\n\nRivayete göre Joscelin, Fırat'ı şişirilmiş tulumlara tutunarak geçti.";
+                    body = "Süre: " + Mathf.FloorToInt(Elapsed / 60f) + " dk " + Mathf.FloorToInt(Elapsed % 60f) + " sn     Yakalanma: " + CaughtCount + "     Harput hatırası: " + hatira;
+                    if (Gecis.Hikayede) body += "\n\nRivayete göre Joscelin, Fırat'ı şişirilmiş tulumlara tutunarak geçti.\nBu oyun gerçek olaylardan esinlenen bir kurgudur. Kaçış 1123'te yaşandı.";
                     body += "\n\nTekrar oyna: R";
                     break;
                 case State.Lost: title = "Belek Gazi kaleye döndü"; body = "Kaçış yolu kapandı.\n\nTekrar dene: R"; break;

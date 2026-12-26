@@ -100,6 +100,7 @@ namespace Ustten
                     case "nokta": nokta[p[1]] = P(p[2]); break;
                     case "yasak": yasak = Alan(p); break;
                     case "sessiz": sessiz = Alan(p); break;
+                    case "hatira": HarputHatirasi.Ekle(raw); break;
                     case "salon": salon = Alan(p); break;
                     case "isik": case "mesale":
                         var ic = Level.Cell(P(p[1]));

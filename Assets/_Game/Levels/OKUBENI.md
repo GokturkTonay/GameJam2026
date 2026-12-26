@@ -42,6 +42,7 @@ Haritada yalnız `#` `.` `,` `J` `E` `c` yeter, gerisi aşağıdaki satırlarla 
 | `//asker Nobet 40,6 sol` | Durup etrafı tarayan asker. Yön: `sag` `sol` `yukari` `asagi`. Yan yana 3-4 tanesi topluluk olur |
 | `//asker Gezen 6,9 6,14 11,14` | Noktalar arasında devriye gezen asker |
 | `//sus Otur 29,12 sag`, `//sus Dur ...`, `//sus Gezen 27,10 27,19` | Süs askerler, oyuncuyla ilgilenmez |
+| `//hatira kursu 3,20 Kürsü \| Yazı` | Harput hatırası. Çizimi `Resources/Hikaye/hatira_kursu`. Sayı değişirse `Game.HatiraSayisi` da değişsin |
 | `//nokta ad 32,13` | Avlu: `kamp` ve `merdiven` (kameranın gösterdiği yerler). Surlar: `kule` (alarmda çıkılan yer) |
 | `//nesne kapi 54,4` | Surlar: kule kapısı. Ayrıca `//nesne anahtar`, kulede `//nesne sandik` ve `//nesne anahtar` |
 

@@ -74,3 +74,8 @@
 //esya tutsak 15,4.3
 //esya tutsak 3,21.3
 //esya tutsak 7,21.5
+//Harput hatıraları. Yazılar BULMACA_PLANI.md'den.
+//hatira testi 22,28 Süt testisi | Efsaneye göre su kıtken Harput Kalesi'nin harcına süt katılmış.
+//hatira muhur 35,12 Taş mühür | Harput Kalesi'nde Urartu döneminden taş mühür bulundu.
+//hatira cira 3,9 Çıra tabağı | Efsaneye göre düğün gecesi ay tutulmuş, tabaklara mumlar dikilmiş: Çayda Çıra.
+//hatira kabartma 29,5 Kabartma parçası | 2016'da Harput'ta, bir kuşatmayı anlatan yaklaşık 4 bin yıllık kabartma bulundu.

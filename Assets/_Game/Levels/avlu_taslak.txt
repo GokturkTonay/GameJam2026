@@ -71,3 +71,7 @@
 //sus Dur 38,12 sag
 //sus Dur 39.5,12 sol
 //sus Dur 29,18 sag
+//hatira kursu 3,20 Kürsü | Harput'ta kış geceleri kürsübaşında toplanılır, sohbet edilir, türkü söylenir.
+//esya cadir 24,11.4 23,11 24,11 25,11
+//esya cadir 24,15.4 23,15 24,15 25,15
+//esya cadir 24,19.4 23,19 24,19 25,19
