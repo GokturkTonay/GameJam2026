@@ -92,7 +92,7 @@ namespace Ustten
                 if (!raw.StartsWith("//")) continue;
                 var p = raw.Substring(2).Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries);
                 if (p.Length == 0) continue;
-                try { Satir(p, ref gok); }
+                try { if (p[0] == "hatira") HarputHatirasi.Ekle(raw); else Satir(p, ref gok); }
                 catch (System.Exception e) { Debug.LogError(L.map.name + ": '" + raw + "' satırı okunamadı: " + e.Message); }
             }
             if (gok == null) return;

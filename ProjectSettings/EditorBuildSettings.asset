@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/_Game/Scenes/Kule.unity
     guid: 8b76c93c50b2c324fb4d906e3ded5bd8
   - enabled: 1
+    path: Assets/_Game/Scenes/Kacis.unity
+    guid: 8217e34f90c682f17e4cba721f3fb04c
+  - enabled: 1
     path: Assets/_Game/Scenes/ZindanUstten.unity
     guid: 1b26b35dcf7c50540909e93366f310af
   - enabled: 1

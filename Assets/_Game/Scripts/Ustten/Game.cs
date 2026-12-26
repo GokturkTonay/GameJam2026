@@ -13,6 +13,9 @@ namespace Ustten
 
         [TextArea(3, 10), Tooltip("Boşsa zindanın açılış yazısı kullanılır")] public string titleText = "";
 
+        /// Hikâyedeki Harput hatırası sayısı: zindanda 4, avluda 1, surlarda 1.
+        const int HatiraSayisi = 6;
+
         public State Current { get; private set; }
         public float Elapsed { get; private set; }
         public int CaughtCount { get; private set; }
@@ -110,9 +113,12 @@ namespace Ustten
             if (Current != State.Playing) return;
             if (Gecis.Hikayede) { Ses.Muzik("muzik_bitis"); Ses.Ortam(null); }
             Fx.Play(Fx.Sound.Key, 0.6f, 0.75f);
-            if (Last && (H == null || !H.external)) Tell(4, () => Set(State.Won)); else Set(State.Won);
+            if (Last && H != null && !H.external) Tell(4, () => Set(State.Won)); else Set(State.Won);
         }
         public void Memory(string title, string text) { Fx.Play(Fx.Sound.Key, 0.5f, 1.2f); memoryTitle = title; memoryText = text; Set(State.Memory); }
+
+        /// Koşu sahnesinde yakalandı: sayılır ama harita olmadığı için ışınlanma yoktur.
+        public void KosudaYakalandi() { CaughtCount++; Ses.Cal("yakalandin"); }
 
         public void Caught()
         {
@@ -288,7 +294,7 @@ namespace Ustten
             if (Current == State.Story) return;
             if (Current == State.Title && Opening) { story.Backdrop(); Box(new Rect(0, 0, w, Screen.height), new Color(0.03f, 0.02f, 0.08f, 0.62f)); }
             else Box(new Rect(0, 0, w, Screen.height), new Color(0.03f, 0.02f, 0.08f, 0.85f));
-            string hatira = (hero != null ? hero.memories : Tasinan.hatira) + (Gecis.Hikayede ? "/2" : "/6");
+            string hatira = (hero != null ? hero.memories : Tasinan.hatira) + "/" + HatiraSayisi;
             string title = "", body = "";
             switch (Current)
             {
@@ -302,6 +308,12 @@ namespace Ustten
                 case State.Won:
                     title = Gecis.Hikayede ? "Harput'tan kaçtın!" : Level.I.winTitle;
                     string stats = "Süre: " + Mathf.FloorToInt(Elapsed / 60f) + ":" + (Mathf.FloorToInt(Elapsed) % 60).ToString("00") + "     Yakalanma: " + CaughtCount + "     Hatıra: " + hatira + "\n\n";
+                    if (Gecis.Hikayede)
+                    {
+                        body = "Süre: " + Mathf.FloorToInt(Elapsed / 60f) + " dk " + Mathf.FloorToInt(Elapsed % 60f) + " sn     Yakalanma: " + CaughtCount + "     Harput hatırası: " + hatira
+                            + "\n\nRivayete göre Joscelin, Fırat'ı şişirilmiş tulumlara tutunarak geçti.\nBu oyun gerçek olaylardan esinlenen bir kurgudur. Kaçış 1123'te yaşandı.\n\nTekrar oyna: R";
+                        break;
+                    }
                     body = Last ? "Joscelin kaleden kaçtı ve yardım aramaya gitti.\nBelek Gazi geri dönüp Harput'u yeniden aldı.\n\n" + stats + "Baştan oyna: R" : stats + "Sıradaki bölge: " + Level.I.nextTitle + "\n\nDevam: Space     Tekrar oyna: R";
                     break;
                 case State.Lost: title = "Belek Gazi kaleye döndü"; body = "Kaçış yolu kapandı.\n\nTekrar dene: R"; break;

@@ -63,3 +63,4 @@
 //yerde su_birikintisi_2 44,8
 //esya ok_ficisi 57,6 57,6
 //esya tas_gulle_yigini 57,10 57,10
+//hatira buz 57,9 Buz parçası | Harput'taki Buzluk Mağarası'nda buz yazın oluşur, kışın erir.
