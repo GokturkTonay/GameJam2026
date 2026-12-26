@@ -23,7 +23,7 @@ namespace Ustten
 
         public static void Emit(Vector2 pos, float radius, char ground)
         {
-            if (radius <= 0f) return;
+            if (radius <= 0f || (Hikaye.I != null && Hikaye.I.Sessiz(pos))) return; // hikâyede orta salon sessizdir
             var g = new GameObject("Ses");
             g.transform.position = pos;
             var n = g.AddComponent<Noise>();

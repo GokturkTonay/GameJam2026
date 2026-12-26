@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/GolgeDeneme.unity
     guid: 706038a11685083438b30ed25aec046a
+  - enabled: 1
+    path: Assets/_Game/Scenes/ZindanHikaye.unity
+    guid: 7609443e05c28e196d889f696833727d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
