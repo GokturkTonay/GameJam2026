@@ -202,7 +202,7 @@ namespace Ustten
             speaker = "Gardiyan";
             line = "Nam nam nam...";
             yield return Yuru(onu);
-            yield return Konus("Gardiyan", "Ooo, uyandın mı Kont? Nam nam... Harput orciği bu, cevizli. İster misin?");
+            yield return Konus("Gardiyan", "Ooo, uyandın mı Kont? Nam nam... Orcik bu, cevizli. İster misin?");
             yield return Konus("Gardiyan", "Şaka şaka, vermem! Nam nam nam. Oh, ne güzelmiş.");
             yield return Konus("Gardiyan", "Dün şatodaydın, bugün farelerle kalıyorsun. Yakıştı sana!");
             yield return Konus("Gardiyan", "Belek Gazi'nin atlıları yolda. Dönünce seninle kendisi ilgilenecek.");

@@ -22,14 +22,16 @@
 //sira ufuk_gece 7.5,2 60
 //sira korkuluk_kuzey 12,4.4 58
 //sira korkuluk_guney 3,12.6 60
-//sira ic_duvar 2.5,4.4 6
+//sira ic_duvar 4.5,4.4 5
 //kapali 2,5 8,11
 //isik 5,7
 //nesne kapi 54,4.45
 //esya merdiven_sarmal_tas 51,6 50,6 51,6 52,6
 //yerde hali_buyuk_kirmizi 4.5,8.5
 //esya masa 4,6 3,6 4,6
-//esya raf 6.5,5 6,5 7,5
+//esya visne_sutun 2,5 2,5
+//esya visne_sutun 7.1,5 7,5
+//esya raf 5.8,5 5,5 6,5
 //esya sedir 5,10.7 3,11 4,11 5,11 6,11
 //nesne anahtar 3,8
 //esya sancak_0 9.6,5.3

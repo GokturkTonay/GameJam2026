@@ -281,6 +281,13 @@ GENERALİN    topluluk    topluluk    topluluk    MERDİVEN     KULE
 - İşe başlamadan pull, küçük parça bitince push. `.meta` dosyaları hep birlikte gitsin.
 - Hikâyeli zindan henüz GitHub'da değil. **İlk iş o pushlanmalı**, avlu kodu onun üstüne kurulacak.
 
+## Sonra ayarlanacak
+
+- **Generalin odası, vişne mermeri:** Elazığ'ın vişne mermeri **sadece kolonlarda** olacak. Zemin, duvar, masa ve diğer eşyalar normal kalacak.
+  - Şu an odada iki kolon var (sol ve sağ üst köşe). Yerleri ve sayısı sonra ayarlanacak.
+  - Çizim: `Assets/_Game/Art/Resources/Hikaye/visne_sutun.png`
+  - Yer: `Assets/_Game/Levels/surlar_taslak.txt` içindeki `//esya visne_sutun` satırları. İlk sayı çifti çizimin yeri, ikincisi geçilmez kare.
+
 ## Sürpriz kural
 
 16:00'da açıklanan kural: ______________________
