@@ -32,8 +32,8 @@ namespace Ustten
         }
 
         /// Döngüler sahne değişince kesilmez, aynı ses istenirse baştan başlamaz. null susturur.
-        public static void Muzik(string ad) { Kur(); Dongu(muzik, ad, ad == "muzik_kacis" ? 0.5f : 0.75f); }
-        public static void Ortam(string ad) { Kur(); Dongu(ortam, ad, 0.9f); }
+        public static void Muzik(string ad) { Kur(); Dongu(muzik, ad, muzikSiddeti = ad == "muzik_kacis" ? 0.5f : 0.75f); }
+        public static void Ortam(string ad) { Kur(); Dongu(ortam, ad, OrtamSiddeti); }
 
         /// Şiddeti sürekli değişen döngü (koşu ayak sesi, kalabalık). Her karede çağrılır, 0 duraklatır.
         public static void Surekli(string ad, float siddet, float ton = 1f)
@@ -50,7 +50,27 @@ namespace Ustten
             s.volume = siddet; s.pitch = ton;
             if (siddet <= 0f) s.Pause(); else if (!s.isPlaying) s.Play();
         }
-        public static void SurekliSus() { foreach (var s in surekli.Values) if (s != null) s.Stop(); }
+        public static void SurekliSus()
+        {
+            foreach (var s in surekli.Values) if (s != null) s.Stop();
+            golge = 0f;
+            if (muzik != null) { muzik.volume = muzikSiddeti; ortam.volume = OrtamSiddeti; }
+        }
+
+        const float OrtamSiddeti = 0.9f;
+        static float muzikSiddeti = 0.75f, golge;
+        /// Gölgenin içindeyken dünya uzaklaşır: müzik ve ortam kısılır, uğultu ve kalp atışı duyulur.
+        /// nefes 1'den 0'a indikçe kalp hızlanır. Her karede çağrılır.
+        public static void Golge(bool icinde, float nefes)
+        {
+            if (!icinde && golge <= 0f) return;
+            Kur();
+            golge = Mathf.MoveTowards(golge, icinde ? 1f : 0f, Time.unscaledDeltaTime / (icinde ? 0.3f : 0.45f));
+            muzik.volume = muzikSiddeti * Mathf.Lerp(1f, 0.22f, golge);
+            ortam.volume = OrtamSiddeti * Mathf.Lerp(1f, 0.15f, golge);
+            Surekli("golge_ici", 0.8f * golge);
+            Surekli("golge_kalp", Mathf.Lerp(0.95f, 0.6f, nefes) * golge, Mathf.Lerp(1.9f, 1f, nefes));
+        }
 
         static void Dongu(AudioSource s, string ad, float siddet)
         {

@@ -112,6 +112,8 @@ namespace Ustten
         }
 
         // --- Gölgeye dalma ---
+        void LateUpdate() { Ses.Golge(Diving && Time.timeScale > 0f, Ink.I != null ? Mathf.Clamp01(Ink.I.Breath / Ink.I.breathTime) : 1f); }
+
         void UpdateDive()
         {
             if (Diving && Ink.I.Breath <= 0f)
@@ -156,6 +158,7 @@ namespace Ustten
 
         void Surface()
         {
+            Ses.Cal("golge_cik");
             Diving = Hidden = false;
             stillTime = 0f;
             var c = Level.Cell(Pos);
