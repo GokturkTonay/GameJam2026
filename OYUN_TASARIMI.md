@@ -106,17 +106,16 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 
 ✅ Farklı zeminler farklı ses çıkarır. Ses, nöbetçiye ulaşırsa nöbetçi sesin geldiği yere bakmaya gelir.
 
-💡 Sesin ulaştığı mesafe (kare):
+✅ Dört zemin var. Sayılar, sesin kaç kare uzağa duyulduğu:
 
-| Zemin | Koşarken | Eğilirken | Nerede |
-|---|---|---|---|
-| Toprak, saman | 2 | 0 | Ahır, avlu kenarı |
-| Taş | 4 | 1 | Her yer |
-| Gıcırdayan ahşap | 7 | 2 | Merdiven, sur iskelesi |
-| Su birikintisi | 8 | 3 | Zindan |
-| Kırık çömlek | 10 | 5 | Depo, gardiyanın çevresi |
+| Zemin | Hız | Koşarken ses | Eğilirken ses | Etkisi |
+|---|---|---|---|---|
+| Taş | Normal | 4 | 1 | Varsayılan zemin |
+| Saman | Yaklaşık yarı yarıya yavaş | 0 | 0 | Yavaşlatır, hiç ses çıkarmaz |
+| Su | Üçte bir yavaş | 8 | 3 | Yavaşlatır ve ses çıkarır |
+| Kırık çömlek | Normal | 10 | 8 | Basar basmaz çok ses çıkarır |
 
-- 💡 Zıplayıp inmek ve yuvarlanmak, koşmaktan 2 kare daha uzağa duyulur.
+- 💡 Zıplayıp inmek ve yuvarlanmak, koşmaktan 2 kare daha uzağa duyulur (saman hariç).
 - 💡 Ses çıkınca ayaktan büyüyen bir halka görünür. Oyuncu ne kadar uzağa duyulduğunu anlar.
 - 💡 Bilerek ses çıkarmak: Gürültülü zemine basıp saklanarak nöbetçi oraya çekilir.
 - 💡 Vakit kalırsa: Kırık zincir parçası fırlatıp uzakta ses çıkarma.
@@ -168,13 +167,25 @@ Uyuyan gardiyan da uyanınca aynı şekilde davranır, yerine dönünce yeniden 
 
 | Bölge | Yeni öğrenilen | Anahtar nasıl alınır | Hedef süre |
 |---|---|---|---|
-| 1. Zindan | Işık ve gölge | **Yerden.** Bulmaca: plakaların yanma sırasını ezberleyip çıkış kapısını açma | 1,5 dk |
+| 1. Zindan | Işık, gölge ve yol planlama | **Yerden:** Yıkık salonun tepesinden. Bulmaca: duvar ipuçlarını birleştirip plakalara doğru sırayla basma | 2-3 dk |
 | 2. Kale içi | Ses, zeminler ve eşyaların içine saklanma | **Uyuyan gardiyandan.** Bulmaca: nöbetçiyi sesle yerinden çekip sessiz zeminlerden gardiyana ulaşma | 2 dk |
 | 3. Surlar | Hepsi birlikte | **Bulmacadan:** Meşaleleri doğru düzende yakıp söndürerek anahtar bölmesini açma | 2 dk |
 
 **Akış:** 1. anahtar → bulmaca → zindandan çıkış → uyuyan gardiyandan 2. anahtar → surlar → bulmacayla 3. anahtar → son kapı
 
 Her anahtar sonraki bölgenin kapısını açar. Son kapı üç anahtarı birden ister.
+
+### Bölüm tasarımı kuralları
+
+- ✅ Bölümler büyük. Oyuncu atlamadan önce hangi platforma gideceğini düşünür.
+- ✅ Bulmacanın çözümü doğrudan gösterilmez, ipuçları birleştirilerek bulunur.
+- ✅ Celeste'ten ilham alınır ama tema ve hikâye korunur. Eğlenceli, abartısız ve jürinin bitirebileceği zorlukta.
+
+### Zindan (prototipte yapıldı)
+
+1. **Hücre ve koridor:** Eğilip çık. Meşaleyi söndür, gölgede bekle, nöbetçi geçince arkasından ilerle. Üst katta isteğe bağlı bir ipucu var.
+2. **Yıkık salon:** Zikzak platformlar, iki çürük platform, bir gizli yol. Üst meşaleyi yakınca bütün yol görünür. Anahtar tepede. İnerken çömlek gürültü yapar, saman sessizdir.
+3. **Sembol salonu:** Dört sembollü plaka. Sıra, duvarlardaki sembol ve çentiklerden bulunur. İki ipucu ışıkta görünür, ikisi sütlü harçla yazıldığı için yalnız karanlıkta parlar.
 
 ### Süre: atlılar gelmeden kaç
 
