@@ -91,8 +91,9 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 - ✅ Gölgede saklanma: karanlıktaki oyuncu görünmez, ışıktaki görünür
 - ✅ Anahtar bazen bir yerden, bazen nöbetçiden alınır
 - ✅ Işık veya ezber bulmacası
-- 💡 **Nöbetçiden anahtar:** Karanlıkta arkasından yaklaşıp E ile kemerinden alınır. Nöbetçiye zarar verilmez.
-- 💡 **Işık bulmacası:** Meşaleler belli bir sırayla parlar. Oyuncu sırayı ezberler, meşalelerin içinden aynı sırayla atılır. Yanlışta sıra baştan gösterilir.
+- ✅ **Uyuyan gardiyan:** 2. anahtar uyuyakalan gardiyandan alınır.
+- 💡 Yanına eğilerek yaklaşılır. Koşma, zıplama ve atılma ses çıkarır ve onu uyandırır. Anahtar E ile alınır, gardiyana zarar verilmez.
+- 💡 **Işık bulmacası:** Meşaleler belli bir sırayla parlar. Oyuncu sırayı ezberler, meşalelerin içinden aynı sırayla atılır. Yanlışta sıra baştan gösterilir. Zindanda 3, surlarda 5 meşale.
 
 ### Kontroller 💡
 
@@ -107,7 +108,7 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 
 ## 7. Karakter ve düşmanlar
 
-- **Nöbetçi:** İki nokta arasında yürür, görüş alanı ekranda görünür. Işıkta görürse yakalar.
+- **Nöbetçi:** ✅ Devriye gezmez, yerinde durur. 💡 Görüş alanı ekranda görünür, ışıkta görürse yakalar. Belli aralıklarla yön değiştirebilir.
 - **Oyuncu:** Joscelin mi, adsız mahkûm mu: **karar bekliyor**
 - **Yakalanınca:** 💡 Oda başına dönülür, süre akmaya devam eder. Süre biterse oyun kaybedilir. **Hocaya sorulacak:** Kılavuz yakalanmayı kaybetme sayıyor, bu kabul mü?
 
@@ -122,9 +123,11 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 
 | Bölge | Yeni öğrenilen | Anahtar nasıl alınır | Hedef süre |
 |---|---|---|---|
-| 1. Zindan | Zıplama, atılma, meşale söndürme | **Yerden:** Ulaşması zor bir çıkıntıda | 1,5 dk |
-| 2. Kale içi | Devriye gezen nöbetçiler, gölgede ilerleme | **Nöbetçiden:** Karanlıkta kemerinden | 2 dk |
-| 3. Surlar | Art arda atılma, az gölge | **Bulmacadan:** Meşale sırasını ezberleyerek | 2 dk |
+| 1. Zindan | Zıplama, atılma, eğilme, meşale söndürme | **Yerden:** Zor bir çıkıntıda. Sonra 3 meşaleli bulmaca çıkış kapısını açar | 1,5 dk |
+| 2. Kale içi | Yerinde duran nöbetçiler, gölgede ve sessiz ilerleme | **Gardiyandan:** Uyurken sessizce | 2 dk |
+| 3. Surlar | Art arda atılma, az gölge | **Bulmacadan:** 5 meşalenin sırasını ezberleyerek | 2 dk |
+
+**Akış:** 1. anahtar → bulmaca → zindandan çıkış → uyuyan gardiyandan 2. anahtar → surlar → bulmacayla 3. anahtar → son kapı
 
 Her anahtar sonraki bölgenin kapısını açar. Son kapı üç anahtarı birden ister.
 
