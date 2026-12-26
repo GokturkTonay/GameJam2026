@@ -145,13 +145,16 @@ Uyuyan gardiyan da uyanınca aynı şekilde davranır, yerine dönünce yeniden 
 
 Her anahtar sonraki bölgenin kapısını açar. Son kapı üç anahtarı birden ister.
 
-### Süre: gün doğmadan kaç
+### Süre: atlılar gelmeden kaç
 
 - ✅ Oyuncu belirli bir sürede kaleden kaçmak zorunda. Süre biterse oyun kaybedilir.
 - 💡 Üç bölge için tek süre: **8 dakika**. Hedef oynanış 5,5 dakika, kalanı hata payı. Testte ayarlanır.
 - 💡 Yakalanınca süre sıfırlanmaz, akmaya devam eder. Duraklatma ve yazı ekranlarında durur.
-- 💡 Köşede sayaç görünür. Gökyüzü geceden şafağa döner; son 1 dakikada sayaç kızarır ve müzik hızlanır.
-- 💡 Süre bitince: "Gün doğdu, kaçışın fark edildi." Oyun baştan başlar.
+- ✅ Sayı gösteren sayaç yok. Süreyi **kaleye yaklaşan atlılar** gösterir: seferden dönen Belek Gazi ve atlıları.
+- 💡 Ekranın üstünde ince bir yol çizgisi olur: solda atlılar, sağda kale. Atlılar süreyle birlikte kaleye ilerler. Zindanda dışarısı görünmediği için bu çizgi her bölgede durur.
+- 💡 Surlarda atlılar arka planda da görünür, meşaleleriyle gittikçe büyür. Gökyüzü şafağa döner.
+- 💡 Nal sesleri zamanla yükselir. Son 1 dakikada boru çalar ve müzik hızlanır.
+- 💡 Atlılar kaleye varınca: "Belek Gazi kaleye döndü, kaçış yolu kapandı." Oyun baştan başlar.
 
 ### Bölgelerin tarihle bağı 💡
 
@@ -163,7 +166,7 @@ Her anahtar sonraki bölgenin kapısını açar. Son kapı üç anahtarı birden
 
 ### Oyundaki yazılar 💡
 
-- **Giriş:** "Yıl 1122. Artuklu beyi Belek Gazi, Urfa Kontu Joscelin'i esir aldı ve Harput Kalesi'ne kapattı. Belek seferde. Gün doğmadan üç anahtarı bul ve kaleden çık."
+- **Giriş:** "Yıl 1122. Artuklu beyi Belek Gazi, Urfa Kontu Joscelin'i esir aldı ve Harput Kalesi'ne kapattı. Belek seferde ama atlıları dönüş yolunda. Onlar varmadan, gün doğmadan üç anahtarı bul ve kaleden çık."
 - **Kale içi:** "Tüccar kılığındaki dostların avluya sızdı. Sandıkların gölgesini kullan."
 - **Bitiş:** "Joscelin kaleden kaçtı ve yardım aramaya gitti. Belek Gazi geri dönüp Harput'u yeniden aldı."
 - **Bitişte küçük not:** "Bu oyun gerçek olaylardan esinlenen bir kurgudur. Kaçış 1123'te yaşandı."
