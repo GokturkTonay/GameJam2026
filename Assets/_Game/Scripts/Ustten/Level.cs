@@ -20,7 +20,8 @@ namespace Ustten
         public Hero hero;
 
         char[,] ground;            // '#' duvar, '.' taş, ',' saman, '~' su, ';' çömlek
-        bool[,] moon, solid, opaque;
+        bool[,] moon, sky, solid, opaque; // moon: ay ışığı düşen kare. sky: ayla birlikte aydınlanan görüntü (duvarlar da)
+        float moonMin, moonMax = 0.85f;     // bulutta ve ay açıkken görüntünün aydınlığı
         readonly HashSet<Vector2Int> checkpoints = new HashSet<Vector2Int>();
 
         void Awake() { I = this; Build(); }
@@ -31,6 +32,23 @@ namespace Ustten
         public char Ground(Vector2Int c) { return In(c) ? ground[c.x, c.y] : '#'; }
         public bool Solid(Vector2Int c) { return !In(c) || solid[c.x, c.y]; }
         public bool Opaque(Vector2Int c) { return !In(c) || opaque[c.x, c.y]; }
+        /// Bu kareye ay ışığı düşebilir mi? Bulut varken de true döner, o an aydınlık mı diye MoonOn'a bakılır.
+        public bool Moonlit(Vector2Int c) { return In(c) && moon[c.x, c.y]; }
+        public bool MoonOn { get { return Bulut.I == null || Bulut.I.Acik; } }
+
+        /// Avlu ve surlar: acik'in true döndüğü her kare gökyüzünün altındadır.
+        public void AcikHava(System.Func<Vector2Int, bool> acik)
+        {
+            moonMin = 0.2f; moonMax = 0.62f;
+            for (int x = 0; x < W; x++)
+                for (int y = 0; y < H; y++)
+                {
+                    var c = new Vector2Int(x, y);
+                    sky[x, y] = acik(c);
+                    moon[x, y] = sky[x, y] && !IsWall(c);
+                }
+        }
+
         public bool IsCheckpoint(Vector2Int c) { return checkpoints.Contains(c); }
         public Thing At(Vector2Int c) { foreach (var t in things) if (t.cell == c) return t; return null; }
         public T Find<T>() where T : Thing { foreach (var t in things) if (t is T) return (T)t; return null; }
@@ -70,7 +88,7 @@ namespace Ustten
             }
             H = rows.Count;
             foreach (var r in rows) W = Mathf.Max(W, r.Length);
-            ground = new char[W, H]; moon = new bool[W, H]; solid = new bool[W, H]; opaque = new bool[W, H];
+            ground = new char[W, H]; moon = new bool[W, H]; sky = new bool[W, H]; solid = new bool[W, H]; opaque = new bool[W, H];
 
             const string onWall = "#Tqrvy";
             for (int y = 0; y < H; y++)
@@ -106,7 +124,7 @@ namespace Ustten
             switch (ch)
             {
                 case '*':
-                    moon[c.x, c.y] = true;
+                    moon[c.x, c.y] = sky[c.x, c.y] = true;
                     Draw("Ay isigi", Art.White, c, -80, transform).color = new Color(0.65f, 0.85f, 1f, 0.16f);
                     break;
                 case 'J':
@@ -206,7 +224,7 @@ namespace Ustten
         public bool IsLit(Vector2 p)
         {
             var c = Cell(p);
-            if (In(c) && moon[c.x, c.y]) return true;
+            if (Moonlit(c) && MoonOn) return true;
             foreach (var t in things)
             {
                 var torch = t as Torch;
@@ -248,7 +266,7 @@ namespace Ustten
         // --- Işık haritası: karanlık yerler tek bir örtüyle koyulaştırılır ---
         const int Res = 4;
         Texture2D veil;
-        float[] glow;
+        float[] glow, moonAt;
         Color32[] pixels;
         int tw, th;
 
@@ -256,6 +274,7 @@ namespace Ustten
         {
             tw = W * Res; th = H * Res;
             glow = new float[tw * th];
+            moonAt = new float[tw];
             pixels = new Color32[tw * th];
             veil = new Texture2D(tw, th, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
             Draw("Karanlik", Sprite.Create(veil, new Rect(0, 0, tw, th), Vector2.zero, Res), new Vector2(-0.5f, -0.5f), 5000, transform);
@@ -267,9 +286,6 @@ namespace Ustten
         {
             if (glow == null) return;
             System.Array.Clear(glow, 0, glow.Length);
-            for (int y = 0; y < th; y++)
-                for (int x = 0; x < tw; x++)
-                    if (moon[x / Res, y / Res]) glow[y * tw + x] = 0.85f;
             foreach (var t in things)
             {
                 var torch = t as Torch;
@@ -291,10 +307,12 @@ namespace Ustten
         void LateUpdate()
         {
             Vector2 h = hero.Pos + new Vector2(0f, 0.4f);
+            for (int x = 0; x < tw; x++) moonAt[x] = Mathf.Lerp(moonMin, moonMax, Bulut.I != null ? Bulut.I.Parlaklik((float)x / Res) : 1f);
             for (int y = 0; y < th; y++)
                 for (int x = 0; x < tw; x++)
                 {
                     float v = glow[y * tw + x];
+                    if (sky[x / Res, y / Res] && moonAt[x] > v) v = moonAt[x];
                     float dx = (x + 0.5f) / Res - 0.5f - h.x, dy = (y + 0.5f) / Res - 0.5f - h.y, dd = dx * dx + dy * dy;
                     if (dd < darkView * darkView) v = Mathf.Max(v, 0.75f * (1f - Mathf.Sqrt(dd) / darkView));
                     pixels[y * tw + x] = new Color32(6, 6, 20, (byte)(255f * darkness * (1f - Mathf.Clamp01(v * 1.15f))));

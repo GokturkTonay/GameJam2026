@@ -85,7 +85,7 @@ namespace Ustten
                     {
                         int k = (cy * Res + i / Res) * w + cx * Res + i % Res;
                         floor[k] = !L.IsWall(c);
-                        moon[k] = ch == '*';
+                        moon[k] = L.Moonlit(c);
                     }
                     if (ch != 's') continue;
                     var r = Level.Draw("Is kesesi", ball, c, Level.Order(cy), transform);
@@ -109,7 +109,7 @@ namespace Ustten
         // Meşale sönünce, yanınca veya kutu yer değiştirince gölgeler yeniden hesaplanır.
         int LightState()
         {
-            int s = 17;
+            int s = L.MoonOn ? 17 : 18;
             foreach (var t in L.things)
             {
                 var torch = t as Torch;
@@ -122,7 +122,7 @@ namespace Ustten
         void BakeShadows()
         {
             lightState = LightState();
-            for (int i = 0; i < natural.Length; i++) natural[i] = floor[i] && !moon[i];
+            for (int i = 0; i < natural.Length; i++) natural[i] = floor[i] && !(moon[i] && L.MoonOn);
             float r = L.torchRadius;
             foreach (var t in L.things)
             {
@@ -142,7 +142,8 @@ namespace Ustten
             }
         }
 
-        static readonly Color32 none = new Color32(0, 0, 0, 0), deep = new Color32(38, 20, 84, 225), wave = new Color32(66, 38, 134, 232), rim = new Color32(168, 128, 255, 255);
+        static readonly Color32 none = new Color32(0, 0, 0, 0), deep = new Color32(38, 20, 84, 225), wave = new Color32(66, 38, 134, 232), rim = new Color32(168, 128, 255, 255),
+            cloud = new Color32(38, 20, 84, 95), cloudWave = new Color32(66, 38, 134, 120); // bulutun gölgesi: altındaki zemin seçilsin
 
         void Paint()
         {
@@ -154,7 +155,8 @@ namespace Ustten
                     if (!Dark(i)) { pixels[i] = none; continue; }
                     // Işıkla sınırı parlak çizgi: nereye kadar yüzülebildiği uzaktan belli olsun
                     bool edge = Lit(x - 1, y) || Lit(x + 1, y) || Lit(x, y - 1) || Lit(x, y + 1);
-                    pixels[i] = edge ? rim : Mathf.Sin(x * 0.35f + t * 1.6f) + Mathf.Sin(y * 0.55f + x * 0.12f - t * 1.1f) > 1.45f ? wave : deep;
+                    bool crest = Mathf.Sin(x * 0.35f + t * 1.6f) + Mathf.Sin(y * 0.55f + x * 0.12f - t * 1.1f) > 1.45f;
+                    pixels[i] = edge ? rim : moon[i] ? (crest ? cloudWave : cloud) : crest ? wave : deep;
                 }
             tex.SetPixels32(pixels);
             tex.Apply(false);
@@ -201,7 +203,7 @@ namespace Ustten
                     Vector2 d = p - at;
                     float a = Mathf.Atan2(d.y, d.x), k = d.magnitude / (splatRadius * (1f + 0.1f * Mathf.Sin(a * 5f + seed) + 0.06f * Mathf.Sin(a * 9f - seed)));
                     if (k > 1f || !floor[i] || !L.Clear(at, p)) continue;
-                    if (moon[i]) { onMoon = true; continue; } // ay ışığı isi siler
+                    if (moon[i] && L.MoonOn) { onMoon = true; continue; } // ay ışığı isi siler
                     sootUntil[i] = Mathf.Max(sootUntil[i], Time.time + splatLife - 2f * k); // kenardan içe doğru erir
                 }
             if (onMoon) Game.I.Say("Ay ışığı isi siler. Orayı yürüyerek geç.");

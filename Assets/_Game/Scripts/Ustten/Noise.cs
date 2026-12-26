@@ -36,7 +36,7 @@ namespace Ustten
             n.line.sortingOrder = 5001;
             n.Draw();
             var kind = ground == '~' ? Surface.Kind.Water : ground == ';' ? Surface.Kind.Pottery : Surface.Kind.Stone;
-            global::Noise.Play(kind, pos, Mathf.Clamp01(radius / 12f));
+            if (!Ses.Cal(ground == ';' ? "comlek_kirik" : "adim_tas", Mathf.Clamp01(radius / 8f))) global::Noise.Play(kind, pos, Mathf.Clamp01(radius / 12f));
             foreach (var guard in Level.I.guards) guard.Hear(pos, radius);
         }
 

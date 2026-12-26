@@ -59,7 +59,12 @@ namespace Ustten
             Face((Vector2)patrol[next] - pos);
         }
 
-        protected void Set(State s) { Current = s; stateTime = 0f; path.Clear(); repathAt = 0f; }
+        protected void Set(State s)
+        {
+            if (s == State.Noticed && Current != s) Ses.Cal("gardiyan_farketti");
+            if (s == State.Chase && Current != s) Ses.Cal("gardiyan_kovala");
+            Current = s; stateTime = 0f; path.Clear(); repathAt = 0f;
+        }
         protected void Face(Vector2 d) { if (d.sqrMagnitude > 0.001f) look = d.normalized; }
 
         public static bool AnyoneSees()

@@ -104,20 +104,20 @@ GENERALİN    topluluk    topluluk    topluluk    MERDİVEN     KULE
 
 ### Şart
 
-- [ ] **Sahne geçişi:** Zindan → Avlu → Surlar → Kule → Surlar (alarm) → Kaçış → Bitiş. Şu an `Exit` doğrudan oyunu bitiriyor, sonraki sahneyi açmalı.
-- [ ] **Taşınan bilgiler:** Süre, alınan anahtarlar ve yakalanma sayısı sahneler arasında kaybolmasın. `Game.Elapsed` şu an her sahnede sıfırdan başlıyor.
-- [ ] **Bulut:** Bütün haritayı aydınlatıp karartan ay. Şu an `*` kareleri hep aydınlık. `Level.IsLit`, `Level.BakeLight` ve `Ink` ayın kapalı olduğunu bilmeli.
-- [ ] **Asker topluluğu:** 3-5 asker bir arada durur, farklı yönlere bakar. Birinin görmesi yeter. `HikayeGardiyan` türlerinden başlayın.
-- [ ] **Kilitli kule kapısı:** Anahtarsız gelince "Kilitli. Anahtar generalin odasında olmalı." der. `IronDoor` örnek alınabilir.
-- [ ] **Kule odası:** Anahtar alınır, sandık açılır, harita ekrana gelir, alarm başlar.
-- [ ] **Alarm sahnesi:** Kuleden çıkınca askerler solda dizili, bize bakıyor. Kısa sahneden sonra `Kacis` sahnesi açılır.
+- [x] **Sahne geçişi:** Zindan → Avlu → Surlar → Kule → Surlar (alarm) → Kaçış → Bitiş. Şu an `Exit` doğrudan oyunu bitiriyor, sonraki sahneyi açmalı.
+- [x] **Taşınan bilgiler:** Süre, alınan anahtarlar ve yakalanma sayısı sahneler arasında kaybolmasın. `Game.Elapsed` şu an her sahnede sıfırdan başlıyor.
+- [x] **Bulut:** Bütün haritayı aydınlatıp karartan ay. Şu an `*` kareleri hep aydınlık. `Level.IsLit`, `Level.BakeLight` ve `Ink` ayın kapalı olduğunu bilmeli.
+- [x] **Asker topluluğu:** 3-5 asker bir arada durur, farklı yönlere bakar. Birinin görmesi yeter. `HikayeGardiyan` türlerinden başlayın.
+- [x] **Kilitli kule kapısı:** Anahtarsız gelince "Kilitli. Anahtar generalin odasında olmalı." der. `IronDoor` örnek alınabilir.
+- [x] **Kule odası:** Anahtar alınır, sandık açılır, harita ekrana gelir, alarm başlar.
+- [x] **Alarm sahnesi:** Kuleden çıkınca askerler solda dizili, bize bakıyor. Kısa sahneden sonra `Kacis` sahnesi açılır.
 - [ ] **Süre:** `timeLimit` 8 dakika. 💡 Bölüm uzadığı için 12-14 dakika yapın, oynayıp ölçün.
 - [ ] **Web çıktısı:** Oyunun ilk sahnesi `ZindanHikaye` olsun, 18:30'da çıktı alınıp Chrome'da denensin.
 
 ### Yetişirse
 
-- [ ] Kampta dolaşan ve ateş başında oturan askerler (süs, oyuncuyla ilgilenmez)
-- [ ] Bulutun gölgesi zeminde kayarak gelsin
+- [x] Kampta dolaşan ve ateş başında oturan askerler (süs, oyuncuyla ilgilenmez)
+- [x] Bulutun gölgesi zeminde kayarak gelsin
 
 **Dikkat:** Karanlık her karede haritanın tamamı için hesaplanıyor. Haritaları **en çok 60 x 30 kare** tutun, yoksa tarayıcıda kasabilir. Bu yüzden tek büyük harita yerine ayrı sahneler öneriyorum.
 

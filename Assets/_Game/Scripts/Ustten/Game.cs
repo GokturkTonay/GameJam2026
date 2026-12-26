@@ -7,7 +7,7 @@ namespace Ustten
     /// Oyun durumu, süre (yaklaşan atlılar) ve geçici arayüz.
     public class Game : MonoBehaviour
     {
-        public enum State { Title, Playing, Paused, Memory, Won, Lost }
+        public enum State { Title, Playing, Paused, Memory, Won, Lost, Leaving }
         public static Game I { get; private set; }
         [Tooltip("Atlıların kaleye varma süresi (saniye)")] public float timeLimit = 480f;
 
@@ -16,17 +16,63 @@ namespace Ustten
         public State Current { get; private set; }
         public float Elapsed { get; private set; }
         public int CaughtCount { get; private set; }
+        /// Bu oyunda alınan bölge anahtarları ve kuledeki sandığın açılıp açılmadığı. Sahne değişince Tasinan ile taşınır.
+        [System.NonSerialized] public Anahtar anahtarlar;
+        [System.NonSerialized] public bool alarm;
+        public bool Var(Anahtar a) { return (anahtarlar & a) != 0; }
+
         static bool skipTitle;
         string hint = "", memoryTitle, memoryText;
-        float hintUntil, flashUntil;
+        float hintUntil, flashUntil, leaving;
 
-        void Awake() { I = this; Set(skipTitle ? State.Playing : State.Title); skipTitle = false; }
+        void Awake()
+        {
+            I = this;
+            Set(skipTitle ? State.Playing : State.Title);
+            skipTitle = false;
+            if (!Gecis.Hikayede) return;
+            string sahne = Gecis.Simdiki;
+            if (sahne == Gecis.Zindan) Tasinan.Sifirla();
+            Elapsed = Tasinan.sure;
+            CaughtCount = Tasinan.yakalanma;
+            anahtarlar = Tasinan.anahtarlar;
+            alarm = Tasinan.alarm;
+            if (Tasinan.sureSiniri > 0f) timeLimit = Tasinan.sureSiniri; // ilk sahnedeki süre hepsinde geçerli
+            Ses.Muzik(alarm || sahne == Gecis.Kacis ? "muzik_kacis" : "muzik_gizlilik");
+            Ses.Ortam(sahne == Gecis.Zindan ? "ortam_zindan" : sahne == Gecis.Avlu ? "ortam_kamp" : sahne == Gecis.Surlar ? "ortam_ruzgar" : null);
+        }
+
+        void Start() { if (Gecis.Hikayede && Level.I != null) Level.I.hero.memories = Tasinan.hatira; }
+
+        /// Ekranı karartır, bilgileri saklar ve sahneyi açar.
+        public void SahneyeGit(string sahne) { if (Current == State.Playing) StartCoroutine(Ayril(sahne)); }
+
+        System.Collections.IEnumerator Ayril(string sahne)
+        {
+            Set(State.Leaving);
+            for (leaving = 0f; leaving < 1f; leaving += Time.unscaledDeltaTime / 0.4f) yield return null;
+            Tasinan.sure = Elapsed;
+            Tasinan.sureSiniri = timeLimit;
+            Tasinan.yakalanma = CaughtCount;
+            Tasinan.anahtarlar = anahtarlar;
+            Tasinan.alarm = alarm;
+            if (Level.I != null) Tasinan.hatira = Level.I.hero.memories;
+            skipTitle = true;
+            SceneManager.LoadScene(sahne);
+        }
+
+        // Duraklatınca bölüm, oyun bitince bütün hikâye baştan başlar.
+        void Restart()
+        {
+            skipTitle = true;
+            SceneManager.LoadScene(Gecis.Hikayede && Current != State.Paused ? Gecis.Zindan : SceneManager.GetActiveScene().name);
+        }
         void OnDestroy() { Time.timeScale = 1f; }
         void Set(State s) { Current = s; Time.timeScale = s == State.Playing ? 1f : 0f; }
 
         public void Begin() { if (Current == State.Title || Current == State.Memory) Set(State.Playing); }
         public void Say(string text) { hint = text; hintUntil = Time.time + 4f; }
-        public void Win() { if (Current == State.Playing) Set(State.Won); }
+        public void Win() { if (Current != State.Playing) return; Set(State.Won); if (Gecis.Hikayede) { Ses.Muzik("muzik_bitis"); Ses.Ortam(null); } }
         public void Memory(string title, string text) { memoryTitle = title; memoryText = text; Set(State.Memory); }
 
         public void Caught()
@@ -34,6 +80,7 @@ namespace Ustten
             if (Current != State.Playing) return;
             CaughtCount++;
             flashUntil = Time.time + 0.3f;
+            Ses.Cal("yakalandin");
             Level.I.hero.Teleport(Level.I.hero.checkpoint);
             foreach (var g in Level.I.guards) g.ResetGuard();
             Say("Yakalandın! Atlılar yaklaşmaya devam ediyor.");
@@ -49,10 +96,7 @@ namespace Ustten
                 else if (k.escapeKey.wasPressedThisFrame && Current == State.Playing) Set(State.Paused);
                 else if (k.escapeKey.wasPressedThisFrame && Current == State.Paused) Set(State.Playing);
                 else if (k.rKey.wasPressedThisFrame && (Current == State.Paused || Current == State.Won || Current == State.Lost))
-                {
-                    skipTitle = true;
-                    SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-                }
+                    Restart();
             }
             if (Current != State.Playing) return;
             Elapsed += Time.deltaTime;
@@ -69,7 +113,7 @@ namespace Ustten
             var small = new GUIStyle(GUI.skin.label) { fontSize = (int)(3f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true };
             var big = new GUIStyle(small) { fontSize = (int)(6.5f * u), fontStyle = FontStyle.Bold };
             small.normal.textColor = big.normal.textColor = Color.white;
-            var hero = Level.I.hero;
+            var hero = Level.I != null ? Level.I.hero : null; // koşu sahnesinde harita olmayabilir
 
             if (Time.time < flashUntil) Box(new Rect(0, 0, w, Screen.height), new Color(1f, 0f, 0f, 0.35f));
 
@@ -89,11 +133,13 @@ namespace Ustten
             // Çanta: alınmayan eşya koyu durur
             Color none = new Color(0f, 0f, 0f, 0.45f);
             float esyaY = (AtliSayac.Aktif ? AtliSayac.Alt + 1.5f : 2f) * u;
-            Icon(new Rect(2f * u, esyaY, 7f * u, 7f * u), Art.IronKey, hero.hasIronKey ? Color.white : none);
-            if (hero.hasHandle) Icon(new Rect(10f * u, esyaY, 7f * u, 7f * u), Art.Handle, Color.white);
+            if (Gecis.Hikayede && Gecis.Simdiki != Gecis.Zindan) // üç bölgenin üç anahtarı
+                for (int i = 0; i < 3; i++) Icon(new Rect((2f + i * 6f) * u, esyaY, 7f * u, 7f * u), Art.IronKey, Var((Anahtar)(1 << i)) ? Color.white : none);
+            else if (hero != null) Icon(new Rect(2f * u, esyaY, 7f * u, 7f * u), Art.IronKey, hero.hasIronKey ? Color.white : none);
+            if (hero != null && hero.hasHandle) Icon(new Rect(10f * u, esyaY, 7f * u, 7f * u), Art.Handle, Color.white);
 
             // Defter: bulunan duvar ipuçları, çentik sayısına göre
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; hero != null && i < 4; i++)
             {
                 float x = w - (27f - i * 6.5f) * u;
                 if (hero.clues[i] == 0) continue;
@@ -104,7 +150,7 @@ namespace Ustten
 
             if (Current == State.Playing)
             {
-                string prompt = hero.Target is Crate ? "E basılı tut: kutuyu çek" : hero.Target != null ? "E: " + hero.Target.Prompt : hero.Hidden ? "Gölgedesin, görünmüyorsun" : "";
+                string prompt = hero == null ? "" : hero.Target is Crate ? "E basılı tut: kutuyu çek" : hero.Target != null ? "E: " + hero.Target.Prompt : hero.Hidden ? "Gölgedesin, görünmüyorsun" : Bolum.I != null && !Bolum.I.Sahnede && Bolum.I.Siperde(hero.Pos) ? "Siperdesin, görünmüyorsun" : "";
                 if (prompt != "") GUI.Label(new Rect(w * 0.2f, 80f * u, w * 0.6f, 6f * u), prompt, small);
                 if (Time.time < hintUntil)
                 {
@@ -113,7 +159,9 @@ namespace Ustten
                 }
                 return;
             }
+            if (Current == State.Leaving) { GUI.depth = -2; Box(new Rect(0, 0, w, Screen.height), new Color(0f, 0f, 0f, leaving)); return; }
             Box(new Rect(0, 0, w, Screen.height), new Color(0.03f, 0.04f, 0.1f, 0.85f));
+            string hatira = (hero != null ? hero.memories : Tasinan.hatira) + "/2";
             string title = "", body = "";
             switch (Current)
             {
@@ -122,9 +170,14 @@ namespace Ustten
                     body = "Yıl 1122. Joscelin, kalenin eski su sarnıcındaki zindanda.\nBelek Gazi'nin atlıları dönüş yolunda. Onlar varmadan kaç.\n\nYürü: WASD veya oklar     Sessiz yürü: Shift\nKutu: üstüne yürü, it     E basılı tut, geri çek\nE: meşale söndür/yak, çark çevir, kapı aç\n\nKaranlıkta hareketsiz dur: görünmez olursun.\nAy ışığı sönmez, kutunun arkasına saklan.\n\nBaşla: Space veya Enter";
                     if (!string.IsNullOrEmpty(titleText)) body = titleText;
                     break;
-                case State.Memory: title = memoryTitle; body = memoryText + "\n\nHarput hatırası " + hero.memories + "/2\n\nDevam: Space"; break;
-                case State.Paused: title = "Durakladı"; body = "Devam: Esc     Baştan başla: R"; break;
-                case State.Won: title = "Zindandan çıktın!"; body = "Süre: " + Mathf.FloorToInt(Elapsed) + " sn     Yakalanma: " + CaughtCount + "     Hatıra: " + hero.memories + "/2\n\nSıradaki bölge: Kale içi\n\nTekrar oyna: R"; break;
+                case State.Memory: title = memoryTitle; body = memoryText + "\n\nHarput hatırası " + hatira + "\n\nDevam: Space"; break;
+                case State.Paused: title = "Durakladı"; body = "Devam: Esc     " + (Gecis.Hikayede ? "Bölümü baştan başlat: R" : "Baştan başla: R"); break;
+                case State.Won:
+                    title = Gecis.Hikayede ? "Harput'tan kaçtın!" : "Zindandan çıktın!";
+                    body = "Süre: " + Mathf.FloorToInt(Elapsed / 60f) + " dk " + Mathf.FloorToInt(Elapsed % 60f) + " sn     Yakalanma: " + CaughtCount + (Gecis.Hikayede ? "" : "     Hatıra: " + hatira);
+                    if (Gecis.Hikayede) body += "\n\nRivayete göre Joscelin, Fırat'ı şişirilmiş tulumlara tutunarak geçti.";
+                    body += "\n\nTekrar oyna: R";
+                    break;
                 case State.Lost: title = "Belek Gazi kaleye döndü"; body = "Kaçış yolu kapandı.\n\nTekrar dene: R"; break;
             }
             GUI.Label(new Rect(0, 14f * u, w, 12f * u), title, big);

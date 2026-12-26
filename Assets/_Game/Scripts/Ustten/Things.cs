@@ -69,6 +69,7 @@ namespace Ustten
             if (On == on) return;
             On = on;
             offAt = Time.time;
+            if (!on) Ses.Cal("mesale_sondur");
             L.Refresh();
         }
         void Update() { view.sprite = Art.Torch(On, (int)(Time.time * 6f + cell.x) % 2); }
@@ -172,8 +173,9 @@ namespace Ustten
         public override string Prompt { get { return open ? null : L.hero.hasIronKey ? "Kapıyı aç" : "Kapıya bak"; } }
         public override void Use(Hero h)
         {
-            if (!h.hasIronKey) { Game.I.Say("Kilitli. Kilidin üstünde üçgen var."); return; }
+            if (!h.hasIronKey) { Ses.Cal("kapi_kilitli"); Game.I.Say("Kilitli. Kilidin üstünde üçgen var."); return; }
             open = true;
+            Ses.Cal("kapi_demir");
             view.enabled = false;
             L.Refresh();
             Game.I.Say("Üçgen anahtar kilide uydu.");
@@ -198,6 +200,7 @@ namespace Ustten
                 case Kind.Seal: h.memories++; Game.I.Memory("Taş mühür", "Harput Kalesi'nde Urartu döneminden taş mühür bulundu."); break;
             }
             if (kind == Kind.Handle || kind == Kind.IronKey) h.checkpoint = cell;
+            if (kind == Kind.IronKey) Ses.Cal("anahtar_al");
             L.things.Remove(this);
             Destroy(gameObject);
         }
@@ -270,6 +273,6 @@ namespace Ustten
 
     public class Exit : Thing
     {
-        void Update() { if (Vector2.Distance(L.hero.Pos, cell) < 0.6f) Game.I.Win(); }
+        void Update() { if (Vector2.Distance(L.hero.Pos, cell) < 0.6f) Gecis.Cik(); }
     }
 }

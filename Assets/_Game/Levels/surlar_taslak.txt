@@ -1,0 +1,65 @@
+############################################################
+############################################################
+############################################################
+############################################################
+############################################################
+##......#.................................................##
+##......#.................................................##
+##......#.................................................##
+##................................................J.......##
+##......#.................................................##
+##......#.................................................##
+##......#.................................................##
+############################################################
+############################################################
+############################################################
+
+//Surlar taslağı. Mustafa'nın surlar.txt dosyası gelince yerini o alır. Satırların anlamı OKUBENI.md dosyasında.
+//gok bulut
+//nokta kule 54,6
+//zemin sur_zemin
+//zemin zemin_mavi_tas 2,5 8,11
+//sira ufuk_gece 7.5,2 60
+//sira korkuluk_kuzey 12,4.4 58
+//sira korkuluk_guney 3,12.6 60
+//sira ic_duvar 2.5,4.4 6
+//kapali 2,5 8,11
+//isik 5,7
+//nesne kapi 54,4.45
+//esya merdiven_sarmal_tas 51,6 50,6 51,6 52,6
+//yerde hali_buyuk_kirmizi 4.5,8.5
+//esya masa 4,6 3,6 4,6
+//esya raf 6.5,5 6,5 7,5
+//esya sedir 5,10.7 3,11 4,11 5,11 6,11
+//nesne anahtar 3,8
+//esya sancak_0 9.6,5.3
+//siper 46,10 48,11
+//esya nobetci_siperi 47,9.2 46,9 47,9 48,9
+//siper 35,10 37,11
+//esya balista 36,9 35,9 36,9 37,9
+//siper 24,10 26,11
+//esya nobetci_siperi 25,9.2 24,9 25,9 26,9
+//siper 13,10 15,11
+//esya ok_ficisi 13,9 13,9
+//esya ok_ficisi 14,9.2 14,9
+//esya ok_ficisi 15,9 15,9
+//asker Nobet 40,6 sol
+//asker Nobet 43,6 sag
+//asker Nobet 41,7 asagi
+//canli sancak 44,5.2
+//asker Nobet 29,6 sol
+//asker Nobet 32,6 sag
+//asker Nobet 30,7 asagi
+//asker Nobet 31,5 asagi
+//canli sancak 33,5.2
+//asker Nobet 18,6 sol
+//asker Nobet 21,6 sag
+//asker Nobet 19,7 asagi
+//asker Nobet 20,5 asagi
+//canli sancak 22,5.2
+//esya kazan 41,5 41,5
+//esya tas_gulle_yigini 28,5.2 28,5
+//yerde su_birikintisi_1 22,10
+//yerde su_birikintisi_2 44,8
+//esya ok_ficisi 57,6 57,6
+//esya tas_gulle_yigini 57,10 57,10

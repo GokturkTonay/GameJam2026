@@ -6,6 +6,18 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Game/Scenes/ZindanHikaye.unity
+    guid: 7609443e05c28e196d889f696833727d
+  - enabled: 1
+    path: Assets/_Game/Scenes/Avlu.unity
+    guid: 4617db59ea42f3743ac1fc0b5f8e965a
+  - enabled: 1
+    path: Assets/_Game/Scenes/Surlar.unity
+    guid: 5f72a0a50fff40744a734d7c029a2936
+  - enabled: 1
+    path: Assets/_Game/Scenes/Kule.unity
+    guid: 8b76c93c50b2c324fb4d906e3ded5bd8
+  - enabled: 1
     path: Assets/_Game/Scenes/ZindanUstten.unity
     guid: 1b26b35dcf7c50540909e93366f310af
   - enabled: 1
@@ -17,9 +29,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/GolgeDeneme.unity
     guid: 706038a11685083438b30ed25aec046a
-  - enabled: 1
-    path: Assets/_Game/Scenes/ZindanHikaye.unity
-    guid: 7609443e05c28e196d889f696833727d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

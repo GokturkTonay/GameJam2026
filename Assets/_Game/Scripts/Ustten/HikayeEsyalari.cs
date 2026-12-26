@@ -26,8 +26,9 @@ namespace Ustten
         public override string Prompt { get { return open ? null : "Hücre kapısını aç"; } }
         public override void Use(Hero h)
         {
-            if (!Hikaye.I.HasCellKey) { Game.I.Say("Kilitli."); return; }
+            if (!Hikaye.I.HasCellKey) { Ses.Cal("kapi_kilitli"); Game.I.Say("Kilitli."); return; }
             open = true;
+            Ses.Cal("kapi_parmaklik");
             view.sprite = Art.Bars(true);
             view.sortingOrder = -72;
             L.Refresh();
@@ -62,6 +63,7 @@ namespace Ustten
         public override void Use(Hero h)
         {
             taken = true;
+            Ses.Cal("anahtar_al");
             h.hasIronKey = true;
             h.checkpoint = Level.Cell(h.Pos);
             Hikaye.I.AnahtarAlindi();

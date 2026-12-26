@@ -134,7 +134,7 @@ namespace Ustten
             else if (dive)
             {
                 if (Ink.I.Breath < Ink.I.minBreath) Game.I.Say("Nefesin dolmadı, biraz bekle.");
-                else if (Ink.I.Dark(Pos) || SnapToDark()) Diving = Hidden = true;
+                else if (Ink.I.Dark(Pos) || SnapToDark()) { Diving = Hidden = true; Ses.Cal("golge_dal"); }
                 else Game.I.Say("Burada gölge yok. Mor gölgenin üstüne gel.");
             }
         }
@@ -264,6 +264,7 @@ namespace Ustten
         {
             if (!moved || Time.time < stepAt) return;
             stepAt = Time.time + (sneak ? 0.45f : 0.28f);
+            if (ground == ',' && (Hikaye.I == null || !Hikaye.I.Sessiz(Pos))) Ses.Cal("adim_saman", sneak ? 0.3f : 0.6f);
             Noise.Emit(Pos, Noise.Radius(ground, sneak), ground);
         }
 

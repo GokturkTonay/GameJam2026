@@ -36,6 +36,8 @@ namespace Ustten
         {
             base.Start();
             sign.transform.localPosition = new Vector3(0f, 2.15f, 0f); // işaret miğferin üstünde dursun
+            if (tur == Tur.Uyku) YakinSes.Ekle(gameObject, "horlama", 6f, () => Asleep);
+            if (tur == Tur.Bileyici) YakinSes.Ekle(gameObject, "kilic_bileme", 8f, () => Grinding);
         }
 
         public override void ResetGuard()
@@ -95,9 +97,10 @@ namespace Ustten
                 if (!GoTo(icki, walkSpeed * dt, out moving)) return;
                 if (Vector2.Distance(pos, icki) > 0.6f) { Thirsty(false); return; } // yol kapalı
                 Face(Hikaye.I.IckiYeri - pos);
+                if (work == 0f) Ses.Cal("icme");
                 if ((work += dt) < icmeSuresi) return;
                 Thirsty(false);
-                if (Hikaye.I.Poisoned) Fall();
+                if (Hikaye.I.Poisoned) { Ses.Cal("bayilma"); Fall(); }
                 return;
             }
             if (!GoTo(patrol[0], walkSpeed * dt, out moving)) { rest = 0f; return; }
