@@ -310,8 +310,11 @@ namespace Ustten
             if (Facing.x != 0) facesLeft = Facing.x < 0;
             var drawn = moving ? Art.Frame("mahkum_kos", 6, Time.time, 11f)
                 : Art.Frame("mahkum_bekle", 4, Time.time, 4f);
+            // Yukarı bakarken sırtı görünür, yoksa geri geri yürüyor gibi durur
+            var arka = Facing.y > 0 ? Hikaye.Cizim("mahkum_arka_" + (moving ? ((int)(Time.time * 11f) % 6).ToString() : "dur")) : null;
+            if (arka != null) drawn = arka;
             view.sprite = drawn != null ? drawn : Art.Hero(Facing.y > 0 ? 1 : Facing.x != 0 ? 2 : 0, step);
-            view.flipX = drawn != null ? facesLeft : Facing.x < 0;
+            view.flipX = arka == null && (drawn != null ? facesLeft : Facing.x < 0);
             Level.Breathe(transform, moving, 0f);
             view.color = L.IsLit(Pos) ? Color.white : new Color(0.75f, 0.8f, 1f);
         }
