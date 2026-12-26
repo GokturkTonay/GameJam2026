@@ -1,0 +1,927 @@
+fileFormatVersion: 2
+guid: 982fb4fa39a84d548bf7fbf894aabad4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 579757944958430974
+    second: nobetci35_bekle_0
+  - first:
+      213: 931671057695812144
+    second: nobetci35_bekle_1
+  - first:
+      213: 756473629713511613
+    second: nobetci35_bekle_2
+  - first:
+      213: 1001716096068731849
+    second: nobetci35_bekle_3
+  - first:
+      213: 272522548754831676
+    second: nobetci35_yuru_0
+  - first:
+      213: 332562367510706606
+    second: nobetci35_yuru_1
+  - first:
+      213: 290552990813734570
+    second: nobetci35_yuru_2
+  - first:
+      213: 1084036272430163196
+    second: nobetci35_yuru_3
+  - first:
+      213: 741490694745378128
+    second: nobetci35_yuru_4
+  - first:
+      213: 86721057248583611
+    second: nobetci35_yuru_5
+  - first:
+      213: 323478061798801280
+    second: nobetci35_kos_0
+  - first:
+      213: 174107184920869437
+    second: nobetci35_kos_1
+  - first:
+      213: 869539245092388432
+    second: nobetci35_kos_2
+  - first:
+      213: 469571374362338105
+    second: nobetci35_kos_3
+  - first:
+      213: 1120388201803595844
+    second: nobetci35_kos_4
+  - first:
+      213: 872171092717439996
+    second: nobetci35_kos_5
+  - first:
+      213: 853142004447935637
+    second: nobetci35_bekle_mesale_0
+  - first:
+      213: 211115289780066288
+    second: nobetci35_bekle_mesale_1
+  - first:
+      213: 292651396913026209
+    second: nobetci35_bekle_mesale_2
+  - first:
+      213: 1019772002401574634
+    second: nobetci35_bekle_mesale_3
+  - first:
+      213: 631700766409678722
+    second: nobetci35_yuru_mesale_0
+  - first:
+      213: 29649970094329881
+    second: nobetci35_yuru_mesale_1
+  - first:
+      213: 953080080523863289
+    second: nobetci35_yuru_mesale_2
+  - first:
+      213: 1093043419114683476
+    second: nobetci35_yuru_mesale_3
+  - first:
+      213: 1063045478357403527
+    second: nobetci35_yuru_mesale_4
+  - first:
+      213: 258992792398701283
+    second: nobetci35_yuru_mesale_5
+  - first:
+      213: 103151383634857199
+    second: nobetci35_kos_mesale_0
+  - first:
+      213: 1009895752524651205
+    second: nobetci35_kos_mesale_1
+  - first:
+      213: 1054595376065316049
+    second: nobetci35_kos_mesale_2
+  - first:
+      213: 696289751346953850
+    second: nobetci35_kos_mesale_3
+  - first:
+      213: 930651197848170764
+    second: nobetci35_kos_mesale_4
+  - first:
+      213: 705057092318391178
+    second: nobetci35_kos_mesale_5
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+  isReadable: 0
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nobetci35_bekle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80bb6c77cf52efed4f59b5db20090b16
+      internalID: 579757944958430974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_bekle_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cedf5e40978aa30aa3d74233696601f3
+      internalID: 931671057695812144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_bekle_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7f88c21d0634bd6c8621584fab249e0
+      internalID: 756473629713511613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_bekle_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de6cf7b67f7c3c92854c6f3b9dd46d4a
+      internalID: 1001716096068731849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c831d06fd0d93c3957125fdfd936ecc
+      internalID: 272522548754831676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49d7fb6152379ae853468c35dc44f6ae
+      internalID: 332562367510706606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4084067dde146aa3caab928bb63a2b3c
+      internalID: 290552990813734570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0b453f0dd6a4fc0b7873709b28fea0d
+      internalID: 1084036272430163196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4a4ddbb88e4d505686241faa22e5510
+      internalID: 741490694745378128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 134185793d91fbb34dafd57a94c60c90
+      internalID: 86721057248583611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47d399556263f80a36414434e4143313
+      internalID: 323478061798801280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26a8d8fee0d3a3d6142835b08302c621
+      internalID: 174107184920869437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1139561dfe3e506bd3b13e555eff647
+      internalID: 869539245092388432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68440ad558f233941d0198f4de327b3e
+      internalID: 469571374362338105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8c6b222b0ac04420eadd735c8685d0a
+      internalID: 1120388201803595844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1a92fce4c98bfc971e5d0b95a59b95b
+      internalID: 872171092717439996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_bekle_mesale_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd6f82206157c9529a38d3e7f8e9d43e
+      internalID: 853142004447935637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_bekle_mesale_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ee083ccdfe97f0794187c22814c40d8
+      internalID: 211115289780066288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_bekle_mesale_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40fb4e51c05d4a1c21bd94323fd2e7d7
+      internalID: 292651396913026209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_bekle_mesale_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e26f53bb308deea97af7bd01bd8f748a
+      internalID: 1019772002401574634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_mesale_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c440800a30df82658e71bed330a2e99
+      internalID: 631700766409678722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_mesale_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 069567d9f12d019e73c911da4edd611b
+      internalID: 29649970094329881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_mesale_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3a05489a2024f986e7f830e6f24bdcc
+      internalID: 953080080523863289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_mesale_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2b4532d068bc54f24c96bc6a7b31183
+      internalID: 1093043419114683476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_mesale_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec0b23af5940787dee50aff862d58ff8
+      internalID: 1063045478357403527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_yuru_mesale_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39820928e4fa2e3d000f56acef1120e7
+      internalID: 258992792398701283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_mesale_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16e77a30ba54ceff3a28605ef50192dd
+      internalID: 103151383634857199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_mesale_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e03ded615685ac5181301fe4b07f64cc
+      internalID: 1009895752524651205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_mesale_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea2ace8342484d1bf5353a57782cc00c
+      internalID: 1054595376065316049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_mesale_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a9b7d6f9c7be7a35ff381416bd3ad08
+      internalID: 696289751346953850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_mesale_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cea56556988310c903c5145c4de0e1c1
+      internalID: 930651197848170764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nobetci35_kos_mesale_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c8ddb09e01eb8a289cf7b87552e95bc
+      internalID: 705057092318391178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      nobetci35_bekle_0: 579757944958430974
+      nobetci35_bekle_1: 931671057695812144
+      nobetci35_bekle_2: 756473629713511613
+      nobetci35_bekle_3: 1001716096068731849
+      nobetci35_yuru_0: 272522548754831676
+      nobetci35_yuru_1: 332562367510706606
+      nobetci35_yuru_2: 290552990813734570
+      nobetci35_yuru_3: 1084036272430163196
+      nobetci35_yuru_4: 741490694745378128
+      nobetci35_yuru_5: 86721057248583611
+      nobetci35_kos_0: 323478061798801280
+      nobetci35_kos_1: 174107184920869437
+      nobetci35_kos_2: 869539245092388432
+      nobetci35_kos_3: 469571374362338105
+      nobetci35_kos_4: 1120388201803595844
+      nobetci35_kos_5: 872171092717439996
+      nobetci35_bekle_mesale_0: 853142004447935637
+      nobetci35_bekle_mesale_1: 211115289780066288
+      nobetci35_bekle_mesale_2: 292651396913026209
+      nobetci35_bekle_mesale_3: 1019772002401574634
+      nobetci35_yuru_mesale_0: 631700766409678722
+      nobetci35_yuru_mesale_1: 29649970094329881
+      nobetci35_yuru_mesale_2: 953080080523863289
+      nobetci35_yuru_mesale_3: 1093043419114683476
+      nobetci35_yuru_mesale_4: 1063045478357403527
+      nobetci35_yuru_mesale_5: 258992792398701283
+      nobetci35_kos_mesale_0: 103151383634857199
+      nobetci35_kos_mesale_1: 1009895752524651205
+      nobetci35_kos_mesale_2: 1054595376065316049
+      nobetci35_kos_mesale_3: 696289751346953850
+      nobetci35_kos_mesale_4: 930651197848170764
+      nobetci35_kos_mesale_5: 705057092318391178
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
