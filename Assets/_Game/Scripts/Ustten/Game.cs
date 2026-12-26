@@ -1,0 +1,127 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+namespace Ustten
+{
+    /// Oyun durumu, süre (yaklaşan atlılar) ve geçici arayüz.
+    public class Game : MonoBehaviour
+    {
+        public enum State { Title, Playing, Paused, Memory, Won, Lost }
+        public static Game I { get; private set; }
+        [Tooltip("Atlıların kaleye varma süresi (saniye)")] public float timeLimit = 480f;
+
+        public State Current { get; private set; }
+        public float Elapsed { get; private set; }
+        public int CaughtCount { get; private set; }
+        static bool skipTitle;
+        string hint = "", memoryTitle, memoryText;
+        float hintUntil, flashUntil;
+
+        void Awake() { I = this; Set(skipTitle ? State.Playing : State.Title); skipTitle = false; }
+        void OnDestroy() { Time.timeScale = 1f; }
+        void Set(State s) { Current = s; Time.timeScale = s == State.Playing ? 1f : 0f; }
+
+        public void Begin() { if (Current == State.Title || Current == State.Memory) Set(State.Playing); }
+        public void Say(string text) { hint = text; hintUntil = Time.time + 4f; }
+        public void Win() { if (Current == State.Playing) Set(State.Won); }
+        public void Memory(string title, string text) { memoryTitle = title; memoryText = text; Set(State.Memory); }
+
+        public void Caught()
+        {
+            if (Current != State.Playing) return;
+            CaughtCount++;
+            flashUntil = Time.time + 0.3f;
+            Level.I.hero.Teleport(Level.I.hero.checkpoint);
+            foreach (var g in Level.I.guards) g.ResetGuard();
+            Say("Yakalandın! Atlılar yaklaşmaya devam ediyor.");
+        }
+
+        void Update()
+        {
+            var k = Keyboard.current;
+            if (k != null)
+            {
+                bool go = k.enterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame;
+                if ((Current == State.Title || Current == State.Memory) && go) Begin();
+                else if (k.escapeKey.wasPressedThisFrame && Current == State.Playing) Set(State.Paused);
+                else if (k.escapeKey.wasPressedThisFrame && Current == State.Paused) Set(State.Playing);
+                else if (k.rKey.wasPressedThisFrame && (Current == State.Paused || Current == State.Won || Current == State.Lost))
+                {
+                    skipTitle = true;
+                    SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                }
+            }
+            if (Current != State.Playing) return;
+            Elapsed += Time.deltaTime;
+            if (Elapsed >= timeLimit) Set(State.Lost);
+        }
+
+        // --- Geçici arayüz ---
+        static void Box(Rect r, Color c) { var o = GUI.color; GUI.color = c; GUI.DrawTexture(r, Texture2D.whiteTexture); GUI.color = o; }
+        static void Icon(Rect r, Sprite s, Color c) { var o = GUI.color; GUI.color = c; GUI.DrawTexture(r, s.texture, ScaleMode.ScaleToFit); GUI.color = o; }
+
+        void OnGUI()
+        {
+            float u = Screen.height / 100f, w = Screen.width;
+            var small = new GUIStyle(GUI.skin.label) { fontSize = (int)(3f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true };
+            var big = new GUIStyle(small) { fontSize = (int)(6.5f * u), fontStyle = FontStyle.Bold };
+            small.normal.textColor = big.normal.textColor = Color.white;
+            var hero = Level.I.hero;
+
+            if (Time.time < flashUntil) Box(new Rect(0, 0, w, Screen.height), new Color(1f, 0f, 0f, 0.35f));
+
+            // Yol çizgisi: atlılar soldan sağdaki kaleye ilerler
+            float left = w * 0.3f, len = w * 0.4f, y = 5f * u, p = Mathf.Clamp01(Elapsed / timeLimit);
+            Color riders = timeLimit - Elapsed < 60f ? new Color(1f, 0.25f, 0.2f) : new Color(1f, 0.7f, 0.2f);
+            Box(new Rect(left, y, len, 0.5f * u), new Color(1f, 1f, 1f, 0.35f));
+            Box(new Rect(left, y, len * p, 0.5f * u), riders);
+            for (int i = 0; i < 3; i++)
+                Box(new Rect(left + len * p - (1f + i * 2f) * u, y - (1.6f + 0.4f * Mathf.Abs(Mathf.Sin(Time.time * 8f + i))) * u, 1.4f * u, 1.8f * u), riders);
+            Box(new Rect(left + len, y - 3f * u, 4f * u, 3.5f * u), new Color(0.6f, 0.6f, 0.7f));
+            for (int i = 0; i < 3; i++) Box(new Rect(left + len + i * 1.5f * u, y - 4f * u, u, u), new Color(0.6f, 0.6f, 0.7f));
+
+            // Çanta: alınmayan eşya koyu durur
+            Color none = new Color(0f, 0f, 0f, 0.45f);
+            Icon(new Rect(2f * u, 2f * u, 7f * u, 7f * u), Art.IronKey, hero.hasIronKey ? Color.white : none);
+            if (hero.hasHandle) Icon(new Rect(10f * u, 2f * u, 7f * u, 7f * u), Art.Handle, Color.white);
+
+            // Defter: bulunan duvar ipuçları, çentik sayısına göre
+            for (int i = 0; i < 4; i++)
+            {
+                float x = w - (27f - i * 6.5f) * u;
+                if (hero.clues[i] == 0) continue;
+                Box(new Rect(x, 2f * u, 6f * u, 8f * u), new Color(0f, 0f, 0f, 0.5f));
+                Icon(new Rect(x + u, 2.6f * u, 4f * u, 4f * u), Art.Symbol(hero.clues[i] - 1), new Color(0.75f, 1f, 1f));
+                for (int n = 0; n <= i; n++) Box(new Rect(x + (3f + (n - i * 0.5f) * 1.1f - 0.25f) * u, 7.4f * u, 0.5f * u, 1.8f * u), new Color(0.75f, 1f, 1f));
+            }
+
+            if (Current == State.Playing)
+            {
+                string prompt = hero.Target is Crate ? "E basılı tut: kutuyu çek" : hero.Target != null ? "E: " + hero.Target.Prompt : hero.Hidden ? "Gölgedesin, görünmüyorsun" : "";
+                if (prompt != "") GUI.Label(new Rect(w * 0.2f, 80f * u, w * 0.6f, 6f * u), prompt, small);
+                if (Time.time < hintUntil)
+                {
+                    Box(new Rect(w * 0.18f, 87f * u, w * 0.64f, 9f * u), new Color(0f, 0f, 0f, 0.7f));
+                    GUI.Label(new Rect(w * 0.19f, 87f * u, w * 0.62f, 9f * u), hint, small);
+                }
+                return;
+            }
+            Box(new Rect(0, 0, w, Screen.height), new Color(0.03f, 0.04f, 0.1f, 0.85f));
+            string title = "", body = "";
+            switch (Current)
+            {
+                case State.Title:
+                    title = "Harput Kalesi'nden Kaçış";
+                    body = "Yıl 1122. Joscelin, kalenin eski su sarnıcındaki zindanda.\nBelek Gazi'nin atlıları dönüş yolunda. Onlar varmadan kaç.\n\nYürü: WASD veya oklar     Sessiz yürü: Shift\nKutu: üstüne yürü, it     E basılı tut, geri çek\nE: meşale söndür/yak, çark çevir, kapı aç\n\nKaranlıkta hareketsiz dur: görünmez olursun.\nAy ışığı sönmez, kutunun arkasına saklan.\n\nBaşla: Space veya Enter";
+                    break;
+                case State.Memory: title = memoryTitle; body = memoryText + "\n\nHarput hatırası " + hero.memories + "/2\n\nDevam: Space"; break;
+                case State.Paused: title = "Durakladı"; body = "Devam: Esc     Baştan başla: R"; break;
+                case State.Won: title = "Zindandan çıktın!"; body = "Süre: " + Mathf.FloorToInt(Elapsed) + " sn     Yakalanma: " + CaughtCount + "     Hatıra: " + hero.memories + "/2\n\nSıradaki bölge: Kale içi\n\nTekrar oyna: R"; break;
+                case State.Lost: title = "Belek Gazi kaleye döndü"; body = "Kaçış yolu kapandı.\n\nTekrar dene: R"; break;
+            }
+            GUI.Label(new Rect(0, 14f * u, w, 12f * u), title, big);
+            GUI.Label(new Rect(w * 0.08f, 28f * u, w * 0.84f, 60f * u), body, small);
+        }
+    }
+}

@@ -25,8 +25,13 @@ public class Noise : MonoBehaviour
         n.line.positionCount = 40;
         n.line.sortingOrder = 10;
         n.Draw();
-        AudioSource.PlayClipAtPoint(Clip(kind), Camera.main != null ? Camera.main.transform.position : (Vector3)pos, Mathf.Clamp01(radius / 12f));
+        Play(kind, pos, Mathf.Clamp01(radius / 12f));
         if (Heard != null) Heard(pos, radius);
+    }
+
+    public static void Play(Surface.Kind kind, Vector2 pos, float volume)
+    {
+        AudioSource.PlayClipAtPoint(Clip(kind), Camera.main != null ? Camera.main.transform.position : (Vector3)pos, volume);
     }
 
     void Update()

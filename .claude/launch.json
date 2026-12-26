@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "web-oyun", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8123", "--bind", "127.0.0.1", "--directory", "Build/Web"], "port": 8123 }
+  ]
+}
