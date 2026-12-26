@@ -111,7 +111,7 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 ## 7. Karakter ve düşmanlar
 
 - **Nöbetçi:** ✅ Yerinde bekler. Oyuncuyu görürse kovalar, gözden kaybederse yerine geri döner.
-- **Oyuncu:** Joscelin mi, adsız mahkûm mu: **karar bekliyor**
+- **Oyuncu:** ✅ Urfa Kontu I. Joscelin. 💡 Yıpranmış soylu kıyafeti, zırhsız ve silahsız; karanlıkta seçilen açık renkli bir pelerin.
 - **Yakalanınca:** 💡 Görülmek yakalanmak değildir, nöbetçi **dokunursa** yakalanılır. O zaman oda başına dönülür, süre akmaya devam eder. Süre biterse oyun kaybedilir. **Hocaya sorulacak:** Kılavuz yakalanmayı kaybetme sayıyor, bu kabul mü?
 
 ### Nöbetçi nasıl davranır 💡
@@ -155,7 +155,14 @@ Her anahtar sonraki bölgenin kapısını açar. Son kapı üç anahtarı birden
 | 2. Kale içi | Yaklaşık 50 kişi tüccar kılığında kaleye girdi | Avluda tüccar yükleri ve sandıkları, gölge yapan saklanma yerleri |
 | 3. Surlar | Joscelin kaleden kaçtı, kral geride kaldı | Gece surlardan kaçış, gökyüzünde yaklaşan şafak |
 
-**Bitiş yazısı:** Kaçan mahkûm yardım getirmek için yola çıkar.
+### Oyundaki yazılar 💡
+
+- **Giriş:** "Yıl 1122. Artuklu beyi Belek Gazi, Urfa Kontu Joscelin'i esir aldı ve Harput Kalesi'ne kapattı. Belek seferde. Gün doğmadan üç anahtarı bul ve kaleden çık."
+- **Kale içi:** "Tüccar kılığındaki dostların avluya sızdı. Sandıkların gölgesini kullan."
+- **Bitiş:** "Joscelin kaleden kaçtı ve yardım aramaya gitti. Belek Gazi geri dönüp Harput'u yeniden aldı."
+- **Bitişte küçük not:** "Bu oyun gerçek olaylardan esinlenen bir kurgudur. Kaçış 1123'te yaşandı."
+
+**Anlatım:** Belek Gazi kötü karakter değil, güçlü ve saygın bir komutan olarak anlatılır.
 
 ## 9. Harput ögeleri
 
