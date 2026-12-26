@@ -77,39 +77,65 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 
 # Bizim dolduracaklarımız
 
+✅ = ekip kararı, 💡 = Claude'un önerisi, onay bekliyor
+
 ## 5. Özgün fikir
 
+💡 **Meşale söndürme:** Meşalenin içinden atılınca meşale söner. Atılma hakkı yenilenir (platform), çevre 3 saniye karanlık olur ve nöbetçiler oyuncuyu göremez (gizlilik). Sonra meşale yeniden yanar.
 
 ## 6. Mekanikler
 
-- 2D platform: koşma, zıplama, atılma
-- Gizlilik: gölgede saklanma, muhafızlara görünmeme
-- Farklı bir platform mekaniği: **karar bekliyor**
-
+- ✅ Dövüş yok. Gizlilik ve platform birleşik.
+- ✅ 2D platform: koşma, zıplama, atılma
+- ✅ Gölgede saklanma: karanlıktaki oyuncu görünmez, ışıktaki görünür
+- ✅ Anahtar bazen bir yerden, bazen nöbetçiden alınır
+- ✅ Işık veya ezber bulmacası
+- 💡 **Nöbetçiden anahtar:** Karanlıkta arkasından yaklaşıp E ile kemerinden alınır. Nöbetçiye zarar verilmez.
+- 💡 **Işık bulmacası:** Meşaleler belli bir sırayla parlar. Oyuncu sırayı ezberler, meşalelerin içinden aynı sırayla atılır. Yanlışta sıra baştan gösterilir.
 
 ## 7. Karakter ve düşmanlar
 
-- Düşman: muhafızlar
-- Oyuncu Joscelin mi, adsız mahkûm mu: **karar bekliyor**
+- **Nöbetçi:** İki nokta arasında yürür, görüş alanı ekranda görünür. Işıkta görürse yakalar.
+- **Oyuncu:** Joscelin mi, adsız mahkûm mu: **karar bekliyor**
+- **Yakalanınca:** 💡 Oda başına dönülür, süre akmaya devam eder. Süre biterse oyun kaybedilir. **Hocaya sorulacak:** Kılavuz yakalanmayı kaybetme sayıyor, bu kabul mü?
 
+## 8. Bölgeler ve anahtarlar
 
-## 8. Bölümler ve anahtarlar
+- ✅ 3 farklı bölge, en az 5 dakika oynanış
+- ✅ Sıra sabit: **Zindan → Kale içi → Surlar**. Rastgelelik sadece bölgenin kendi içinde.
+- ✅ Tarihe uygun olacak
+- ✅ Odalar elle tasarlanır, Dead Cells'teki gibi rastgele birleşir
+- 💡 Bölge başına sabit başlangıç, 3 odalık havuzdan rastgele 2 oda, sabit anahtar odası. Toplam 15 oda, bir oyunda 12'si görünür.
+- 💡 Giriş solda, çıkış sağda, hep aynı yükseklikte. Böylece her oda diğerine uyar.
 
-- Harita, Dead Cells'teki gibi elle tasarlanmış oda parçalarının rastgele birleşmesiyle oluşur. Parçalar birbirine uyar.
-- Anahtarlar haritanın belirli yerlerinde durur.
-- Sıra: anahtarı al, sonraki kısma geç, sonraki anahtarı al.
+| Bölge | Yeni öğrenilen | Anahtar nasıl alınır | Hedef süre |
+|---|---|---|---|
+| 1. Zindan | Zıplama, atılma, meşale söndürme | **Yerden:** Ulaşması zor bir çıkıntıda | 1,5 dk |
+| 2. Kale içi | Devriye gezen nöbetçiler, gölgede ilerleme | **Nöbetçiden:** Karanlıkta kemerinden | 2 dk |
+| 3. Surlar | Art arda atılma, az gölge | **Bulmacadan:** Meşale sırasını ezberleyerek | 2 dk |
 
-**1. Zindan:**
+Her anahtar sonraki bölgenin kapısını açar. Son kapı üç anahtarı birden ister.
 
-**2. Kale içi:**
+💡 Toplam süre sınırı 8 dakika. Testte ayarlanır.
 
-**3. Surlar:**
+### Bölgelerin tarihle bağı 💡
+
+| Bölge | Tarihî dayanak | Oyunda |
+|---|---|---|
+| 1. Zindan | Joscelin 1122'de Harput'ta hapsedildi | Yerin altında hücreler ve taş basamaklar |
+| 2. Kale içi | Yaklaşık 50 kişi tüccar kılığında kaleye girdi | Avluda tüccar yükleri ve sandıkları, gölge yapan saklanma yerleri |
+| 3. Surlar | Joscelin kaleden kaçtı, kral geride kaldı | Gece surlardan kaçış, gökyüzünde yaklaşan şafak |
+
+**Bitiş yazısı:** Kaçan mahkûm yardım getirmek için yola çıkar.
 
 ## 9. Harput ögeleri
 
-1.
-2.
-3.
+1. 💡 **Harput Kalesi:** Bütün mekân; zindan, kale içi, surlar
+2. 💡 **Süt Kalesi efsanesi:** Su az, süt bol olduğu için harca süt katıldığı anlatılır. Beyaz harçlı duvarlar, zıplanabilen duvarları gösterir.
+3. 💡 **Belek Gazi ve 1122 olayı:** Giriş yazısı ve oyunun hikâyesi
+4. 💡 **Eğri minare:** Bitiş ekranında "Bugün Harput" görüntüsünde
+
+**Dikkat:** Eğri minarenin camisi 1156-1157'de yapıldı, 1122'de yoktu. Tarihe uygun kalmak için bölümlerin arka planına koymuyoruz.
 
 ## 10. Görsel ve ses
 
@@ -118,12 +144,12 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 
 ## 11. Görev dağılımı
 
-| Kim | İş |
-|---|---|
-|  |  |
-|  |  |
-|  |  |
-| Claude |  |
+| Kim | İş | Klasör (`Assets/_Game`) |
+|---|---|---|
+| Claude | Hareket, meşale, nöbetçi, anahtar, süre, oda karıştırma kodu | `Scripts` |
+| 1. kişi: ______ | Unity sahnesi, ekranlar, birleştirme, web çıktısı | `Scenes`, `UI` |
+| 2. kişi: ______ | Pixel art ve animasyon | `Art` |
+| 3. kişi: ______ | Oda tasarımı, sesler, test, sunum | `Prefabs`, `Audio` |
 
 ## 12. Sürpriz kural (16:00)
 
