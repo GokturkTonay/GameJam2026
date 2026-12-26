@@ -758,8 +758,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ustten.Game
   timeLimit: 780
-  titleText: "Surlar b\xF6l\xFCm\xFC (deneme)\n\nY\xFCr\xFC: WASD veya oklar    
-    Sessiz y\xFCr\xFC: Shift\nE: kullan     Q: g\xF6lgeye dal\n\nBa\u015Fla: Space
+  titleText: "Surlar b\xF6l\xFCm\xFC (deneme)\n\nY\xFCr\xFC: WASD veya oklar\nE: kullan     Q: g\xF6lgeye dal\n\nBa\u015Fla: Space
     veya Enter"
 --- !u!4 &1958031029
 Transform:

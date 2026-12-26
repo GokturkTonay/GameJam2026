@@ -92,7 +92,7 @@ GENERALİN    topluluk    topluluk    topluluk    MERDİVEN     KULE
 | Askerin görüşü | Ay açıkken 6 kare, bulutta 1,6 kare | Koddaki aydınlık ve karanlık görüşü |
 
 - **Ateş ve meşale bulutta da yanar.** Geçiş yolu ateş ışığının (5,2 kare) dışında kalmalı.
-- **Koşmak 4 kareden duyulur.** Topluluğun yanından Shift ile geçilir.
+- **Adım sesi yok.** Gardiyanlar yürümeyi ve koşmayı duymaz, Shift ile sessiz yürüme de kalktı. Yalnız görüş alanı önemli.
 - Saklanma yerinde ay açıkken de görünmemeli. Zindandaki masa altına saklanma burada da kullanılabilir.
 - Yakalanınca son saklanma yerine dönülür. Her saklanma yeri kayıt noktası olsun.
 
@@ -170,7 +170,7 @@ GENERALİN    topluluk    topluluk    topluluk    MERDİVEN     KULE
 
 ### Ses eklerken
 
-- Dosya adları **aşağıdaki gibi** olsun. Kod sesi adıyla bulacak: `Resources.Load<AudioClip>("Ses/adim_tas")`. Sesleri kodda çalmak Göktürk'ün (koşuda Mustafa'nın) işi.
+- Dosya adları **aşağıdaki gibi** olsun. Kod sesi adıyla bulacak: `Resources.Load<AudioClip>("Ses/kapi_demir")`. Sesleri kodda çalmak Göktürk'ün (koşuda Mustafa'nın) işi.
 - Efektler `.wav`, müzik ve uzun ortam sesleri `.ogg`. Kısa efektlerin başında boşluk kalmasın, yoksa geç çalıyormuş gibi olur.
 - Yalnız **kullanım izni açık** sesleri al (CC0 en rahatı). İnternetten aldığın her sesin adını ve bağlantısını `Audio/KAYNAKLAR.md` dosyasına yaz.
 - Önce **Şart** olanları bitir. **Listedeki bütün dosyalar klasörde ve oyuna bağlı.** Sonradan eklenenler: her bölgeye ayrı müzik (`muzik_avlu`, `muzik_surlar`, `muzik_kule`), harf harf konuşma sesleri (`konus_*`, `konusma_gec`), `hatira`, `saman_dus`, `esek`. Dinlemek için `Araclar/sesleri_dinle.html`, kaynağı için `Assets/_Game/Audio/KAYNAKLAR.md`. `general_bagir`, `gardiyan_kovala` ve `gardiyan_farketti` bilgisayar sesi, ekipten biri aynı adla yeniden kaydederse daha iyi olur.
@@ -190,8 +190,6 @@ GENERALİN    topluluk    topluluk    topluluk    MERDİVEN     KULE
 
 | Dosya | Ne zaman | Nasıl olmalı | Öncelik |
 |---|---|---|---|
-| `adim_tas` | Taşta her adım | Kısa, tok. 2-3 çeşidi olsun: `_1`, `_2`, `_3` | **Şart** |
-| `adim_saman` | Samanda her adım | Çok hafif hışırtı | Yetişirse |
 | `comlek_kirik` | Kırık çömleğe basınca | Keskin çatırtı, oyuncu irkilsin | **Şart** |
 | `tangir` | Ara sahnede arkadan gelen ses | Metal bir şey düşer, yankılı | **Şart** |
 | `anahtar_al` | Her anahtar alındığında | Şıngırtı | **Şart** |
@@ -209,7 +207,7 @@ GENERALİN    topluluk    topluluk    topluluk    MERDİVEN     KULE
 | `gardiyan_kovala` | "!" çıkınca | "Dur!" ya da sert vurgu | **Şart** |
 | `yakalandin` | Yakalanınca | Tek, tok davul | **Şart** |
 
-**Orta salonda ayak sesi olmayacak.** Mustafa'nın kararı, ses eklerken geri getirmeyin.
+**Gizlilik bölümlerinin hiçbirinde ayak sesi olmayacak.** Mekanik tamamen kaldırıldı, ses eklerken geri getirmeyin.
 
 ### Avlu, surlar ve kule
 

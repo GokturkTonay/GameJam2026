@@ -23,6 +23,7 @@
 //sira korkuluk_kuzey 12,4.4 58
 //sira korkuluk_guney 3,12.6 60
 //sira ic_duvar 2.5,4.4 6
+//sira ic_duvar 5.5,4.4 6
 //kapali 2,5 8,11
 //isik 5,7
 //nesne kapi 54,4.45

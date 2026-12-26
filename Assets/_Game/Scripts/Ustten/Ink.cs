@@ -4,8 +4,8 @@ using UnityEngine.InputSystem;
 
 namespace Ustten
 {
-    /// Gölgeye dalma. Sahnede bu bileşen varsa gölgeler yerde mor göl gibi görünür, Q ile içine dalınır,
-    /// is kesesiyle ışıklı yere geçici gölge boyanır. Sahnede yoksa oyun eski halinde çalışır.
+    /// Gölgeye dalma. Gölgeler yerde koyu göl gibi görünür, Q ile içine dalınır, is kesesiyle ışıklı yere
+    /// geçici gölge boyanır. Sahneye konmasına gerek yok, Level kendisi ekler. Işık hesabı LevelLight.cs içinde.
     public class Ink : MonoBehaviour
     {
         public static Ink I { get; private set; }
@@ -27,13 +27,11 @@ namespace Ustten
         public float Breath { get; private set; }
         public Sprite SwimSprite { get; private set; }
 
-        const int Res = 8;
+        const int Res = Level.Fine;
         int w, h;
-        bool[] floor, moon, natural;
         float[] sootUntil;
         Color32[] pixels;
         Texture2D tex;
-        int lightState = -1;
         float nextDraw, refill;
         Sprite ball;
         SpriteRenderer barBack, barFill;
@@ -47,7 +45,6 @@ namespace Ustten
         void Start()
         {
             w = L.W * Res; h = L.H * Res;
-            floor = new bool[w * h]; moon = new bool[w * h]; natural = new bool[w * h];
             sootUntil = new float[w * h]; pixels = new Color32[w * h];
             Soot = maxSoot;
             Breath = breathTime;
@@ -56,16 +53,14 @@ namespace Ustten
             SwimSprite = Blob(16, 10, true);
             ball = Blob(8, 8, false);
             ReadMap();
-            tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            Level.Draw("Golge golu", Sprite.Create(tex, new Rect(0, 0, w, h), Vector2.zero, Res), new Vector2(-0.5f, -0.5f), -65, transform);
-            BakeShadows();
+            tex = new Texture2D(w, h, TextureFormat.RGBA32, false, true) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            Shader.SetGlobalTexture("_GolgeTex", tex);
             Paint();
         }
 
-        // Haritadaki ek işaretler: '*' ay ışığı, 's' is kesesi, "//ipucu sütun yazı" satırları.
+        // Haritadaki "//ipucu sütun yazı" satırları.
         void ReadMap()
         {
-            var rows = new List<string>();
             foreach (var raw in L.map.text.Replace("\r", "").Split('\n'))
             {
                 if (raw.StartsWith("//ipucu "))
@@ -74,95 +69,27 @@ namespace Ustten
                     hintCells.Add(new Vector2Int(int.Parse(p[0]), 0));
                     hintTexts.Add(p[1]);
                 }
-                else if (raw.Length > 0 && !raw.StartsWith("//") && !raw.StartsWith("nobetci")) rows.Add(raw);
             }
-            for (int cy = 0; cy < L.H; cy++)
-                for (int cx = 0; cx < L.W; cx++)
-                {
-                    char ch = cx < rows[L.H - 1 - cy].Length ? rows[L.H - 1 - cy][cx] : '#';
-                    var c = new Vector2Int(cx, cy);
-                    for (int i = 0; i < Res * Res; i++)
-                    {
-                        int k = (cy * Res + i / Res) * w + cx * Res + i % Res;
-                        floor[k] = !L.IsWall(c);
-                        moon[k] = L.Moonlit(c);
-                    }
-                    if (ch != 's') continue;
-                    var r = Level.Draw("Is kesesi", ball, c, Level.Order(cy), transform);
-                    var pouch = r.gameObject.AddComponent<SootPouch>();
-                    pouch.cell = c; pouch.view = r;
-                    L.things.Add(pouch);
-                }
         }
 
         // --- Gölge sorguları ---
-        int Index(Vector2 p)
-        {
-            int x = Mathf.FloorToInt((p.x + 0.5f) * Res), y = Mathf.FloorToInt((p.y + 0.5f) * Res);
-            return x < 0 || y < 0 || x >= w || y >= h ? -1 : y * w + x;
-        }
-
         /// Bu noktada içine dalınabilecek gölge var mı? Ekranda görünen gölgeyle birebir aynıdır.
-        public bool Dark(Vector2 p) { int i = Index(p); return i >= 0 && Dark(i); }
-        bool Dark(int i) { return natural[i] || (floor[i] && sootUntil[i] > Time.time); }
+        public bool Dark(Vector2 p) { int i = L.FineIndex(p); return i >= 0 && Dark(i); }
+        bool Dark(int i) { return L.FloorAt(i) && (!L.LitAt(i) || (sootUntil[i] > Time.time && !L.MoonAt(i))); }
 
-        // Meşale sönünce, yanınca veya kutu yer değiştirince gölgeler yeniden hesaplanır.
-        int LightState()
-        {
-            int s = L.MoonOn ? 17 : 18;
-            foreach (var t in L.things)
-            {
-                var torch = t as Torch;
-                if (torch != null) s = s * 31 + (torch.On ? 1 : 2);
-                else if (t.BlocksSight) s = s * 31 + t.cell.x * 1000 + t.cell.y;
-            }
-            return s;
-        }
-
-        void BakeShadows()
-        {
-            lightState = LightState();
-            for (int i = 0; i < natural.Length; i++) natural[i] = floor[i] && !(moon[i] && L.MoonOn);
-            float r = L.torchRadius;
-            foreach (var t in L.things)
-            {
-                var torch = t as Torch;
-                if (torch == null || !torch.On) continue;
-                Vector2 o = torch.LightPoint;
-                int x0 = Mathf.Max(0, (int)((o.x + 0.5f - r) * Res)), x1 = Mathf.Min(w - 1, (int)((o.x + 0.5f + r) * Res));
-                int y0 = Mathf.Max(0, (int)((o.y + 0.5f - r) * Res)), y1 = Mathf.Min(h - 1, (int)((o.y + 0.5f + r) * Res));
-                for (int y = y0; y <= y1; y++)
-                    for (int x = x0; x <= x1; x++)
-                    {
-                        int i = y * w + x;
-                        if (!natural[i]) continue;
-                        var p = new Vector2((x + 0.5f) / Res - 0.5f, (y + 0.5f) / Res - 0.5f);
-                        if ((p - o).sqrMagnitude < r * r && L.Clear(o, p)) natural[i] = false;
-                    }
-            }
-        }
-
-        static readonly Color32 none = new Color32(0, 0, 0, 0), deep = new Color32(38, 20, 84, 225), wave = new Color32(66, 38, 134, 232), rim = new Color32(168, 128, 255, 255),
-            cloud = new Color32(38, 20, 84, 95), cloudWave = new Color32(66, 38, 134, 120); // bulutun gölgesi: altındaki zemin seçilsin
-
+        /// Gölge dokusunu doldurur: kırmızı kanal gölge, yeşil kanal zemin. Görünüşünü Isikli.shader verir.
         void Paint()
         {
-            float t = Time.time;
-            for (int y = 0; y < h; y++)
-                for (int x = 0; x < w; x++)
+            var r = Level.Visible(Res, w, h);
+            for (int y = r.yMin; y < r.yMax; y++)
+                for (int x = r.xMin; x < r.xMax; x++)
                 {
                     int i = y * w + x;
-                    if (!Dark(i)) { pixels[i] = none; continue; }
-                    // Işıkla sınırı parlak çizgi: nereye kadar yüzülebildiği uzaktan belli olsun
-                    bool edge = Lit(x - 1, y) || Lit(x + 1, y) || Lit(x, y - 1) || Lit(x, y + 1);
-                    bool crest = Mathf.Sin(x * 0.35f + t * 1.6f) + Mathf.Sin(y * 0.55f + x * 0.12f - t * 1.1f) > 1.45f;
-                    pixels[i] = edge ? rim : moon[i] ? (crest ? cloudWave : cloud) : crest ? wave : deep;
+                    pixels[i] = !L.FloorAt(i) ? new Color32(0, 0, 0, 255) : Dark(i) ? new Color32(255, 255, 0, 255) : new Color32(0, 255, 0, 255);
                 }
             tex.SetPixels32(pixels);
             tex.Apply(false);
         }
-
-        bool Lit(int x, int y) { int i = y * w + x; return x >= 0 && y >= 0 && x < w && y < h && floor[i] && !Dark(i); }
 
         // --- İs atma ---
         /// Hedefe doğru is atar. Duvara gelince önünde durur.
@@ -172,6 +99,7 @@ namespace Ustten
             if (!hasSoot || hero.Diving) return false;
             if (Soot <= 0) { Game.I.Say("İs bitti. Gerçek gölgede yüzersen dolar."); return false; }
             Soot--;
+            Fx.Play(Fx.Sound.Throw, 0.4f);
             Vector2 from = hero.Pos, d = Vector2.ClampMagnitude(target - from, throwRange), at = from;
             int n = Mathf.CeilToInt(d.magnitude / 0.1f);
             for (int i = 1; i <= n; i++)
@@ -190,11 +118,15 @@ namespace Ustten
             foreach (var t in L.things)
             {
                 var torch = t as Torch;
-                if (torch != null && torch.On && Vector2.Distance(torch.LightPoint, at) < 1f) torch.Set(false);
+                if (torch != null && torch.On && !torch.big && Vector2.Distance(torch.LightPoint, at) < 1f) torch.Set(false);
             }
+            if (L.boss != null) L.boss.Soot(at);
             int cx = (int)((at.x + 0.5f) * Res), cy = (int)((at.y + 0.5f) * Res), r = Mathf.CeilToInt(splatRadius * 1.2f * Res);
+            Fx.Burst(at, 26, new Color(0.35f, 0.2f, 0.75f), 3.6f, 0.26f, 0.5f, 0.5f);
+            Fx.Play(Fx.Sound.Splat, 0.55f);
+            CameraRig.Shake(0.06f);
             float seed = Random.value * 9f;
-            bool onMoon = false;
+            bool onMoon = false, onWater = false;
             for (int y = Mathf.Max(0, cy - r); y <= Mathf.Min(h - 1, cy + r); y++)
                 for (int x = Mathf.Max(0, cx - r); x <= Mathf.Min(w - 1, cx + r); x++)
                 {
@@ -202,18 +134,19 @@ namespace Ustten
                     var p = new Vector2((x + 0.5f) / Res - 0.5f, (y + 0.5f) / Res - 0.5f);
                     Vector2 d = p - at;
                     float a = Mathf.Atan2(d.y, d.x), k = d.magnitude / (splatRadius * (1f + 0.1f * Mathf.Sin(a * 5f + seed) + 0.06f * Mathf.Sin(a * 9f - seed)));
-                    if (k > 1f || !floor[i] || !L.Clear(at, p)) continue;
-                    if (moon[i] && L.MoonOn) { onMoon = true; continue; } // ay ışığı isi siler
+                    if (k > 1f || !L.FloorAt(i) || !L.Clear(at, p)) continue;
+                    if (L.Ground(Level.Cell(p)) == '~') { onWater = true; continue; } // su isi alıp götürür
+                    if (L.MoonAt(i)) { onMoon = true; continue; } // ay ışığı isi siler
                     sootUntil[i] = Mathf.Max(sootUntil[i], Time.time + splatLife - 2f * k); // kenardan içe doğru erir
                 }
-            if (onMoon) Game.I.Say("Ay ışığı isi siler. Orayı yürüyerek geç.");
+            if (onWater) Game.I.Say("Su isi tutmaz. Buradaki ışığı başka yoldan kes.");
+            else if (onMoon) Game.I.Say("Ay ışığı isi siler. Orada gölgeyi bir eşya düşürmeli.");
             nextDraw = 0f;
         }
 
         void Update()
         {
             if (Time.timeScale == 0f) return;
-            if (LightState() != lightState) { BakeShadows(); nextDraw = 0f; }
             var hero = L.hero;
             if (!hero.external)
             {
@@ -222,8 +155,8 @@ namespace Ustten
                 if (k != null && k.fKey.wasPressedThisFrame) Throw(hero.Pos + (Vector2)hero.Facing * 3f);
             }
             Breath = Mathf.Clamp(Breath + Time.deltaTime * (hero.Diving ? -1f : breathTime / breathRefill), 0f, breathTime);
-            int at = Index(hero.Pos);
-            refill = hero.Diving && at >= 0 && natural[at] && Soot < maxSoot ? refill + Time.deltaTime : 0f;
+            int at = L.FineIndex(hero.Pos);
+            refill = hero.Diving && at >= 0 && !L.LitAt(at) && Soot < maxSoot ? refill + Time.deltaTime : 0f;
             if (refill >= refillTime) { refill = 0f; Soot++; }
             for (int i = 0; i < hintCells.Count; i++)
                 if (hero.Pos.x >= hintCells[i].x) { Game.I.Say(hintTexts[i]); hintCells.RemoveAt(i); hintTexts.RemoveAt(i); break; }
@@ -258,12 +191,10 @@ namespace Ustten
         {
             if (Game.I.Current != Game.State.Playing) return;
             float u = Screen.height / 100f;
-            var style = new GUIStyle(GUI.skin.label) { fontSize = (int)(3f * u), alignment = TextAnchor.MiddleLeft };
-            style.normal.textColor = Color.white;
             string dive = L.hero.Diving ? "Q: Gölgeden çık" : Dark(L.hero.Pos) ? "Q: Gölgeye dal" : "";
-            GUI.Label(new Rect(3f * u, 90f * u, 40f * u, 6f * u), dive, style);
+            TextFx.Draw(dive.Replace("Q:", "~Q~:"), new Rect(3f * u, 91f * u, 40f * u, 6f * u), 3f * u, 9999f, false);
             if (!hasSoot) return;
-            GUI.Label(new Rect(3f * u, 82f * u, 10f * u, 6f * u), "İs", style);
+            TextFx.Draw("İs", new Rect(3f * u, 83f * u, 10f * u, 6f * u), 3f * u, 9999f, false);
             var old = GUI.color;
             for (int i = 0; i < maxSoot; i++)
             {
@@ -301,21 +232,6 @@ namespace Ustten
             transform.position = Vector2.Lerp(from, to, t) + Vector2.up * Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI) * 0.7f;
             if (t < 1f) return;
             Ink.I.Splat(to);
-            Destroy(gameObject);
-        }
-    }
-
-    /// Yerden alınan is kesesi: boyamayı açar.
-    public class SootPouch : Thing
-    {
-        void Update()
-        {
-            transform.position = new Vector2(cell.x, cell.y + 0.15f + 0.07f * Mathf.Sin(Time.time * 3f));
-            if (L.hero.Diving || Vector2.Distance(L.hero.Pos, cell) > 0.8f) return;
-            Ink.I.hasSoot = true;
-            L.hero.checkpoint = cell;
-            Game.I.Say("İs kesesi! Fareyle tıkla (veya F): ışıklı yere gölge boya. Meşaleye atarsan söner.");
-            L.things.Remove(this);
             Destroy(gameObject);
         }
     }

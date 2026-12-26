@@ -35,11 +35,11 @@ namespace Ustten
         {
             if (tur == "kapi")
             {
-                kapi = Level.Draw("Kule kapisi", Cizim("son_kapi_kilitli", Art.DoorClosed), at, Level.Order(at.y), L.transform);
+                kapi = Dik("Kule kapisi", Cizim("son_kapi_kilitli", Art.DoorClosed), at, 2);
                 var t = Ekle<KuleKapisi>("Kule kapisi", null, at);
                 t.view = kapi;
             }
-            else if (tur == "anahtar" && !Game.I.Var(Anahtar.Kule)) Ekle<BolgeAnahtari>("Kule anahtari", Art.IronKey, at).hangi = Anahtar.Kule;
+            else if (tur == "anahtar" && !Game.I.Var(Anahtar.Kule)) Ekle<BolgeAnahtari>("Kule anahtari", Art.BronzeKey, at).hangi = Anahtar.Kule;
         }
 
         protected override void Basla()
@@ -121,7 +121,7 @@ namespace Ustten
         protected override void Nesne(string tur, Vector2 at)
         {
             if (tur == "sandik") sandik = Ekle<HaritaSandigi>("Sandik", Cizim("ceyiz_sandigi", Art.Crate), at);
-            else if (tur == "anahtar") Ekle<BolgeAnahtari>("Sandik anahtari", Art.IronKey, at).hangi = Anahtar.Sandik;
+            else if (tur == "anahtar") Ekle<BolgeAnahtari>("Sandik anahtari", Art.SilverKey, at).hangi = Anahtar.Sandik;
         }
 
         protected override void Basla() { hedef = "Odayı ara, sandığı aç"; SahneBaslat(Ac(0.6f), () => { }); }

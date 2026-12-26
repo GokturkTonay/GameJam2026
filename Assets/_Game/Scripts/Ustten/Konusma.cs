@@ -46,6 +46,9 @@ namespace Ustten
 
         void Karakter(string ses, float harfHizi, int kacHarfte, float tonOynamasi) { ad = ses; hiz = harfHizi; aralik = kacHarfte; oynama = tonOynamasi; }
 
+        /// Şu ana kadar kaç harf söylendi? Alttaki ipucu yazısı buna göre açılır.
+        public static float Yazilan { get { return Bitti ? 9999f : I.yazilan; } }
+
         /// Yazının kalanını hemen gösterir.
         public static void Tamamla() { if (I != null) I.yazilan = I.metin.Length; }
         /// Konuşmayı keser.

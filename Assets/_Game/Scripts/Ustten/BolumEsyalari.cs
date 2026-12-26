@@ -17,6 +17,7 @@ namespace Ustten
         void Update()
         {
             if (ad == null) return;
+            Halo();
             int f = (int)(Time.time * 7f + cell.x) % 2;
             view.sprite = Bolum.I.Cizim(ad + "_" + f, Art.Torch(true, f));
         }
