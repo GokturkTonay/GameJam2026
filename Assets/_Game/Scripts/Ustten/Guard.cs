@@ -33,12 +33,21 @@ namespace Ustten
         protected TextMesh sign;
         SpriteRenderer lamp;
         Mesh cone;
+        Material coneMat;
+        Color coneTone;
+        float coneReach, coneFill;
+        const int Rays = 96;
+        static readonly Vector3[] coneAt = new Vector3[Rays + 2];
+        static readonly Vector4[] coneUv = new Vector4[Rays + 2];
+        static readonly Color[] coneColor = new Color[Rays + 2];
+        static int[] coneTri;
         protected MeshRenderer coneView;
         protected Level L { get { return Level.I; } }
 
         protected virtual void Start()
         {
             Level.Draw("Golge", Art.Shadow, transform.position, -60, transform);
+            CastShadow.Add(view);
             var s = new GameObject("Isaret");
             s.transform.SetParent(transform, false);
             s.transform.localPosition = new Vector3(0f, 1.6f, 0f);
@@ -52,10 +61,12 @@ namespace Ustten
             var c = new GameObject("Gorus");
             c.transform.SetParent(transform.parent, false);
             cone = new Mesh();
+            cone.MarkDynamic();
             c.AddComponent<MeshFilter>().mesh = cone;
             coneView = c.AddComponent<MeshRenderer>();
-            coneView.material = new Material(Shader.Find("Sprites/Default")); // URP sprite malzemesi mesh çizmez
-            coneView.sortingOrder = 5001;
+            coneMat = Art.NewSight();
+            coneView.sharedMaterial = coneMat;
+            coneView.sortingOrder = -56; // yere serilir: eşya ve karakterler önünde durur
             ResetGuard();
         }
 
@@ -249,6 +260,9 @@ namespace Ustten
             if (Mathf.Abs(look.x) > 0.2f) facesLeft = look.x < 0f;
             view.sprite = Pose(Mathf.Abs(look.x) >= Mathf.Abs(look.y) ? 2 : look.y > 0 ? 1 : 0, moving ? (int)walk % 2 + 1 : 0);
             view.flipX = facesLeft;
+            // Bir şey fark edince irkilir
+            float startle = (Current == State.Noticed || Current == State.Chase) && stateTime < 0.35f ? Mathf.Sin(stateTime / 0.35f * Mathf.PI) : 0f;
+            Level.Breathe(transform, moving, patrol[0].x + patrol[0].y, startle);
             coneView.enabled = Current != State.Sleep;
             if (lantern)
             {
@@ -261,26 +275,53 @@ namespace Ustten
             bool alert = Current == State.Noticed || Current == State.Investigate || Current == State.Search;
             sign.text = Current == State.Chase ? "!" : alert ? "?" : Current == State.Relight ? "..." : "";
             sign.color = Current == State.Chase ? new Color(1f, 0.3f, 0.25f) : new Color(1f, 0.85f, 0.3f);
-            Color c = Current == State.Chase ? new Color(1f, 0.2f, 0.15f, 0.3f) : alert ? new Color(1f, 0.75f, 0.15f, 0.26f) : lantern ? new Color(1f, 0.8f, 0.35f, 0.3f) : new Color(1f, 0.95f, 0.7f, 0.15f);
-
-            const int n = 28;
-            var v = new Vector3[n + 2];
-            var col = new Color[n + 2];
-            var tri = new int[n * 3];
-            v[0] = pos; col[0] = c;
-            float max = Current == State.Chase ? chaseViewDistance : viewDistance;
-            for (int i = 0; i <= n; i++)
-            {
-                float a = (lookAngle - halfAngle + 2f * halfAngle * i / n) * Mathf.Deg2Rad, d = 0f;
-                var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
-                while (d < max && !L.Opaque(Level.Cell(pos + dir * (d + 0.1f)))) d += 0.1f;
-                v[i + 1] = pos + dir * d;
-                col[i + 1] = new Color(c.r, c.g, c.b, c.a * 0.35f);
-                if (i < n) { tri[i * 3] = 0; tri[i * 3 + 1] = i + 2; tri[i * 3 + 2] = i + 1; }
-            }
-            cone.Clear();
-            cone.vertices = v; cone.colors = col; cone.triangles = tri;
-            cone.RecalculateBounds();
+            DrawSight(alert, dt);
         }
+
+        /// Görüş alanı: ışınlar duvara ve görüşü kesen eşyaya çarpınca durur.
+        void DrawSight(bool alert, float dt)
+        {
+            if (!coneView.enabled) return;
+            bool chase = Current == State.Chase;
+            Color want = chase ? new Color(1f, 0.2f, 0.12f, 0.72f) : alert ? new Color(1f, 0.6f, 0.12f, 0.62f) : lantern ? new Color(1f, 0.72f, 0.3f, 0.5f) : new Color(1f, 0.84f, 0.52f, 0.42f);
+            float k = 1f - Mathf.Exp(-10f * dt);
+            coneTone = Color.Lerp(coneTone, want, k);
+            float max = chase ? chaseViewDistance : viewDistance;
+            coneReach = coneReach < 1f ? max : Mathf.Lerp(coneReach, max, k);
+            // Fark ederken içi kırmızıyla dolar: dolunca kovalar
+            coneFill = Current == State.Noticed ? Mathf.Clamp01(stateTime / noticeTime) : Mathf.MoveTowards(coneFill, 0f, dt * 4f);
+
+            coneAt[0] = pos;
+            coneUv[0] = Vector4.zero;
+            coneColor[0] = coneTone;
+            for (int i = 0; i <= Rays; i++)
+            {
+                float a = (lookAngle - halfAngle + 2f * halfAngle * i / Rays) * Mathf.Deg2Rad;
+                var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                bool hit;
+                float d = L.Reach(pos, dir, coneReach, out hit);
+                coneAt[i + 1] = pos + dir * d;
+                coneUv[i + 1] = new Vector4(1f, d, hit ? 1f : 0f, 0f);
+                coneColor[i + 1] = new Color(coneTone.r, coneTone.g, coneTone.b, coneTone.a * 0.25f);
+            }
+            cone.vertices = coneAt;
+            cone.SetUVs(0, coneUv);
+            cone.colors = coneColor;
+            if (cone.GetIndexCount(0) == 0)
+            {
+                if (coneTri == null)
+                {
+                    coneTri = new int[Rays * 3];
+                    for (int i = 0; i < Rays; i++) { coneTri[i * 3 + 1] = i + 2; coneTri[i * 3 + 2] = i + 1; }
+                }
+                cone.triangles = coneTri;
+            }
+            cone.RecalculateBounds();
+            coneMat.SetColor("_Renk", coneTone);
+            coneMat.SetVector("_Merkez", new Vector4(pos.x, pos.y, lookAngle * Mathf.Deg2Rad, halfAngle * Mathf.Deg2Rad));
+            coneMat.SetVector("_Menzil", new Vector4(coneReach, darkViewDistance, coneFill, 0f));
+        }
+
+        void OnDestroy() { if (cone != null) Destroy(cone); if (coneMat != null) Destroy(coneMat); }
     }
 }

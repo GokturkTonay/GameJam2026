@@ -3,10 +3,10 @@ using UnityEngine.InputSystem;
 
 namespace Ustten
 {
-    /// Joscelin: sekiz yöne yürür, Shift ile sessiz yürür, kutu iter ve çeker, Q ile gölgeye dalar.
+    /// Joscelin: sekiz yöne yürür, kutu iter ve çeker, Q ile gölgeye dalar.
     public class Hero : MonoBehaviour
     {
-        public float runSpeed = 4.6f, sneakSpeed = 2.2f;
+        public float runSpeed = 4.6f;
         public SpriteRenderer view;
 
         [System.NonSerialized] public bool hasHandle, hasIronKey, hasBronzeKey, hasSilverKey, hasClapper;
@@ -15,7 +15,7 @@ namespace Ustten
         public readonly int[] clues = new int[4]; // clues[sıra] = sembol + 1, 0 = bulunmadı
 
         // Girdi. external açıkken klavye okunmaz (test için).
-        [System.NonSerialized] public bool external, sneak, hold;
+        [System.NonSerialized] public bool external, hold;
         [System.NonSerialized] public Vector2 move;
         bool use, dive;
         public void PressUse() { use = true; }
@@ -46,6 +46,7 @@ namespace Ustten
             Level.Stand(transform);
             var s = Level.Draw("Golge", Art.Shadow, Pos, -60, transform);
             s.transform.localPosition = new Vector3(0f, 0.02f, 0f);
+            CastShadow.Add(view);
             Show(false);
         }
 
@@ -64,7 +65,6 @@ namespace Ustten
             {
                 move.x = (k.dKey.isPressed || k.rightArrowKey.isPressed ? 1 : 0) - (k.aKey.isPressed || k.leftArrowKey.isPressed ? 1 : 0);
                 move.y = (k.wKey.isPressed || k.upArrowKey.isPressed ? 1 : 0) - (k.sKey.isPressed || k.downArrowKey.isPressed ? 1 : 0);
-                sneak = k.leftShiftKey.isPressed || k.rightShiftKey.isPressed;
                 hold = k.eKey.isPressed;
                 if (k.eKey.wasPressedThisFrame) use = true;
                 if (k.qKey.wasPressedThisFrame) dive = true;
@@ -96,7 +96,7 @@ namespace Ustten
             if (v.sqrMagnitude > 0.01f)
                 Facing = Mathf.Abs(v.x) >= Mathf.Abs(v.y) ? new Vector2Int(v.x > 0 ? 1 : -1, 0) : new Vector2Int(0, v.y > 0 ? 1 : -1);
             char ground = L.Ground(Level.Cell(Pos));
-            float speed = (sneak ? sneakSpeed : runSpeed) * (ground == ',' ? 0.7f : ground == '~' ? 0.65f : 1f);
+            float speed = runSpeed * (ground == ',' ? 0.7f : ground == '~' ? 0.65f : 1f);
             Vector2 before = Pos;
             MoveAxis(new Vector2(v.x * speed * dt, 0f));
             MoveAxis(new Vector2(0f, v.y * speed * dt));
@@ -134,7 +134,7 @@ namespace Ustten
             {
                 if (Ink.I.Breath < Ink.I.minBreath) Game.I.Say("Nefesin dolmadı, biraz bekle.");
                 else if (Ink.I.Dark(Pos) || SnapToDark()) { Diving = true; Splash(); Ses.Cal("golge_dal"); }
-                else Game.I.Say("Burada gölge yok. Mor gölgenin üstüne gel.");
+                else Game.I.Say("Burada gölge yok. Koyu gölgenin üstüne gel.");
             }
         }
 
@@ -272,13 +272,13 @@ namespace Ustten
             slide = 0f;
         }
 
+        /// Ayağının kaldırdığı toz. Adımlar ses çıkarmaz.
         void Steps(char ground, bool moved)
         {
             if (!moved || Time.time < stepAt) return;
-            stepAt = Time.time + (sneak ? 0.45f : 0.28f);
-            Noise.Emit(Pos, Noise.Radius(ground, sneak), ground);
+            stepAt = Time.time + 0.28f;
             var dust = ground == '~' ? new Color(0.6f, 0.8f, 1f, 0.7f) : ground == ';' ? new Color(0.8f, 0.45f, 0.3f, 0.8f) : new Color(0.65f, 0.58f, 0.48f, 0.4f);
-            for (int i = 0; i < (sneak ? 1 : 3); i++) Fx.Add(Pos + Random.insideUnitCircle * 0.15f, new Vector2(Random.Range(-0.6f, 0.6f), Random.Range(0.2f, 0.7f)), dust, 0.13f, 0.35f);
+            for (int i = 0; i < 3; i++) Fx.Add(Pos + Random.insideUnitCircle * 0.15f, new Vector2(Random.Range(-0.6f, 0.6f), Random.Range(0.2f, 0.7f)), dust, 0.13f, 0.35f);
         }
 
         Thing FindTarget()
@@ -300,13 +300,14 @@ namespace Ustten
         {
             transform.position = Pos;
             view.sortingOrder = Level.Order(Pos.y - 0.1f);
-            walk = moving ? walk + Time.deltaTime * (sneak ? 5f : 9f) : 0f;
+            walk = moving ? walk + Time.deltaTime * 9f : 0f;
             int step = moving ? (int)walk % 2 + 1 : 0;
             if (Facing.x != 0) facesLeft = Facing.x < 0;
-            var drawn = moving ? Art.Frame(sneak ? "mahkum_egil_yuru" : "mahkum_kos", sneak ? 4 : 6, Time.time, sneak ? 6f : 11f)
-                : sneak ? Art.Frame("mahkum_egil", 2, Time.time, 2f) : Art.Frame("mahkum_bekle", 4, Time.time, 4f);
+            var drawn = moving ? Art.Frame("mahkum_kos", 6, Time.time, 11f)
+                : Art.Frame("mahkum_bekle", 4, Time.time, 4f);
             view.sprite = drawn != null ? drawn : Art.Hero(Facing.y > 0 ? 1 : Facing.x != 0 ? 2 : 0, step);
             view.flipX = drawn != null ? facesLeft : Facing.x < 0;
+            Level.Breathe(transform, moving, 0f);
             view.color = L.IsLit(Pos) ? Color.white : new Color(0.75f, 0.8f, 1f);
         }
     }

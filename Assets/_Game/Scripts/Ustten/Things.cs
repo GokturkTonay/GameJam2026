@@ -59,7 +59,7 @@ namespace Ustten
     {
         public bool big;
         public Level.Mask mask;
-        SpriteRenderer flame;
+        SpriteRenderer flame, halo;
         float emberAt;
         public override bool Blocks { get { return big; } }
         public bool On { get; private set; } = true;
@@ -80,8 +80,25 @@ namespace Ustten
             if (on) Fx.Burst(transform.position, 12, new Color(1f, 0.6f, 0.2f), 2f, 0.16f, 0.5f, 1f);
             else for (int i = 0; i < 12; i++) Fx.Add((Vector2)transform.position + Random.insideUnitCircle * 0.2f, new Vector2(Random.Range(-0.3f, 0.3f), Random.Range(0.8f, 1.8f)), new Color(0.55f, 0.55f, 0.62f, 0.5f), 0.3f, 1f);
         }
+        // Ateşin havadaki ışığı: hafifçe titrer, sönünce kaybolur
+        protected void Halo()
+        {
+            if (halo == null)
+            {
+                halo = Level.Draw("Hale", Art.Halo, transform.position + new Vector3(0f, big ? 0.75f : 0.35f, 0f), 5001, transform);
+                halo.sharedMaterial = Art.GlowMat;
+                if (!big) view.sharedMaterial = Art.Plain;
+            }
+            float k = Mathf.PerlinNoise(Time.time * 5f, cell.x * 3.7f + cell.y);
+            halo.enabled = On;
+            halo.transform.localScale = Vector3.one * (big ? 1.05f : 0.8f) * (0.94f + 0.12f * k);
+            halo.color = new Color(1f, 0.55f, 0.2f, 0.12f + 0.04f * k);
+            if (!big) view.color = On ? Color.white : new Color(0.5f, 0.5f, 0.56f);
+        }
+
         void Update()
         {
+            Halo();
             // Yükselen kıvılcımlar
             if (On && Time.time > emberAt)
             {
@@ -91,7 +108,7 @@ namespace Ustten
             if (big)
             {
                 // Çanağın üstünde meşale alevi; çubuğu çanağın arkasında kalır
-                if (flame == null) { flame = Level.Draw("Alev", null, transform.position, view.sortingOrder - 1, transform); flame.transform.localPosition = new Vector3(0f, 0.5f, 0f); flame.transform.localScale = new Vector3(1.25f, 1.1f, 1f); }
+                if (flame == null) { flame = Level.Draw("Alev", null, transform.position, view.sortingOrder - 1, transform); flame.transform.localPosition = new Vector3(0f, 0.5f, 0f); flame.transform.localScale = new Vector3(1.25f, 1.1f, 1f); flame.sharedMaterial = Art.Plain; }
                 flame.sprite = Art.Flame(Time.time + cell.x * 0.37f) ?? Art.Torch(true, (int)(Time.time * 6f) % 2);
                 return;
             }

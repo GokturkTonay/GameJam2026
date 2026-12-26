@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace Ustten
 {
-    /// Gölgeye dalma. Gölgeler yerde mor göl gibi görünür, Q ile içine dalınır, is kesesiyle ışıklı yere
+    /// Gölgeye dalma. Gölgeler yerde koyu göl gibi görünür, Q ile içine dalınır, is kesesiyle ışıklı yere
     /// geçici gölge boyanır. Sahneye konmasına gerek yok, Level kendisi ekler. Işık hesabı LevelLight.cs içinde.
     public class Ink : MonoBehaviour
     {
@@ -53,8 +53,8 @@ namespace Ustten
             SwimSprite = Blob(16, 10, true);
             ball = Blob(8, 8, false);
             ReadMap();
-            tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            Level.Draw("Golge golu", Sprite.Create(tex, new Rect(0, 0, w, h), Vector2.zero, Res), new Vector2(-0.5f, -0.5f), -65, transform);
+            tex = new Texture2D(w, h, TextureFormat.RGBA32, false, true) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            Shader.SetGlobalTexture("_GolgeTex", tex);
             Paint();
         }
 
@@ -77,26 +77,19 @@ namespace Ustten
         public bool Dark(Vector2 p) { int i = L.FineIndex(p); return i >= 0 && Dark(i); }
         bool Dark(int i) { return L.FloorAt(i) && (!L.LitAt(i) || (sootUntil[i] > Time.time && !L.MoonAt(i))); }
 
-        static readonly Color32 none = new Color32(0, 0, 0, 0), deep = new Color32(38, 20, 84, 225), wave = new Color32(66, 38, 134, 232), rim = new Color32(168, 128, 255, 255);
-
+        /// Gölge dokusunu doldurur: kırmızı kanal gölge, yeşil kanal zemin. Görünüşünü Isikli.shader verir.
         void Paint()
         {
-            float t = Time.time;
             var r = Level.Visible(Res, w, h);
             for (int y = r.yMin; y < r.yMax; y++)
                 for (int x = r.xMin; x < r.xMax; x++)
                 {
                     int i = y * w + x;
-                    if (!Dark(i)) { pixels[i] = none; continue; }
-                    // Işıkla sınırı parlak çizgi: nereye kadar yüzülebildiği uzaktan belli olsun
-                    bool edge = Lit(x - 1, y) || Lit(x + 1, y) || Lit(x, y - 1) || Lit(x, y + 1);
-                    pixels[i] = edge ? rim : Mathf.Sin(x * 0.35f + t * 1.6f) + Mathf.Sin(y * 0.55f + x * 0.12f - t * 1.1f) > 1.45f ? wave : deep;
+                    pixels[i] = !L.FloorAt(i) ? new Color32(0, 0, 0, 255) : Dark(i) ? new Color32(255, 255, 0, 255) : new Color32(0, 255, 0, 255);
                 }
             tex.SetPixels32(pixels);
             tex.Apply(false);
         }
-
-        bool Lit(int x, int y) { int i = y * w + x; return x >= 0 && y >= 0 && x < w && y < h && L.FloorAt(i) && !Dark(i); }
 
         // --- İs atma ---
         /// Hedefe doğru is atar. Duvara gelince önünde durur.

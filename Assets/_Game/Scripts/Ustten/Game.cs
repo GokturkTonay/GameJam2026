@@ -310,7 +310,7 @@ namespace Ustten
             {
                 case State.Title:
                     title = "Harput Kalesi'nden Kaçış";
-                    body = "Yıl 1122. Urfa Kontu Joscelin, Harput Kalesi'nin zindanında.\nBelek Gazi'nin atlıları dönüş yolunda. Onlar varmadan üç anahtarı bul ve kaç.\n\n~Işıkta insansın, karanlıkta gölge.~\n\nYürü: WASD     Sessiz yürü: Shift     Kullan: E\nQ: mor gölgenin içine dal veya çık\nKutu: üstüne yürü, it     E basılı tut, geri çek\n\nBaşla: Space veya Enter";
+                    body = "Yıl 1122. Urfa Kontu Joscelin, Harput Kalesi'nin zindanında.\nBelek Gazi'nin atlıları dönüş yolunda. Onlar varmadan üç anahtarı bul ve kaç.\n\n~Işıkta insansın, karanlıkta gölge.~\n\nYürü: WASD     Kullan: E\nQ: koyu gölgenin içine dal veya çık\nKutu: üstüne yürü, it     E basılı tut, geri çek\n\nBaşla: Space veya Enter";
                     if (!string.IsNullOrEmpty(titleText)) body = titleText;
                     break;
                 case State.Memory: title = memoryTitle; body = memoryText + "\n\nHarput hatırası " + hatira + "\n\nDevam: Space"; break;

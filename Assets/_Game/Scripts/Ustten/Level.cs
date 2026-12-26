@@ -16,6 +16,12 @@ namespace Ustten
 
         /// Zeminin dikey basıklığı. Dik duran her şey 1/Tilt kadar uzatılır (Stand).
         public const float Tilt = 0.8f;
+        /// Nefes alma ve irkilme: ayak yerinde kalır, gövde azıcık uzar ya da basılır.
+        public static void Breathe(Transform t, bool moving, float seed, float startle = 0f)
+        {
+            float s = (moving ? 0.022f * Mathf.Abs(Mathf.Sin(Time.time * 11f + seed)) : 0.014f * Mathf.Sin(Time.time * 2.7f + seed)) + 0.16f * startle;
+            t.localScale = new Vector3(1f - s * 0.6f, (1f + s) / Tilt, 1f);
+        }
         public static void Stand(Transform t) { t.localScale = new Vector3(t.localScale.x, 1f / Tilt, 1f); }
         [Range(0f, 1f), Tooltip("Karanlık yerlerin koyuluğu")] public float darkness = 0.8f;
         [Tooltip("Meşalenin aydınlattığı uzaklık (kare)")] public float torchRadius = 5.2f;
@@ -71,7 +77,20 @@ namespace Ustten
             var r = g.AddComponent<SpriteRenderer>();
             r.sprite = s;
             r.sortingOrder = order;
+            // Işık: yere serili çizimler gölge gölünü de alır, dik duranlar yalnız ışığı. En üsttekiler (yazı, çubuk) sade kalır.
+            r.sharedMaterial = I == null || order >= 4900 || s == Art.Shadow ? Art.Plain : order < 0 ? Art.FloorMat
+                : name == "Joscelin" || name == "Nobetci" || name == "Boss" || name == "Mangal" || name.StartsWith("Asker") || name == "Sus asker" ? Art.BodyMat
+                : name.StartsWith("Duvar") || name == "Kapak" || name == "Yan tas" || name == "Kenar" ? Art.TallMat : name.StartsWith("Esya") || name.StartsWith("Hatira") || name == "Ipucu" || name == "Centik" ? Art.ItemMat : Art.PropMat;
             return r;
+        }
+
+        /// Eşyanın yere değdiği yerdeki yumuşak karartı.
+        public static void Contact(Transform on, Vector2 at, float width)
+        {
+            var c = Draw("Temas", Art.Shadow, at, -60, on);
+            c.transform.localScale = new Vector3(width * 1.25f, 1.1f, 1f);
+            c = Draw("Temas", Art.Shadow, at, -61, on);
+            c.transform.localScale = new Vector3(width * 1.6f, 1.5f, 1f);
         }
 
         T Add<T>(string name, Sprite s, Vector2Int c, int order) where T : Thing
@@ -115,6 +134,7 @@ namespace Ustten
                 }
             foreach (var o in orders) After(o.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries), o);
             Scatter();
+            Battlements();
             BuildLight();
             Refresh();
         }
@@ -167,6 +187,7 @@ namespace Ustten
             int bottom = c.y - h + 1;
             var v = Draw(art, Art.Named(art), new Vector2(c.x + (w - 1) * 0.5f, (c.y + bottom) * 0.5f), Order(bottom), transform);
             Stand(v.transform);
+            Contact(transform, new Vector2(c.x + (w - 1) * 0.5f, bottom - 0.3f), w);
         }
 
         SpriteRenderer AddDecor(string art, Vector2Int c)
@@ -196,6 +217,7 @@ namespace Ustten
         // Boş duran duvar ve köşelere küçük ayrıntılar. Aynı harita hep aynı görünür.
         void Scatter()
         {
+            if (Bolum.I != null) return; // avlu, surlar ve kulede ayrıntılar haritadan gelir
             string[] low = { "kemik", "moloz", "kafatasi", "moloz" }, high = { "yosun_1", "yosun_2", "catlak_1", "catlak_2", "islak_iz", "zincir", "kok", "kelepce" };
             for (int x = 1; x < W - 1; x++)
                 for (int y = 1; y < H - 1; y++)
@@ -212,7 +234,8 @@ namespace Ustten
         void DrawWall(Vector2Int c)
         {
             int order = Order(c.y - 0.5f);
-            Draw("Duvar ustu", Art.WallTop, c, order - 1, transform);
+            var above = Draw("Duvar ustu", Art.White, c, order - 1, transform);
+            above.sharedMaterial = Art.Plain; above.color = new Color(0.035f, 0.031f, 0.043f);
             if (c.y == 0 || ground[c.x, c.y - 1] == '#') { Rim(c, order); return; }
 
             // Önden görünen yüz: arkasında yer varsa iki kare yüksek, ince duvarda bir kare.
@@ -226,21 +249,84 @@ namespace Ustten
                 var face = Draw("Duvar", (inner ? Art.InnerWall(c.x, i) : Art.WallAt(c.x, 1 - i)) ?? Art.WallFace(c.x * 5 + c.y), new Vector2(c.x, bottom + (i + 0.5f) * unit), order, transform);
                 Stand(face.transform);
             }
-            Strip(new Vector2(c.x, bottom + height + 0.06f), new Vector2(1f, 0.16f), order);
+            bool deep = c.y + high < H && ground[c.x, c.y + high] == '#' && (c.y + high + 1 >= H || ground[c.x, c.y + high + 1] == '#');
+            if (inner || !tall || !deep || Art.WallCap(0) == null) Strip(new Vector2(c.x, bottom + height + 0.06f), new Vector2(1f, 0.16f), order, inner);
+            else Cap(c.x, new Vector2(c.x, bottom + height + CapH * 0.5f), order + 1);
+
+            // Duvar yüzünün iki ucunu kapatan yan taşlar
+            if (inner || Art.WallCap(0) == null) return;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                int nx = c.x + side;
+                if (nx < 0 || nx >= W || ground[nx, c.y] != '#' || ground[nx, c.y - 1] != '#') continue;
+                float top = height + (tall && deep ? CapH : 0.1f);
+                for (float y = 0f; y < top; y += 1f)
+                {
+                    float part = Mathf.Min(1f, top - y);
+                    Side(nx + Mathf.RoundToInt(y), new Vector2(c.x + side * 0.69f, bottom + y + part * 0.5f), part, order + 2);
+                }
+            }
+        }
+
+        /// Büyük duvar çizimi konan yerdeki tek tek duvar taşlarını gizler.
+        public void DuvarGizle(float x0, float x1, float y0, float y1)
+        {
+            foreach (Transform t in transform)
+            {
+                if (t.name != "Duvar" && t.name != "Kapak" && t.name != "Kapak alti" && t.name != "Yan tas" && t.name != "Kenar") continue;
+                Vector2 p = t.position;
+                if (p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1) t.GetComponent<SpriteRenderer>().enabled = false;
+            }
+        }
+
+        const float CapH = 10f / 16f / Tilt;
+        void Cap(int x, Vector2 at, int order, int width = 16, bool blue = false)
+        {
+            var cap = Draw("Kapak", (blue ? Art.InnerCap(x, width) : null) ?? Art.WallCap(x, width), at, order, transform);
+            if (blue) cap.color = innerTint;
+            Stand(cap.transform);
+            // Kapağın altındaki koyu çizgi onu duvar yüzünden ayırır
+            var line = Draw("Kapak alti", Art.White, new Vector2(at.x, at.y - CapH * 0.5f), order + 1, transform);
+            line.sharedMaterial = Art.Plain; line.color = new Color(0.03f, 0.02f, 0.03f, 0.8f);
+            line.transform.localScale = new Vector3(width / 16f, 0.09f, 1f);
+        }
+        static readonly Color innerTint = new Color(0.6f, 0.64f, 0.78f);
+        void Side(int i, Vector2 at, float part, int order, bool blue = false)
+        {
+            var s = Draw("Yan tas", (blue ? Art.InnerSide(i) : null) ?? Art.WallSide(i), at, order, transform);
+            s.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            s.transform.localScale = new Vector3(part, 1f, 1f);
+            s.color = blue ? innerTint : new Color(0.82f, 0.82f, 0.84f);
         }
 
         // Duvar üstünün zemine bakan kenarları: açılı bakışta kalınlığı belli eder.
         void Rim(Vector2Int c, int order)
         {
+            if (Art.WallCap(0) != null)
+            {
+                bool l = !IsWall(c + Vector2Int.left), r = !IsWall(c + Vector2Int.right), u = !IsWall(c + Vector2Int.up);
+                if (l) Side(c.y, new Vector2(c.x - 0.31f, c.y), 1f, order + 1, Blue(c.x - 1, c.y));
+                if (r) Side(c.y + 3, new Vector2(c.x + 0.31f, c.y), 1f, order + 1, Blue(c.x + 1, c.y));
+                float top = c.y + 0.5f - CapH * 0.5f;
+                if (u) Cap(c.x, new Vector2(c.x, top), order + 2, 16, Blue(c.x, c.y + 1));
+                else
+                {
+                    if (!l && !IsWall(c + new Vector2Int(-1, 1))) Cap(c.x, new Vector2(c.x - 0.31f, top), order + 2, 6, Blue(c.x - 1, c.y + 1));
+                    if (!r && !IsWall(c + new Vector2Int(1, 1))) Cap(c.x + 2, new Vector2(c.x + 0.31f, top), order + 2, 6, Blue(c.x + 1, c.y + 1));
+                }
+                return;
+            }
             if (!IsWall(c + Vector2Int.left)) Strip(new Vector2(c.x - 0.44f, c.y), new Vector2(0.12f, 1f), order);
             if (!IsWall(c + Vector2Int.right)) Strip(new Vector2(c.x + 0.44f, c.y), new Vector2(0.12f, 1f), order);
             if (!IsWall(c + Vector2Int.up)) Strip(new Vector2(c.x, c.y + 0.44f), new Vector2(1f, 0.12f), order);
         }
 
-        void Strip(Vector2 pos, Vector2 size, int order)
+        bool Blue(int x, int y) { return x >= 0 && y >= 0 && x < W && y < H && floorArt[x, y] == 'm'; }
+
+        void Strip(Vector2 pos, Vector2 size, int order, bool blue = false)
         {
             var s = Draw("Kenar", Art.White, pos, order + 1, transform);
-            s.color = new Color(0.62f, 0.46f, 0.2f);
+            s.color = blue ? new Color(0.3f, 0.36f, 0.56f) : new Color(0.62f, 0.46f, 0.2f);
             s.transform.localScale = new Vector3(size.x, size.y, 1f);
         }
 
@@ -257,16 +343,17 @@ namespace Ustten
                     hero = hr.gameObject.AddComponent<Hero>();
                     hero.view = hr;
                     break;
-                case 'M': var fire = Add<Torch>("Mangal", Art.Brazier, c, obj); fire.big = true; Stand(fire.transform); break;
+                case 'M': var fire = Add<Torch>("Mangal", Art.Brazier, c, obj); fire.big = true; Stand(fire.transform); Contact(fire.transform, new Vector2(c.x, c.y - 0.3f), 1f); break;
                 case 'S':
                     var col = Add<Pillar>("Sutun", Art.Named("sutun_ustten") ?? Art.Crate, c, obj);
                     col.transform.position = new Vector2(c.x, c.y - 0.45f);
                     Stand(col.transform);
+                    Contact(col.transform, new Vector2(c.x, c.y - 0.38f), 1.1f);
                     break;
                 case 'H': if (Hikaye.I == null) AddGate(c, 9, false); break; // hikâyeli zindanda H hücre kapısıdır, onu Hikaye ekler
                 case 'X': AddGate(c, 8, true); break;
                 case 's': AddPickup(c, Pickup.Kind.Soot, Art.Soot); break;
-                case 'K': Stand(Add<Crate>("Kutu", Art.Crate, c, obj).transform); break;
+                case 'K': var box = Add<Crate>("Kutu", Art.Crate, c, obj); Stand(box.transform); Contact(box.transform, new Vector2(c.x, c.y - 0.38f), 0.95f); break;
                 case 'T': Stand(Add<Torch>("Mesale", Art.Torch(true, 0), c, Order(c.y - 0.5f) + 2).transform); break;
                 case 'P': Add<Plate>("Plaka", Art.Plate(false), c, -75); break;
                 case 'g': AddGate(c, 0, false); break;
@@ -283,10 +370,12 @@ namespace Ustten
                 case 'Y':
                     var load = Add<Load>("Yuk", Art.Named((c.x + c.y) % 2 == 0 ? "sandik" : "fici") ?? Art.Crate, c, obj);
                     Stand(load.transform);
+                    Contact(load.transform, new Vector2(c.x, c.y - 0.35f), 1.1f);
                     break;
                 case 'w':
                     var window = Draw("Pencere", Art.Named("pencere_ayli_duvar") ?? Art.White, new Vector2(c.x, c.y + 0.3f), Order(c.y - 0.5f) + 2, transform);
                     Stand(window.transform);
+                    AddBeam(c);
                     break;
                 case 'b': AddPickup(c, Pickup.Kind.Clapper, Art.Clapper); break;
                 case 'o': AddPickup(c, Pickup.Kind.Candle, Art.CandlePlate); break;
@@ -309,6 +398,19 @@ namespace Ustten
                 case 'c': checkpoints.Add(c); break;
                 case 'E': Draw("Basamak", Art.Stairs, c, -85, transform); Add<Exit>("Cikis", null, c, -84); break;
             }
+        }
+
+        /// Pencereden, önündeki ay ışıklı zemine inen huzme.
+        void AddBeam(Vector2Int c)
+        {
+            int n = 0;
+            while (n < 12 && In(c + Vector2Int.down * (n + 1)) && moon[c.x, c.y - n - 1] == Beam) n++;
+            if (n == 0) return;
+            beams.Add(Draw("Huzme", Art.Beam, new Vector2(c.x, c.y + 0.7f), 4995, transform));
+            var b = beams[beams.Count - 1];
+            b.sharedMaterial = Art.GlowMat;
+            b.color = BeamColor(1f);
+            b.transform.localScale = new Vector3(1.15f, (n + 1.1f) / 4f, 1f);
         }
 
         void AddGate(Vector2Int c, int group, bool open) { var g = Add<Gate>("Parmaklik " + group, Art.Bars(open), c, Order(c.y)); g.group = group; g.SetNow(open); Stand(g.transform); }
@@ -368,6 +470,23 @@ namespace Ustten
         }
 
         /// İki nokta arasında duvar, kapalı kapı veya kutu yok mu? Son karenin kendisi engel sayılmaz.
+        /// Işının görüşü kesen ilk karenin kenarına kadar gittiği yol. Çıktığı kare sayılmaz.
+        public float Reach(Vector2 from, Vector2 dir, float max, out bool hit)
+        {
+            var c = Cell(from);
+            int sx = dir.x > 0f ? 1 : -1, sy = dir.y > 0f ? 1 : -1;
+            float ax = Mathf.Max(Mathf.Abs(dir.x), 1e-5f), ay = Mathf.Max(Mathf.Abs(dir.y), 1e-5f);
+            float tx = (0.5f + (c.x - from.x) * sx) / ax, ty = (0.5f + (c.y - from.y) * sy) / ay;
+            hit = false;
+            while (true)
+            {
+                float d = Mathf.Min(tx, ty);
+                if (d >= max) return max;
+                if (tx < ty) { c.x += sx; tx += 1f / ax; } else { c.y += sy; ty += 1f / ay; }
+                if (Opaque(c)) { hit = true; return Mathf.Max(d, 0f); }
+            }
+        }
+
         public bool Clear(Vector2 a, Vector2 b)
         {
             Vector2Int from = Cell(a), to = Cell(b);

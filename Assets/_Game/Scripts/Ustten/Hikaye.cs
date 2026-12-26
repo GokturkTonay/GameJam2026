@@ -52,7 +52,7 @@ namespace Ustten
         {
             Oku();
             if (string.IsNullOrEmpty(Game.I.titleText))
-                Game.I.titleText = "Harput Kalesi'nin zindanı, gece.\nBelek Gazi'nin atlıları dönüş yolunda. Onlar varmadan kaç.\n\nYürü: WASD veya oklar     Sessiz yürü: Shift\nE: al, konuş, kapı aç, meşale söndür\nQ: mor gölgenin içine dal, görünmez ol\nKutu: üstüne yürü, it     E basılı tut, geri çek\n\nKoşarsan ve kırık çömleğe basarsan duyulursun. Saman sessizdir.\n\nBaşla: Space veya Enter";
+                Game.I.titleText = "Harput Kalesi'nin zindanı, gece.\nBelek Gazi'nin atlıları dönüş yolunda. Onlar varmadan kaç.\n\nYürü: WASD veya oklar\nE: al, konuş, kapı aç, meşale söndür\nQ: mor gölgenin içine dal, görünmez ol\nKutu: üstüne yürü, it     E basılı tut, geri çek\n\nKoşarsan ve kırık çömleğe basarsan duyulursun. Saman sessizdir.\n\nBaşla: Space veya Enter";
             L.hero.external = true;
             L.hero.move = Vector2.zero;
             sahne = StartCoroutine(Acilis());
@@ -417,7 +417,7 @@ namespace Ustten
         }
 
         // --- Hikâyenin ilerleyişi ---
-        public void KapiAcildi() { goal = "Sessizce çık: Shift ile yavaş yürü"; Game.I.Say("Kapı açıldı. Yandaki odada gardiyan uyuyor, koşma."); }
+        public void KapiAcildi() { goal = "Hücreden çık, salona ilerle"; Game.I.Say("Kapı açıldı. Yandaki odada gardiyan uyuyor."); }
         public void Konustu() { konusuldu = true; if (!HasPoison && !Poisoned) goal = "Kilerden uyku otunu al"; }
         public void ZehirAlindi() { HasPoison = true; goal = "Bileyicinin testisine uyku otunu kat"; Game.I.Say("Uyku otu! Birinin içeceğine katılırsa derin uyutur."); }
         public void ZehirKatildi() { Ses.Cal("ot_katma"); HasPoison = false; Poisoned = true; goal = "Saklan ve gardiyanın içmesini bekle"; Game.I.Say("Uyku otu testide. Şimdi gözden kaybol."); }

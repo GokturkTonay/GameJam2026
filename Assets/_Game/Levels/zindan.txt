@@ -55,7 +55,7 @@ nobetci 39,26 53,26
 nobetci 25,28 19,28
 boss 1 25,8 10,6 31,14
 yazi 4,39 2 Işık gölgeni yutuyor. Meşalenin yanına git, _E_ ile söndür.
-yazi 7,38 1.6 ~Mor yerler gölge.~ _Q_ ile içine dal, parmaklığın altından yüz.
+yazi 7,38 1.6 ~Koyu yerler gölge.~ _Q_ ile içine dal, parmaklığın altından yüz.
 yazi 14,38 2.5 Gölgede nefesin *2 saniye*. Nöbetçi gelince sütunun gölgesine dal.
 yazi 39,38 2 Bu mangal *sönmez*. Önüne ne koyarsan gölgesi arkasına uzanır.
 yazi 54,30 2 İki ateş, bir nöbetçi. Yüklerin arkası karanlık.
