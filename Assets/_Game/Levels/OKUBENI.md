@@ -52,3 +52,33 @@ Yerler `sütun,satır` diye yazılır. İkisi de 0'dan sayılır, satırlar yuka
 Metinlerde renk: `*kırmızı titrek*`, `~mor dalga~`, `_altın_`, `^buz mavisi^`. Sinematik ve konuşmalar `Scripts/Ustten/Story.cs` dosyasının başındadır.
 
 Yeni çizim ekleyince Unity'de **Oyun > Çizim listesini yenile** menüsünü çalıştırın.
+
+## Avlu, surlar ve kule
+
+`avlu.txt`, `surlar.txt` ve `kule.txt` gelene kadar oyun `avlu_taslak.txt`, `surlar_taslak.txt` ve `kule_taslak.txt` dosyalarını kullanır. En kolayı taslağı kopyalayıp `avlu.txt` adıyla kaydetmek ve onu değiştirmek. Yeni dosyayı ekledikten sonra Unity'de bir kez **Oyun > Avlu, surlar ve kule sahnelerini kur** seçin. Sonraki değişikliklerde gerekmez.
+
+Haritada yalnız `#` `.` `,` `J` `E` `c` yeter, gerisi aşağıdaki satırlarla eklenir. Yer: `sütun,satır`, 0'dan sayılır, satırlar yukarıdan aşağı. Eşya yerleri küsuratlı olabilir (`12,6.5`). Haritalar en çok 60 x 30 kare olsun.
+
+| Satır | Anlamı |
+|---|---|
+| `//gok bulut` / `//gok acik` | Üstü açık yer. `bulut`: ay açılıp kapanır. `acik`: ay hep açık |
+| `//kapali 2,5 8,11` | Sol üst ve sağ alt köşe. Ay ışığı düşmez, gölgesine dalınır |
+| `//siper 46,10 48,11` | Saklanma yeri: ay açıkken de görünmez, kayıt noktasıdır |
+| `//yasak 25,6 41,21 yazı` | Girince yakalanılır, yazı ekrana gelir |
+| `//zemin sur_zemin` | Bütün zemini döşer. Sonuna iki köşe yazılırsa yalnız orayı |
+| `//esya kuyu 12,11 11,11 12,11` | Çizim ve yeri. Sonraki kareler geçilmez olur, arkası görünmez |
+| `//yerde hali_buyuk_mavi 9,8` | Yere serilen çizim, üstünden yürünür |
+| `//sira sur_duz 4,5.4 44` | Çizimi yan yana 44. sütuna kadar dizer |
+| `//canli sancak 44,5.2` | `sancak_0`, `sancak_1`... karelerini oynatır |
+| `//ates 31,12` / `//isik 5,5` | Kamp ateşi / yalnız ışık. 5,2 kareyi aydınlatır, bulutta da yanar |
+| `//asker Nobet 40,6 sol` | Durup etrafı tarayan asker. Yön: `sag` `sol` `yukari` `asagi`. Yan yana 3-4 tanesi topluluk olur |
+| `//asker Gezen 6,9 6,14 11,14` | Noktalar arasında devriye gezen asker |
+| `//sus Otur 29,12 sag`, `//sus Dur ...`, `//sus Gezen 27,10 27,19` | Süs askerler, oyuncuyla ilgilenmez |
+| `//nokta ad 32,13` | Avlu: `kamp` ve `merdiven` (kameranın gösterdiği yerler). Surlar: `kule` (alarmda çıkılan yer) |
+| `//nesne kapi 54,4` | Surlar: kule kapısı. Ayrıca `//nesne anahtar`, kulede `//nesne sandik` ve `//nesne anahtar` |
+
+Eşya adları `Art/Ustten` içindeki `Avlu`, `Surlar`, `KaleIci` ve `Merdiven` klasörlerindeki dosya adlarıdır. Yeni çizim ekleyince menüyü yine bir kez çalıştırın. Şu adlar gelince kendiliğinden kullanılır: `kamp_atesi_0` `kamp_atesi_1`, `asker_otur0` `asker_otur1`, `general_0` `general_1` `general_2`, `sandik_acik`, `kacis_haritasi`.
+
+## Kaçış sahnesi
+
+Sahnenin adı `Kacis` olsun, `Assets/_Game/Scenes` içine kaydedin ve **Oyun > Sahne sırasını düzelt** seçin. Alarmdan sonra kendiliğinden açılır. Sahneye `Ustten.Game` bileşeni koyun (harita gerekmez): süre ve yakalanma sayısı ona gelir. Koşu bitince `Ustten.Game.I.Win()` bitiş ekranını açar. Sesler: `Ustten.Ses.Cal("zipla")`.

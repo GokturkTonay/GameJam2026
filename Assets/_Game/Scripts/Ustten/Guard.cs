@@ -79,8 +79,8 @@ namespace Ustten
         void Talk(State s)
         {
             if (Time.timeSinceLevelLoad < 0.5f) return;
-            if (s == State.Noticed) { Bark(onNotice); Fx.Play(Fx.Sound.Seen, 0.4f); }
-            else if (s == State.Chase) { Bark(onChase); CameraRig.Shake(0.15f); }
+            if (s == State.Noticed) { Bark(onNotice); if (!Ses.Cal("gardiyan_farketti")) Fx.Play(Fx.Sound.Seen, 0.4f); }
+            else if (s == State.Chase) { Bark(onChase); Ses.Cal("gardiyan_kovala"); CameraRig.Shake(0.15f); }
             else if (s == State.Search) Bark(onSearch);
             else if (s == State.Investigate && Time.time > barkUntil) Bark(onNoise);
             else if (s == State.Relight) Bark(onRelight);

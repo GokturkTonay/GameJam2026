@@ -13,8 +13,8 @@ public static class UsttenSahne
     {
         if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
         UsttenCizimListesi.Refresh();
-        Make("Surlar", "surlar", "Gece havası. Aşağıda ova, uzakta atlıların meşaleleri.", "Harput Kalesi'nden kaçtın!", "", "");
-        Make("KaleIci", "kale_ici", "Kale avlusu. Tüccar kılığındaki dostların yüklerini buraya bıraktı.", "Kale içinden çıktın!", "Surlar", "Surlar");
+        Make("SurlarEski", "surlar", "Gece havası. Aşağıda ova, uzakta atlıların meşaleleri.", "Harput Kalesi'nden kaçtın!", "", "");
+        Make("KaleIci", "kale_ici", "Kale avlusu. Tüccar kılığındaki dostların yüklerini buraya bıraktı.", "Kale içinden çıktın!", "SurlarEski", "Surlar");
         Make("ZindanUstten", "zindan", "", "Zindandan çıktın!", "KaleIci", "Kale içi");
         Debug.Log("USTTEN SAHNELER KURULDU");
     }

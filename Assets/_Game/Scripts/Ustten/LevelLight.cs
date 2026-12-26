@@ -10,7 +10,7 @@ namespace Ustten
         /// Gölge hesabının inceliği: bir karede 8x8 nokta.
         public const int Fine = 8;
         const int Res = 4; // karanlık örtüsünün inceliği
-        const byte Beam = 1, Sky = 2;
+        const byte Beam = 1, Sky = 2, Open = 3; // Open: eşyaların gölge düşürmediği açık hava (Avlu ve Surlar sahneleri)
 
         [Header("Ay ve bulut")]
         [Tooltip("Açık gökyüzünde eşyanın gölge boyu (kare)")] public float skyShadow = 2.6f;
@@ -22,7 +22,34 @@ namespace Ustten
         /// 1: ay açık, 0: bulut kapatmış.
         public float MoonLevel { get; private set; } = 1f;
         public bool Cloudy { get; private set; }
-        bool MoonOn { get { return MoonLevel > 0.5f; } }
+        public bool MoonOn { get { return Bulut.I != null ? Bulut.I.Acik : MoonLevel > 0.5f; } }
+        float[] moonColumn; // Bulut sahnelerinde gölge ekranı baştan başa geçer: her sütunun parlaklığı ayrı
+
+        /// Avlu ve surlar: acik'in true döndüğü her kare gökyüzünün altındadır. Saklanılacak yerler haritada yazar, eşyalar gölge düşürmez.
+        public void AcikHava(System.Func<Vector2Int, bool> acik)
+        {
+            for (int x = 0; x < W; x++)
+                for (int y = 0; y < H; y++)
+                {
+                    var c = new Vector2Int(x, y);
+                    moon[x, y] = !IsWall(c) && acik(c) ? Open : (byte)0;
+                }
+            moonHash = -1;
+        }
+
+        /// Yüksek duvar çizimleri ışığı önlerindeki zeminden alır.
+        public void YuksekDuvar()
+        {
+            for (int y = 0; y < th; y++)
+                for (int x = 0; x < tw; x++)
+                {
+                    if (ground[x / Res, y / Res] != '#') continue;
+                    int from = -1;
+                    for (int d = 1; d <= 8 * Res && y - d >= 0 && from < 0; d++) if (ground[x / Res, (y - d) / Res] != '#') from = (y - d) * tw + x;
+                    for (int d = 1; d <= 3 * Res && y + d < th && from < 0; d++) if (ground[x / Res, (y + d) / Res] != '#') from = (y + d) * tw + x;
+                    if (from >= 0) lightFrom[y * tw + x] = from;
+                }
+        }
 
         bool[] floorFine, moonFine, lampFine;
         byte[] torchFine;
@@ -160,7 +187,7 @@ namespace Ustten
                 {
                     int i = y * FineW + x;
                     byte kind = moon[x / Fine, y / Fine];
-                    moonFine[i] = kind != 0 && floorFine[i] && (kind == Beam ? BeamReaches(new Vector2Int(x / Fine, y / Fine)) : SkyReaches(FinePos(x, y)));
+                    moonFine[i] = kind != 0 && floorFine[i] && (kind == Beam ? BeamReaches(new Vector2Int(x / Fine, y / Fine)) : kind == Open || SkyReaches(FinePos(x, y)));
                     if (!moonFine[i]) continue;
                     moonGlow[(y / 2) * tw + x / 2] = kind == Beam ? 0.9f : 0.72f;
                     c[i] = new Color32(166, 217, 255, (byte)(kind == Beam ? 62 : 26));
@@ -232,6 +259,12 @@ namespace Ustten
                 int f = FineIndex(at);
                 if (f >= 0 && MoonAt(f)) Fx.Add(at, new Vector2(Random.Range(-0.2f, 0.25f), Random.Range(-0.35f, -0.05f)), new Color(0.8f, 0.92f, 1f, 0.55f), 0.07f, 2.2f);
             }
+            if (Bulut.I != null)
+            {
+                MoonLevel = Bulut.I.Parlaklik(hero.Pos.x);
+                moonView.color = new Color(1f, 1f, 1f, MoonLevel);
+                return;
+            }
             if (!clouds) return;
             Cloudy = Mathf.Repeat(Time.timeSinceLevelLoad, moonOpenTime + moonCloudTime) > moonOpenTime;
             MoonLevel = Mathf.MoveTowards(MoonLevel, Cloudy ? 0f : 1f, Time.deltaTime / 1.1f);
@@ -253,12 +286,17 @@ namespace Ustten
         {
             Vector2 h = hero.Pos + new Vector2(0f, 0.4f);
             var r = Visible(Res, tw, th);
+            if (Bulut.I != null)
+            {
+                moonColumn = moonColumn ?? new float[tw];
+                for (int x = r.xMin; x < r.xMax; x++) moonColumn[x] = Bulut.I.Parlaklik((float)x / Res);
+            }
             for (int y = r.yMin; y < r.yMax; y++)
                 for (int x = r.xMin; x < r.xMax; x++)
                 {
                     int from = lightFrom[y * tw + x];
                     float fire = 0f, v = 0f;
-                    if (from >= 0) { fire = Mathf.Max(glow[from], lampGlow[from]); v = Mathf.Max(fire, moonGlow[from] * MoonLevel); }
+                    if (from >= 0) { fire = Mathf.Max(glow[from], lampGlow[from]); v = Mathf.Max(fire, moonGlow[from] * (moonColumn != null ? moonColumn[x] : MoonLevel)); }
                     float dx = (x + 0.5f) / Res - 0.5f - h.x, dy = ((from < 0 ? y : from / tw) + 0.5f) / Res - 0.5f - h.y, dd = dx * dx + dy * dy;
                     if (dd < darkView * darkView) v = Mathf.Max(v, 0.75f * (1f - Mathf.Sqrt(dd) / darkView));
                     // Karanlığın üstüne ateş ışığının sıcak rengi biner

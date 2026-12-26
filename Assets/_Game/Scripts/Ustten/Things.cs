@@ -74,6 +74,7 @@ namespace Ustten
             if (On == on) return;
             On = on;
             offAt = Time.time;
+            if (!on) Ses.Cal("mesale_sondur");
             L.Refresh();
             Fx.Play(Fx.Sound.Snuff, 0.5f, on ? 1.5f : 1f);
             if (on) Fx.Burst(transform.position, 12, new Color(1f, 0.6f, 0.2f), 2f, 0.16f, 0.5f, 1f);
@@ -202,9 +203,9 @@ namespace Ustten
         public override string Prompt { get { return open ? null : HasKey ? "Kapıyı aç" : "Kapıya bak"; } }
         public override void Use(Hero h)
         {
-            if (!HasKey) { Game.I.Say(bronze ? "Kilitli. Bronz bir anahtar gerek. Muhafız Başı'nda olmalı." : "Kilitli. Kilidin üstünde üçgen var."); return; }
+            if (!HasKey) { Ses.Cal("kapi_kilitli"); Game.I.Say(bronze ? "Kilitli. Bronz bir anahtar gerek. Muhafız Başı'nda olmalı." : "Kilitli. Kilidin üstünde üçgen var."); return; }
             open = true;
-            Fx.Play(Fx.Sound.Door, 0.7f);
+            if (!Ses.Cal("kapi_demir")) Fx.Play(Fx.Sound.Door, 0.7f);
             Fx.Burst(cell, 20, new Color(0.7f, 0.6f, 0.45f, 0.8f), 2.2f, 0.22f, 0.6f);
             CameraRig.Shake(0.2f);
             view.enabled = false;
@@ -241,6 +242,7 @@ namespace Ustten
                 case Kind.Seal: h.memories++; Game.I.Memory("Taş mühür", "Harput Kalesi'nde Urartu döneminden taş mühür bulundu."); break;
             }
             if (kind == Kind.Handle || kind == Kind.IronKey || kind == Kind.Clapper || kind == Kind.Soot || kind == Kind.SilverKey || kind == Kind.BronzeKey) h.checkpoint = cell;
+            if (kind == Kind.IronKey) Ses.Cal("anahtar_al");
             L.things.Remove(this);
             Destroy(gameObject);
         }
@@ -407,6 +409,6 @@ namespace Ustten
 
     public class Exit : Thing
     {
-        void Update() { if (Vector2.Distance(L.hero.Pos, cell) < 0.6f) Game.I.Win(); }
+        void Update() { if (Vector2.Distance(L.hero.Pos, cell) < 0.6f) Gecis.Cik(); }
     }
 }

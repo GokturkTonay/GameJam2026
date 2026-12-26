@@ -133,7 +133,7 @@ namespace Ustten
             else if (dive)
             {
                 if (Ink.I.Breath < Ink.I.minBreath) Game.I.Say("Nefesin dolmadı, biraz bekle.");
-                else if (Ink.I.Dark(Pos) || SnapToDark()) { Diving = true; Splash(); }
+                else if (Ink.I.Dark(Pos) || SnapToDark()) { Diving = true; Splash(); Ses.Cal("golge_dal"); }
                 else Game.I.Say("Burada gölge yok. Mor gölgenin üstüne gel.");
             }
         }

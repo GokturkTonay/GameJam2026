@@ -198,7 +198,7 @@ MonoBehaviour:
   intro: "Kale avlusu. T\xFCccar k\u0131l\u0131\u011F\u0131ndaki dostlar\u0131n y\xFCklerini
     buraya b\u0131rakt\u0131."
   winTitle: "Kale i\xE7inden \xE7\u0131kt\u0131n!"
-  nextScene: Surlar
+  nextScene: SurlarEski
   nextTitle: Surlar
   darkness: 0.8
   torchRadius: 5.2

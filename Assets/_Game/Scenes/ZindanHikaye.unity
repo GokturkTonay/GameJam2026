@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5546d088ffde4fb4b94760cfcbc3262e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ustten.Game
-  timeLimit: 480
+  timeLimit: 780
 --- !u!4 &54988075
 Transform:
   m_ObjectHideFlags: 0

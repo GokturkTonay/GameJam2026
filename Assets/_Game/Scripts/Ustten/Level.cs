@@ -53,6 +53,9 @@ namespace Ustten
         public char Ground(Vector2Int c) { return In(c) ? ground[c.x, c.y] : '#'; }
         public bool Solid(Vector2Int c) { return !In(c) || solid[c.x, c.y]; }
         public bool Opaque(Vector2Int c) { return !In(c) || opaque[c.x, c.y]; }
+        /// Bu kareye ay ışığı düşebilir mi? Bulut varken de true döner, o an aydınlık mı diye MoonOn'a bakılır.
+        public bool Moonlit(Vector2Int c) { return In(c) && moon[c.x, c.y] != 0; }
+
         public bool IsCheckpoint(Vector2Int c) { return checkpoints.Contains(c); }
         public Thing At(Vector2Int c) { foreach (var t in things) if (t.cell == c) return t; return null; }
         public T Find<T>() where T : Thing { foreach (var t in things) if (t is T) return (T)t; return null; }

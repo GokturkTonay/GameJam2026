@@ -205,7 +205,7 @@ namespace Ustten
             for (bool first = true; ; first = false)
             {
                 shout = "TANGIR!";
-                global::Noise.Play(Surface.Kind.Pottery, giris, 0.7f);
+                if (!Ses.Cal("tangir")) global::Noise.Play(Surface.Kind.Pottery, giris, 0.7f);
                 yield return Bekle(0.7f);
                 shout = "";
                 oyuncu.flipX = false; // sese, koridora döner
@@ -226,6 +226,7 @@ namespace Ustten
                 yield return Konus("Gardiyan", "Ne bakıyorsun öyle? Otur yerine!");
             }
             HasCellKey = true;
+            Ses.Cal("anahtar_al");
             yield return Konus("Joscelin", "(Anahtar bende. Sakın belli etme.)");
             yield return Konus("Gardiyan", "Fareler yine... Masama döneyim, gözlerim kapanıyor.");
             // Gardiyan uzaklaşınca kontrol oyuncuya geçer, o yürümeye devam eder
@@ -329,6 +330,7 @@ namespace Ustten
         {
             if (masa != null) masa.Goster(false);
             masa = m;
+            Ses.Cal("masa_gir");
             L.hero.Teleport(m.cell);
             L.hero.view.enabled = false;
             m.Goster(true);
@@ -347,6 +349,7 @@ namespace Ustten
             }
             masa.Goster(false);
             masa = null;
+            Ses.Cal("masa_gir");
             L.hero.view.enabled = true;
             L.hero.Teleport(hedef);
             L.hero.external = false;
@@ -406,7 +409,7 @@ namespace Ustten
         public void KapiAcildi() { goal = "Sessizce çık: Shift ile yavaş yürü"; Game.I.Say("Kapı açıldı. Yandaki odada gardiyan uyuyor, koşma."); }
         public void Konustu() { konusuldu = true; if (!HasPoison && !Poisoned) goal = "Kilerden uyku otunu al"; }
         public void ZehirAlindi() { HasPoison = true; goal = "Bileyicinin testisine uyku otunu kat"; Game.I.Say("Uyku otu! Birinin içeceğine katılırsa derin uyutur."); }
-        public void ZehirKatildi() { HasPoison = false; Poisoned = true; goal = "Saklan ve gardiyanın içmesini bekle"; Game.I.Say("Uyku otu testide. Şimdi gözden kaybol."); }
+        public void ZehirKatildi() { Ses.Cal("ot_katma"); HasPoison = false; Poisoned = true; goal = "Saklan ve gardiyanın içmesini bekle"; Game.I.Say("Uyku otu testide. Şimdi gözden kaybol."); }
 
         public void Bayildi(Vector2Int c, SpriteRenderer govde)
         {
