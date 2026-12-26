@@ -1,0 +1,1005 @@
+fileFormatVersion: 2
+guid: 546ca9962bc2b872b9d0553de097d75f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 26903582074299217
+    second: mahkum_bekle_0
+  - first:
+      213: 456020574534393050
+    second: mahkum_bekle_1
+  - first:
+      213: 83184073461479900
+    second: mahkum_bekle_2
+  - first:
+      213: 827192387675970555
+    second: mahkum_bekle_3
+  - first:
+      213: 425221102493564001
+    second: mahkum_yuru_0
+  - first:
+      213: 298595762985755809
+    second: mahkum_yuru_1
+  - first:
+      213: 1070036659760070764
+    second: mahkum_yuru_2
+  - first:
+      213: 609704566097585634
+    second: mahkum_yuru_3
+  - first:
+      213: 551954574403615696
+    second: mahkum_yuru_4
+  - first:
+      213: 1103102132794434248
+    second: mahkum_yuru_5
+  - first:
+      213: 461913348046421503
+    second: mahkum_kos_0
+  - first:
+      213: 306118113966194780
+    second: mahkum_kos_1
+  - first:
+      213: 258006693308326843
+    second: mahkum_kos_2
+  - first:
+      213: 986172261893975067
+    second: mahkum_kos_3
+  - first:
+      213: 450734624989842999
+    second: mahkum_kos_4
+  - first:
+      213: 589783118675709069
+    second: mahkum_kos_5
+  - first:
+      213: 499133709543198225
+    second: mahkum_saklan_0
+  - first:
+      213: 652818990459971256
+    second: mahkum_saklan_1
+  - first:
+      213: 669645422644971184
+    second: mahkum_saklan_2
+  - first:
+      213: 304918064295094087
+    second: mahkum_saklan_3
+  - first:
+      213: 128141497375197440
+    second: mahkum_tas_at_0
+  - first:
+      213: 565550854736161839
+    second: mahkum_tas_at_1
+  - first:
+      213: 1045500166393278532
+    second: mahkum_tas_at_2
+  - first:
+      213: 276111339568870926
+    second: mahkum_tas_at_3
+  - first:
+      213: 309790536957990529
+    second: mahkum_tas_at_4
+  - first:
+      213: 374510033074773642
+    second: mahkum_egil_0
+  - first:
+      213: 118310368614978433
+    second: mahkum_egil_1
+  - first:
+      213: 487500982665834762
+    second: mahkum_egil_yuru_0
+  - first:
+      213: 572671712513248652
+    second: mahkum_egil_yuru_1
+  - first:
+      213: 222272884164866576
+    second: mahkum_egil_yuru_2
+  - first:
+      213: 694692400631530903
+    second: mahkum_egil_yuru_3
+  - first:
+      213: 408602165743351692
+    second: mahkum_al_0
+  - first:
+      213: 306341105035589676
+    second: mahkum_al_1
+  - first:
+      213: 81326989597536031
+    second: mahkum_al_2
+  - first:
+      213: 1005196262651640442
+    second: mahkum_al_3
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+  isReadable: 0
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mahkum_bekle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 364
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05f94aa54b9635187d445f7281b5f7ab
+      internalID: 26903582074299217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_bekle_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 364
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6541c4be3645cdaf5b56478d5afef0e6
+      internalID: 456020574534393050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_bekle_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 364
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12787795da439dcece9401260cd263d3
+      internalID: 83184073461479900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_bekle_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 364
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7ac7180c555bfb38bb719bf51130c18
+      internalID: 827192387675970555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_yuru_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e6b056fd20fc6193df01c6915a07622
+      internalID: 425221102493564001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_yuru_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 424d343b033e4a120a4376234c3414f5
+      internalID: 298595762985755809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_yuru_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed988ac39a5006cd4b356e7f950834f1
+      internalID: 1070036659760070764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_yuru_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8761b12902e25e26d3ae0caf6d1d1d6c
+      internalID: 609704566097585634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_yuru_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a8efc2d37abbd0677805af7143ee3ca
+      internalID: 551954574403615696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_yuru_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4f018b983022c811a947af073f2ef9e
+      internalID: 1103102132794434248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_kos_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6690bbe23517dfff56d211750abe1b99
+      internalID: 461913348046421503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_kos_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43f8ccd8244805c79c08961735e98a9b
+      internalID: 306118113966194780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_kos_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3949fb87850e3bb793cdeab322f233e5
+      internalID: 258006693308326843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_kos_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daf96727d88ac1b05f9afb5ad1176015
+      internalID: 986172261893975067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_kos_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64154c0da7d0e37974dab02866d58821
+      internalID: 450734624989842999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_kos_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82f549f23300c8d061748e2922e4acdd
+      internalID: 589783118675709069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_saklan_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ed4776dcbece1115d8630e39b8c90c5
+      internalID: 499133709543198225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_saklan_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90f4769bcfee6b820b393b6df763c3ca
+      internalID: 652818990459971256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_saklan_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94b0ef6c63846b0ce8675596b74d592f
+      internalID: 669645422644971184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_saklan_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43b495d2be8a74728af61060421c069d
+      internalID: 304918064295094087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_tas_at_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c7400350090900ac70b3dc5aa482569
+      internalID: 128141497375197440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_tas_at_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d93d8186f7ac2fa16eb4a99e8cad00c
+      internalID: 565550854736161839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_tas_at_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e825cdcae7bb044c9872ab2b6491d1ef
+      internalID: 1045500166393278532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_tas_at_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d4f1cce975b60ee808be9a8076c6c2f
+      internalID: 276111339568870926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_tas_at_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44c98da1e2896816d1a68b5a7a17722f
+      internalID: 309790536957990529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_egil_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53286e40e3dde8a076de8fb248ddb6b1
+      internalID: 374510033074773642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_egil_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a452a7468a9381350038384aa34e2e7
+      internalID: 118310368614978433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_egil_yuru_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c3f38f9373710aa2c737b0cbe766ad3
+      internalID: 487500982665834762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_egil_yuru_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f289e36d444d8ca295f2f51197265ab
+      internalID: 572671712513248652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_egil_yuru_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 315ac02afd9321094066dc31c9d79cad
+      internalID: 222272884164866576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_egil_yuru_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a40b0ec7ce459792e667d400a31f9da
+      internalID: 694692400631530903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_al_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aba5813f96778c8077700f2ba53b439
+      internalID: 408602165743351692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_al_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 440579ca9bf382cfcac422d3dafde933
+      internalID: 306341105035589676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_al_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 120ee77559cef1f81535123e281bc8d1
+      internalID: 81326989597536031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mahkum_al_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df32cacd4e6ba7aa8e12651290243b4f
+      internalID: 1005196262651640442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      mahkum_bekle_0: 26903582074299217
+      mahkum_bekle_1: 456020574534393050
+      mahkum_bekle_2: 83184073461479900
+      mahkum_bekle_3: 827192387675970555
+      mahkum_yuru_0: 425221102493564001
+      mahkum_yuru_1: 298595762985755809
+      mahkum_yuru_2: 1070036659760070764
+      mahkum_yuru_3: 609704566097585634
+      mahkum_yuru_4: 551954574403615696
+      mahkum_yuru_5: 1103102132794434248
+      mahkum_kos_0: 461913348046421503
+      mahkum_kos_1: 306118113966194780
+      mahkum_kos_2: 258006693308326843
+      mahkum_kos_3: 986172261893975067
+      mahkum_kos_4: 450734624989842999
+      mahkum_kos_5: 589783118675709069
+      mahkum_saklan_0: 499133709543198225
+      mahkum_saklan_1: 652818990459971256
+      mahkum_saklan_2: 669645422644971184
+      mahkum_saklan_3: 304918064295094087
+      mahkum_tas_at_0: 128141497375197440
+      mahkum_tas_at_1: 565550854736161839
+      mahkum_tas_at_2: 1045500166393278532
+      mahkum_tas_at_3: 276111339568870926
+      mahkum_tas_at_4: 309790536957990529
+      mahkum_egil_0: 374510033074773642
+      mahkum_egil_1: 118310368614978433
+      mahkum_egil_yuru_0: 487500982665834762
+      mahkum_egil_yuru_1: 572671712513248652
+      mahkum_egil_yuru_2: 222272884164866576
+      mahkum_egil_yuru_3: 694692400631530903
+      mahkum_al_0: 408602165743351692
+      mahkum_al_1: 306341105035589676
+      mahkum_al_2: 81326989597536031
+      mahkum_al_3: 1005196262651640442
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1031 @@
+fileFormatVersion: 2
+guid: b571981f71aad959859cee4d495f3af9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 114126743269380417
+    second: gardiyan_bekle_0
+  - first:
+      213: 226011737551658037
+    second: gardiyan_bekle_1
+  - first:
+      213: 6138460969707028
+    second: gardiyan_bekle_2
+  - first:
+      213: 298236453901354541
+    second: gardiyan_bekle_3
+  - first:
+      213: 1114086789322276410
+    second: gardiyan_yuru_0
+  - first:
+      213: 875985681872090690
+    second: gardiyan_yuru_1
+  - first:
+      213: 994697151122984408
+    second: gardiyan_yuru_2
+  - first:
+      213: 1111696664829746000
+    second: gardiyan_yuru_3
+  - first:
+      213: 217203803186778227
+    second: gardiyan_yuru_4
+  - first:
+      213: 673711865432041988
+    second: gardiyan_yuru_5
+  - first:
+      213: 526694226537979680
+    second: gardiyan_kos_0
+  - first:
+      213: 495643166875373709
+    second: gardiyan_kos_1
+  - first:
+      213: 466863650201347693
+    second: gardiyan_kos_2
+  - first:
+      213: 781934269494995288
+    second: gardiyan_kos_3
+  - first:
+      213: 775117891431654715
+    second: gardiyan_kos_4
+  - first:
+      213: 690814803519965833
+    second: gardiyan_kos_5
+  - first:
+      213: 93105609604562062
+    second: gardiyan_bekle_mesale_0
+  - first:
+      213: 164623272888758648
+    second: gardiyan_bekle_mesale_1
+  - first:
+      213: 706830278346239035
+    second: gardiyan_bekle_mesale_2
+  - first:
+      213: 931446028784744343
+    second: gardiyan_bekle_mesale_3
+  - first:
+      213: 60052564494665899
+    second: gardiyan_yuru_mesale_0
+  - first:
+      213: 701767210091487588
+    second: gardiyan_yuru_mesale_1
+  - first:
+      213: 875905404670698897
+    second: gardiyan_yuru_mesale_2
+  - first:
+      213: 666566740050735572
+    second: gardiyan_yuru_mesale_3
+  - first:
+      213: 679128846424043834
+    second: gardiyan_yuru_mesale_4
+  - first:
+      213: 176736062474945228
+    second: gardiyan_yuru_mesale_5
+  - first:
+      213: 554417498975431264
+    second: gardiyan_kos_mesale_0
+  - first:
+      213: 47806478885548401
+    second: gardiyan_kos_mesale_1
+  - first:
+      213: 549032803228409874
+    second: gardiyan_kos_mesale_2
+  - first:
+      213: 815199621537985405
+    second: gardiyan_kos_mesale_3
+  - first:
+      213: 1093166502216927276
+    second: gardiyan_kos_mesale_4
+  - first:
+      213: 583495089832098149
+    second: gardiyan_kos_mesale_5
+  - first:
+      213: 172560786276471239
+    second: gardiyan_uyu_0
+  - first:
+      213: 680061719718380737
+    second: gardiyan_uyu_1
+  - first:
+      213: 557236100015996978
+    second: gardiyan_uyu_anahtarsiz_0
+  - first:
+      213: 1102638353107182086
+    second: gardiyan_uyu_anahtarsiz_1
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+  isReadable: 0
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gardiyan_bekle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 364
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19575ab17f19141f067e472c2aa8f1ae
+      internalID: 114126743269380417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_bekle_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 364
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 322f47a53d5dc35abf2441cb6b7e18d4
+      internalID: 226011737551658037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_bekle_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 364
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 015cee5d19126149b7a687c2f2f751ca
+      internalID: 6138460969707028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_bekle_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 364
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4238c7985dcc62ddd4263c90382ffe37
+      internalID: 298236453901354541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7608083e827e3a579803a27fb309253
+      internalID: 1114086789322276410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c28205624507642db2a79b1dbdcb2fb4
+      internalID: 875985681872090690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcddfc9efc74dd838df6b9db6a31c468
+      internalID: 994697151122984408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6d8a3a0529db505246247920a46313e
+      internalID: 1111696664829746000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 303a9b54ccfd07364572b385146d1835
+      internalID: 217203803186778227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 312
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 959815f440aea0465241effbf3f73a0c
+      internalID: 673711865432041988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74f319bc60b9f207c0b6fd48efd40898
+      internalID: 526694226537979680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e0e0d590f4d08ded7581695814bae74
+      internalID: 495643166875373709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67aa2042ccb266d0e4b307fc290c0d6c
+      internalID: 466863650201347693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad9fd1342f42958019525b5c53f790bb
+      internalID: 781934269494995288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac1c59d91d5653b12678c4a1ffe705ff
+      internalID: 775117891431654715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 260
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 996446759638a89b34e20a5c54ee6626
+      internalID: 690814803519965833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_bekle_mesale_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14ac70f03137c8e5f54cc77f722fc902
+      internalID: 93105609604562062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_bekle_mesale_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 248dbfe964bf1786031924a889e228e0
+      internalID: 164623272888758648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_bekle_mesale_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cf2a64a9516c3b77736ef6accf63eca
+      internalID: 706830278346239035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_bekle_mesale_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 208
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ced293a6929b79705a1a1c5766a69f7f
+      internalID: 931446028784744343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_mesale_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d5597d3e8e48ab7c166e7b90edc5765
+      internalID: 60052564494665899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_mesale_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bd2d8f38852164ba2ede32367bfaf35
+      internalID: 701767210091487588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_mesale_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c27d753263de59190c2fc5aaed393be1
+      internalID: 875905404670698897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_mesale_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9401eeb1fd071d4568a126c1b89b9212
+      internalID: 666566740050735572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_mesale_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96cc0166fd3713a24f43f6014424374b
+      internalID: 679128846424043834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_yuru_mesale_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 156
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 273e4832ed202cc9ba934b284c050b00
+      internalID: 176736062474945228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_mesale_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b1afc723b0ea604c4da516fd7bb04e6
+      internalID: 554417498975431264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_mesale_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a9d7bd3fef71714cf31648277cad141
+      internalID: 47806478885548401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_mesale_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79e8e6cf6776012aa7b8e58c85af63c7
+      internalID: 549032803228409874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_mesale_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b502bbc96cdf37da66568a5b5d762919
+      internalID: 815199621537985405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_mesale_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2bb52454ff082c4974bc7c595983fa3
+      internalID: 1093166502216927276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_kos_mesale_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 104
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 818fdb155a079652b083f466006a3db8
+      internalID: 583495089832098149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_uyu_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2650f1ef02bd1c73e63032da8af5aa43
+      internalID: 172560786276471239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_uyu_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 52
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9701087ed27c4c1b29e1fff4faa19822
+      internalID: 680061719718380737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_uyu_anahtarsiz_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bbb347d57a403292d667902578780a3
+      internalID: 557236100015996978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gardiyan_uyu_anahtarsiz_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48958, y: 0.11538461538461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4d5bbd78ace2060a7c8b128890105cf
+      internalID: 1102638353107182086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      gardiyan_bekle_0: 114126743269380417
+      gardiyan_bekle_1: 226011737551658037
+      gardiyan_bekle_2: 6138460969707028
+      gardiyan_bekle_3: 298236453901354541
+      gardiyan_yuru_0: 1114086789322276410
+      gardiyan_yuru_1: 875985681872090690
+      gardiyan_yuru_2: 994697151122984408
+      gardiyan_yuru_3: 1111696664829746000
+      gardiyan_yuru_4: 217203803186778227
+      gardiyan_yuru_5: 673711865432041988
+      gardiyan_kos_0: 526694226537979680
+      gardiyan_kos_1: 495643166875373709
+      gardiyan_kos_2: 466863650201347693
+      gardiyan_kos_3: 781934269494995288
+      gardiyan_kos_4: 775117891431654715
+      gardiyan_kos_5: 690814803519965833
+      gardiyan_bekle_mesale_0: 93105609604562062
+      gardiyan_bekle_mesale_1: 164623272888758648
+      gardiyan_bekle_mesale_2: 706830278346239035
+      gardiyan_bekle_mesale_3: 931446028784744343
+      gardiyan_yuru_mesale_0: 60052564494665899
+      gardiyan_yuru_mesale_1: 701767210091487588
+      gardiyan_yuru_mesale_2: 875905404670698897
+      gardiyan_yuru_mesale_3: 666566740050735572
+      gardiyan_yuru_mesale_4: 679128846424043834
+      gardiyan_yuru_mesale_5: 176736062474945228
+      gardiyan_kos_mesale_0: 554417498975431264
+      gardiyan_kos_mesale_1: 47806478885548401
+      gardiyan_kos_mesale_2: 549032803228409874
+      gardiyan_kos_mesale_3: 815199621537985405
+      gardiyan_kos_mesale_4: 1093166502216927276
+      gardiyan_kos_mesale_5: 583495089832098149
+      gardiyan_uyu_0: 172560786276471239
+      gardiyan_uyu_1: 680061719718380737
+      gardiyan_uyu_anahtarsiz_0: 557236100015996978
+      gardiyan_uyu_anahtarsiz_1: 1102638353107182086
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
