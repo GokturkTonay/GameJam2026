@@ -11,6 +11,8 @@ namespace Ustten
         public static Game I { get; private set; }
         [Tooltip("Atlıların kaleye varma süresi (saniye)")] public float timeLimit = 480f;
 
+        [TextArea(3, 10), Tooltip("Boşsa zindanın açılış yazısı kullanılır")] public string titleText = "";
+
         public State Current { get; private set; }
         public float Elapsed { get; private set; }
         public int CaughtCount { get; private set; }
@@ -114,6 +116,7 @@ namespace Ustten
                 case State.Title:
                     title = "Harput Kalesi'nden Kaçış";
                     body = "Yıl 1122. Joscelin, kalenin eski su sarnıcındaki zindanda.\nBelek Gazi'nin atlıları dönüş yolunda. Onlar varmadan kaç.\n\nYürü: WASD veya oklar     Sessiz yürü: Shift\nKutu: üstüne yürü, it     E basılı tut, geri çek\nE: meşale söndür/yak, çark çevir, kapı aç\n\nKaranlıkta hareketsiz dur: görünmez olursun.\nAy ışığı sönmez, kutunun arkasına saklan.\n\nBaşla: Space veya Enter";
+                    if (!string.IsNullOrEmpty(titleText)) body = titleText;
                     break;
                 case State.Memory: title = memoryTitle; body = memoryText + "\n\nHarput hatırası " + hero.memories + "/2\n\nDevam: Space"; break;
                 case State.Paused: title = "Durakladı"; body = "Devam: Esc     Baştan başla: R"; break;

@@ -18,12 +18,15 @@ namespace Ustten
         // Girdi. external açıkken klavye okunmaz (test için).
         [System.NonSerialized] public bool external, sneak, hold;
         [System.NonSerialized] public Vector2 move;
-        bool use;
+        bool use, dive;
         public void PressUse() { use = true; }
+        public void PressDive() { dive = true; }
 
         public Vector2 Pos { get; private set; }
         public Vector2Int Facing { get; private set; }
         public bool Hidden { get; private set; }
+        /// Gölgenin içinde yüzüyor (yalnız sahnede Ink varsa).
+        public bool Diving { get; private set; }
         public Thing Target { get; private set; }
 
         const float HalfW = 0.28f, HalfH = 0.2f;
@@ -47,7 +50,7 @@ namespace Ustten
 
         public void LearnClue(int symbol, int notches) { clues[notches - 1] = symbol + 1; }
 
-        public void Teleport(Vector2Int c) { Pos = c; slide = 1f; Hidden = false; stillTime = 0f; Show(false); }
+        public void Teleport(Vector2Int c) { Pos = c; slide = 1f; Hidden = Diving = false; stillTime = 0f; Show(false); }
 
         /// Gövdesi bu kareye değiyor mu?
         public bool Touches(Vector2Int c) { return Mathf.Abs(Pos.x - c.x) < 0.5f + HalfW && Mathf.Abs(Pos.y - c.y) < 0.5f + HalfH; }
@@ -63,6 +66,7 @@ namespace Ustten
                 sneak = k.leftShiftKey.isPressed || k.rightShiftKey.isPressed;
                 hold = k.eKey.isPressed;
                 if (k.eKey.wasPressedThisFrame) use = true;
+                if (k.qKey.wasPressedThisFrame) dive = true;
             }
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
 
@@ -74,6 +78,10 @@ namespace Ustten
                 Show(true);
                 return;
             }
+
+            if (Ink.I != null) UpdateDive();
+            dive = false;
+            if (Diving) { Swim(dt); return; }
 
             Target = FindTarget();
             bool pressed = use;
@@ -99,8 +107,109 @@ namespace Ustten
             if (L.IsCheckpoint(Level.Cell(Pos))) checkpoint = Level.Cell(Pos);
 
             stillTime = v.sqrMagnitude < 0.01f ? stillTime + dt : 0f;
-            Hidden = stillTime > 0f && !L.IsLit(Pos) && (Hidden || (stillTime >= hideTime && !Guard.AnyoneSees()));
+            Hidden = Ink.I == null && stillTime > 0f && !L.IsLit(Pos) && (Hidden || (stillTime >= hideTime && !Guard.AnyoneSees()));
             Show(moved);
+        }
+
+        // --- Gölgeye dalma ---
+        void UpdateDive()
+        {
+            if (Diving && Ink.I.Breath <= 0f)
+            {
+                Surface();
+                Noise.Emit(Pos, 4f, '.');
+                Game.I.Say("Nefesin bitti, gölgeden çıktın! Dışarıda yeniden dolar.");
+            }
+            else if (Diving && !Ink.I.Dark(Pos) && !SnapToDark())
+            {
+                Surface();
+                Noise.Emit(Pos, 4f, '.');
+                Game.I.Say("Işık seni gölgeden çıkardı!");
+            }
+            else if (dive && Diving)
+            {
+                if (L.Solid(Level.Cell(Pos))) Game.I.Say("Parmaklığın altında çıkamazsın.");
+                else Surface();
+            }
+            else if (dive)
+            {
+                if (Ink.I.Breath < Ink.I.minBreath) Game.I.Say("Nefesin dolmadı, biraz bekle.");
+                else if (Ink.I.Dark(Pos) || SnapToDark()) Diving = Hidden = true;
+                else Game.I.Say("Burada gölge yok. Mor gölgenin üstüne gel.");
+            }
+        }
+
+        // Kenarda bir adım farkla ıskalamasın diye çok yakındaki gölgeye çeker.
+        bool SnapToDark()
+        {
+            for (float r = 0.12f; r <= 0.4f; r += 0.12f)
+                for (int i = 0; i < 12; i++)
+                {
+                    float a = i * Mathf.PI / 6f;
+                    var p = Pos + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r;
+                    if (!Ink.I.Dark(p) || !Free(p)) continue;
+                    Pos = p;
+                    return true;
+                }
+            return false;
+        }
+
+        void Surface()
+        {
+            Diving = Hidden = false;
+            stillTime = 0f;
+            var c = Level.Cell(Pos);
+            if (!L.Solid(c)) return;
+            // Parmaklığın altında kaldıysa en yakın boş kareye çıkar
+            Vector2Int best = checkpoint;
+            float bestD = 9f;
+            for (int x = -1; x <= 1; x++)
+                for (int y = -1; y <= 1; y++)
+                {
+                    var n = c + new Vector2Int(x, y);
+                    float d = Vector2.Distance(Pos, n);
+                    if (!L.Solid(n) && d < bestD) { best = n; bestD = d; }
+                }
+            Pos = best;
+        }
+
+        void Swim(float dt)
+        {
+            Target = null;
+            use = false;
+            Vector2 v = move.sqrMagnitude > 1f ? move.normalized : move;
+            if (v.sqrMagnitude > 0.01f)
+            {
+                Facing = Mathf.Abs(v.x) >= Mathf.Abs(v.y) ? new Vector2Int(v.x > 0 ? 1 : -1, 0) : new Vector2Int(0, v.y > 0 ? 1 : -1);
+                // Uzun adım ince gölgeyi atlamasın; ışığa çarpınca kenar boyunca kay
+                int n = Mathf.CeilToInt(Ink.I.swimSpeed * dt / 0.08f);
+                float step = Ink.I.swimSpeed * dt / n;
+                for (int i = 0; i < n; i++)
+                    foreach (float a in slideAngles)
+                    {
+                        var p = Pos + (Vector2)(Quaternion.Euler(0f, 0f, a) * v) * step;
+                        if (!Ink.I.Dark(p) || !Free(p)) continue;
+                        Pos = p;
+                        break;
+                    }
+            }
+            if (L.IsCheckpoint(Level.Cell(Pos))) checkpoint = Level.Cell(Pos);
+            transform.position = Pos;
+            view.sprite = Ink.I.SwimSprite;
+            view.sortingOrder = -59;
+            view.color = Color.white;
+            view.flipX = false;
+        }
+        static readonly float[] slideAngles = { 0f, 35f, -35f, 65f, -65f };
+
+        bool Free(Vector2 p)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                var c = Level.Cell(p + new Vector2((i & 1) == 0 ? -HalfW : HalfW, i < 2 ? -HalfH : HalfH));
+                if (L.Solid(c) && !(Diving && L.At(c) is Gate) && !Touches(c)) return false;
+            }
+            return true;
         }
 
         void MoveAxis(Vector2 d)

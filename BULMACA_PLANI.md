@@ -25,6 +25,44 @@ Kol başı ve çan tokmağı kapı açmaz, eksik bir düzeneği tamamlar. Oyuncu
 
 **Durum:** 1. bölgenin oynanışı `ZindanUstten` sahnesinde oynanabilir. 2. ve 3. bölge henüz yapılmadı. Haritayı değiştirmek için [harita rehberi](Assets/_Game/Levels/OKUBENI.md), çizim koymak için [çizim rehberi](Assets/_Game/Art/Resources/Ustten/OKUBENI.md).
 
+## Ana mekanik: gölgeye dalma
+
+✅ Ekip kararı. Tek cümlesi: **"Işıkta insansın, karanlıkta gölge."** `GolgeDeneme` sahnesinde oynanabilir, asıl zindana henüz eklenmedi.
+
+| | Dışarıda | Gölgenin içinde |
+|---|---|---|
+| **Işıklı yer** | Yürür, nöbetçi görür | **Giremez**, ışık duvar gibidir |
+| **Parmaklık** | Geçemez | **Altından yüzer** |
+| **Hız ve ses** | Normal, ayak sesi çıkar | Yaklaşık iki kat hızlı, sessiz |
+| **Nöbetçi** | Görür | Göremez, yakalayamaz |
+| **Anahtar, kol, meşale, kutu** | Kullanır | Kullanamaz |
+
+- **Q** ile dalınır ve çıkılır. Gölgeler yerde mor göl gibi, sınırları parlak çizgiyle görünür.
+- **En çok 2 saniye** kalınır. Karakterin üstündeki nefes çubuğu biter, oyuncu ses çıkararak dışarı atılır. Dışarıda 1,4 saniyede dolar.
+- **İs kesesi:** Fare veya F ile atılır, ışıklı yere 6 saniyelik gölge boyar. Üç hakkı var, gerçek gölgede yüzerken dolar. Meşaleye atılırsa söndürür.
+- **Ay ışığı isi siler**, orası boyanamaz.
+
+### Bulmacalarda kullanımı
+
+💡 Aşağıdakiler öneri. İlk üçü deneme sahnesinde hazır.
+
+| Bölge | Bulmaca | Oyuncu ne düşünür |
+|---|---|---|
+| **Zindan** | **Kutunun gölgesi:** Kutu meşalenin önüne itilir, gölgesi parmaklığa uzanır, oyuncu altından yüzer. | "Kutu nerede durursa gölgesi oraya düşer?" |
+| **Zindan** | **Gölgeden gölgeye:** Sütun gölgeleri arasında ışıklı boşluk var, nöbetçi geçiyor. Nefes 2 saniye. | "Ne zaman dalayım, ne zaman koşayım?" |
+| **Zindan** | **Kendi yolunu boya:** Gölge düşmeyen parmaklığa is atılır. Ortadaki ay ışığı boyanamaz, yürünür. | "Üç isi nereye harcayayım?" |
+| **Kale içi** | **Ay ışığı deposu:** Işık çizgisi gölgeyi ikiye böler. Ayna çevrilince hem taşa ulaşır hem gölge yolunu açar. | "Işığı nereye çevirirsem yol karanlık kalır?" |
+| **Kale içi** | **Uyuyan gardiyan:** Çevresi mumla aydınlık. Çömleğin üstüne is boyanırsa sessizce yüzülür, balya ise güvenli ikinci yol. | "Yüzeyim mi, saman mı sereyim?" |
+| **Surlar** | **Bulut:** Ay açıkken gölge yalnız siperlerin arkasında. Bulut gelince her yer gölge olur. | "Bulut bitmeden hangi sipere yetişirim?" |
+| **Surlar** | **Beş meşale:** Doğru düzende sönük meşalelerin karanlığı birleşip gümüş anahtara giden gölge yolu olur. | "Hangileri sönük olursa yol birleşir?" |
+
+### Dikkat
+
+- **Karanlıktaki parmaklık artık kilit değildir.** Geçilmemesi gereken yerde parmaklık ışık altında olmalı ya da yerine **demir kapı** konmalı. Asıl zindanda üç çarkın, kol başının ve çıkışın parmaklıkları buna göre elden geçmeli, yoksa bulmacalar atlanır.
+- Parmaklığın bir yanında kalan oyuncu geri dönebilmeli: her iki yanda gölge veya is dolduracak bir yer olsun.
+- "Karanlıkta yarım saniye durunca gizlenme" kuralının yerini dalma alır, iki ayrı gölge kuralı olmasın.
+- Gölge sınırı hep görünür kalmalı. Yeni pixel art zeminlerde mor renk ayrıca denenmeli.
+
 ## 2. Işıklar
 
 | | Meşale | Dış ışık (ay) |
@@ -60,12 +98,12 @@ Kural hep aynı: **samanda sessiz ve yavaş, taşta normal, suda sesli ve yavaş
 | **Düzenek çalışınca** | Kamera kısa süre açılan yeri gösterir. |
 | **Hareket** | WASD ile sekiz yön, Shift ile sessiz yürüme |
 | **Kutu** | Üstüne yürüyünce itilir, E basılıyken geri çekilir |
-| **Gölge** | Karanlıkta yarım saniye durunca görünmez olunur |
+| **Gölge** | Q ile içine dalınır, en çok 2 saniye (bkz. Ana mekanik). Asıl zindanda şimdilik eski kural var: karanlıkta yarım saniye durunca görünmez olunur |
 | **Nöbetçi** | Devriye gezer. Görüş alanı yerde koni olarak görünür; duvar ve kutu bu koniyi keser. |
 
 **Zorluk nerede:** Tuş becerisinde değil, "Hangi yoldan, ne zaman geçeyim?" sorusunda. Nöbetçili her yerde bekleyecek bir gölge ve ikinci bir yol olur.
 
-**Kilit nedir:** Geçilmemesi gereken yere duvar, parmaklık veya kapı konur. Parmaklığın arkası görünür, oyuncu hedefi önceden bilir.
+**Kilit nedir:** Geçilmemesi gereken yere duvar, kapı veya **ışık altında** parmaklık konur. Karanlık parmaklığın altından yüzülür. Parmaklığın arkası görünür, oyuncu hedefi önceden bilir.
 
 ---
 
