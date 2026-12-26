@@ -76,17 +76,21 @@ namespace Ustten
             // Yol çizgisi: atlılar soldan sağdaki kaleye ilerler
             float left = w * 0.3f, len = w * 0.4f, y = 5f * u, p = Mathf.Clamp01(Elapsed / timeLimit);
             Color riders = timeLimit - Elapsed < 60f ? new Color(1f, 0.25f, 0.2f) : new Color(1f, 0.7f, 0.2f);
+            if (!AtliSayac.Aktif) // çizimli gösterge (AtliSayac) varsa eski çizgi gizlenir
+            {
             Box(new Rect(left, y, len, 0.5f * u), new Color(1f, 1f, 1f, 0.35f));
             Box(new Rect(left, y, len * p, 0.5f * u), riders);
             for (int i = 0; i < 3; i++)
                 Box(new Rect(left + len * p - (1f + i * 2f) * u, y - (1.6f + 0.4f * Mathf.Abs(Mathf.Sin(Time.time * 8f + i))) * u, 1.4f * u, 1.8f * u), riders);
             Box(new Rect(left + len, y - 3f * u, 4f * u, 3.5f * u), new Color(0.6f, 0.6f, 0.7f));
             for (int i = 0; i < 3; i++) Box(new Rect(left + len + i * 1.5f * u, y - 4f * u, u, u), new Color(0.6f, 0.6f, 0.7f));
+            }
 
             // Çanta: alınmayan eşya koyu durur
             Color none = new Color(0f, 0f, 0f, 0.45f);
-            Icon(new Rect(2f * u, 2f * u, 7f * u, 7f * u), Art.IronKey, hero.hasIronKey ? Color.white : none);
-            if (hero.hasHandle) Icon(new Rect(10f * u, 2f * u, 7f * u, 7f * u), Art.Handle, Color.white);
+            float esyaY = (AtliSayac.Aktif ? AtliSayac.Alt + 1.5f : 2f) * u;
+            Icon(new Rect(2f * u, esyaY, 7f * u, 7f * u), Art.IronKey, hero.hasIronKey ? Color.white : none);
+            if (hero.hasHandle) Icon(new Rect(10f * u, esyaY, 7f * u, 7f * u), Art.Handle, Color.white);
 
             // Defter: bulunan duvar ipuçları, çentik sayısına göre
             for (int i = 0; i < 4; i++)
