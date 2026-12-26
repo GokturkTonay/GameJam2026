@@ -296,7 +296,7 @@ namespace Ustten
                 if (Time.time < hintUntil)
                 {
                     Box(new Rect(w * 0.18f, 87f * u, w * 0.64f, 9f * u), new Color(0f, 0f, 0f, 0.7f));
-                    TextFx.Draw(hint, new Rect(w * 0.19f, (hint.Length > 78 ? 87.4f : 89.5f) * u, w * 0.62f, 9f * u), 2.9f * u, hintKim == "" ? (Time.unscaledTime - hintFrom) * 55f : hintKim.Length + 2 + (Time.unscaledTime - hintFrom) * Konusma.Hiz);
+                    TextFx.Draw(hint, new Rect(w * 0.19f, (hint.Length > 78 ? 87.4f : 89.5f) * u, w * 0.62f, 9f * u), 2.9f * u, hintKim == "" ? (Time.unscaledTime - hintFrom) * 55f : hintKim.Length + 2 + Konusma.Yazilan);
                 }
                 return;
             }

@@ -23,6 +23,7 @@ namespace Ustten
         public float MoonLevel { get; private set; } = 1f;
         public bool Cloudy { get; private set; }
         public bool MoonOn { get { return Bulut.I != null ? Bulut.I.Acik : MoonLevel > 0.5f; } }
+        readonly Dictionary<int, int> yanDuvar = new Dictionary<int, int>(); // önünde zemin olmayan duvar -> ışığını aldığı komşu
         float[] moonWall; // açık havadaki duvarların ay ışığı, önündeki gölgeden etkilenmez
         bool openAir;
         float[] moonColumn; // Bulut sahnelerinde gölge ekranı baştan başa geçer: her sütunun parlaklığı ayrı
@@ -44,6 +45,7 @@ namespace Ustten
                 while (on.y > 0 && c.y - on.y < 8 && IsWall(on)) on.y--;
                 if (IsWall(c) && acik(c) && (IsWall(on) || acik(on))) moonWall[i] = 0.6f;
             }
+            foreach (var y in yanDuvar) moonWall[y.Key] = moonWall[y.Value];
             openAir = true;
             moonHash = -1;
         }
@@ -51,6 +53,7 @@ namespace Ustten
         /// Yüksek duvar çizimleri ışığı önlerindeki zeminden alır.
         public void YuksekDuvar()
         {
+            var bos = new List<int>();
             for (int y = 0; y < th; y++)
                 for (int x = 0; x < tw; x++)
                 {
@@ -58,7 +61,16 @@ namespace Ustten
                     int from = -1;
                     for (int d = 1; d <= 8 * Res && y - d >= 0 && from < 0; d++) if (ground[x / Res, (y - d) / Res] != '#') from = (y - d) * tw + x;
                     for (int d = 1; d <= 3 * Res && y + d < th && from < 0; d++) if (ground[x / Res, (y + d) / Res] != '#') from = (y + d) * tw + x;
-                    if (from >= 0) lightFrom[y * tw + x] = from;
+                    if (from >= 0) lightFrom[y * tw + x] = from; else bos.Add(y * tw + x);
+                }
+            // Önünde zemin olmayan duvar sütunu (yan duvarların altı) ışığı en yakın komşu sütundan alır.
+            var yok = new HashSet<int>(bos);
+            foreach (int i in bos)
+                for (int d = 1; d <= 4 * Res; d++)
+                {
+                    int x = i % tw;
+                    if (x >= d && !yok.Contains(i - d) && ground[(x - d) / Res, i / tw / Res] == '#') { lightFrom[i] = lightFrom[i - d]; yanDuvar[i] = i - d; break; }
+                    if (x + d < tw && !yok.Contains(i + d) && ground[(x + d) / Res, i / tw / Res] == '#') { lightFrom[i] = lightFrom[i + d]; yanDuvar[i] = i + d; break; }
                 }
         }
 

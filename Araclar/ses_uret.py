@@ -666,13 +666,42 @@ def _():
     return y
 
 
-@ses("golge_dal", 0.65)
+@ses("golge_dal", 0.7)
 def _():
-    s = 0.7
-    z = np.sin(np.pi * np.linspace(0, 1, N(s)) ** 0.55) ** 1.5
-    y = gurultu(s, 90, 420) * z * 0.6 + gurultu(s, 400, 1100) * z ** 3 * 0.2
-    y += cal(egri(s, (0, 190), (s, 52))) * z * 0.9
-    return yanki(suz(y, 40, 1000), 0.8, 0.3, 900)
+    """İçeri çekilen nefes, suya batar gibi derin bir "tup", ardından karanlıkta sönen uğultu."""
+    y = sus(1.3)
+    y[:N(0.17)] += gurultu(0.17, 250, 1500) * np.linspace(0, 1, N(0.17)) ** 2 * 0.35
+    y[:N(0.17)] += cal(np.linspace(420, 130, N(0.17))) * np.linspace(0, 1, N(0.17)) * 0.35
+    koy(y, gum(0.7, 150, 44, 0.16), 0.15, 1.1)
+    koy(y, gurultu(1.0, 80, 420) * dus(1.0, 0.22, 0.02), 0.16, 0.35)
+    for f, g in ((110, 0.22), (116.5, 0.16), (164.8, 0.12)):  # gergin, karanlık akor
+        koy(y, np.sin(2 * np.pi * f * (1 - 0.03 * T(1.1)) * T(1.1)) * dus(1.1, 0.35, 0.08), 0.18, g)
+    return yanki(suz(y, 35, 1600), 1.6, 0.45, 700)
+
+
+@ses("golge_cik", 0.45)
+def _():
+    y = gurultu(0.4, 300, 2200) * np.linspace(0, 1, N(0.4)) ** 1.5 * np.clip((0.4 - T(0.4)) / 0.09, 0, 1) * 0.3
+    y += cal(np.linspace(95, 330, N(0.4))) * np.sin(np.pi * np.linspace(0, 1, N(0.4))) * 0.45
+    return yanki(y, 0.6, 0.2, 2000)
+
+
+@ses("golge_ici", rms=0.10, dongu=True)
+def _():
+    """Gölgenin içi: boğuk, derin uğultu."""
+    s = 10
+    t = T(s)
+    y = sum(np.sin(2 * np.pi * round(f * s) / s * t) * g for f, g in ((55, 0.7), (82.4, 0.4), (110.1, 0.35), (116.6, 0.18), (165, 0.12)))
+    return y * (0.6 + 0.4 * yavas(s, 0.4)) + gurultu(s, 90, 380, -0.3) * 0.35 * (0.4 + 0.6 * yavas(s, 0.5))
+
+
+@ses("golge_kalp", 0.6, dongu=True)
+def _():
+    """Kalp atışı. Nefes azaldıkça kod hızlandırır."""
+    y = sus(1.0)
+    koy(y, gum(0.3, 105, 52, 0.06) + 0.3 * gum(0.3, 190, 120, 0.03), 0.02, 1)
+    koy(y, gum(0.3, 92, 48, 0.055) + 0.3 * gum(0.3, 170, 105, 0.03), 0.27, 0.65)
+    return suz(y, 35, 600)
 
 
 @ses("masa_gir", 0.5)
@@ -803,12 +832,24 @@ def harf(f, kare, tiz, s=0.058, kir=0.0):
 
 @ses("konus_joscelin", 0.32)
 def _(): return harf(294, 1.2, 2200)
-@ses("konus_gardiyan", 0.42)
-def _(): return harf(139, 4, 1500, 0.062, 0.10)
-@ses("konus_general", 0.5)
-def _(): return harf(92, 9, 1300, 0.07, 0.22)
-@ses("konus_tutsak", 0.28)
-def _(): return harf(392, 0.6, 1800, 0.055, 0.25)
+def hece(harfi, f, s, bagir, boy=1.0, catlak=0.0, cat=33):
+    """Tek hecelik mırıltı. boy < 1: iri gövde. catlak: boğaz hırıltısı."""
+    y = insan([(harfi, s)], (f * 1.06, f, f * 0.9), bagir, boy)
+    y *= 1 - catlak * (0.5 + 0.5 * np.cos(2 * np.pi * cat * T(s)))
+    return suz(y * np.clip(T(s) / 0.005, 0, 1) * np.clip((s - T(s)) / 0.03, 0, 1), 60, 2600)
+
+
+def konusan(ad, tepe, f):
+    for i, harfi in enumerate("oau", 1):
+        ses(f"konus_{ad}_{i}", tepe)(lambda h=harfi: f(h))
+
+
+# Gardiyan: kalın, kaba. Devriye: çok kalın, ağır ve sakin. Bileyici: hırıltılı, metalik. General: en iri, yankılı.
+konusan("gardiyan", 0.5, lambda h: hece(h, 88, 0.085, 0.45, 0.9, 0.45))
+konusan("devriye", 0.5, lambda h: hece(h, 72, 0.1, 0.2, 0.84))
+konusan("bileyici", 0.45, lambda h: hece(h, 104, 0.075, 0.75, 0.97, 0.75, 52) + 0.10 * metal(0.075, 640, 0.02, 4))
+konusan("general", 0.6, lambda h: yanki(hece(h, 64, 0.11, 0.95, 0.8, 0.3, 27), 0.12, 0.25, 1200))
+konusan("tutsak", 0.32, lambda h: hece(h, 205, 0.065, 0.05, 1.08) + 0.12 * gurultu(0.065, 700, 3500) * dus(0.065, 0.03, 0.01))
 
 
 @ses("konusma_gec", 0.3)
