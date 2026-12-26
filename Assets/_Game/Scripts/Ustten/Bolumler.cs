@@ -35,9 +35,13 @@ namespace Ustten
         {
             if (tur == "kapi")
             {
-                kapi = Dik("Kule kapisi", Cizim("son_kapi_kilitli", Art.DoorClosed), at, 2);
-                var t = Ekle<KuleKapisi>("Kule kapisi", null, at);
-                t.view = kapi;
+                // Kaçış sahnesindeki kulenin aynısı. Kapı boşluğu verilen karenin tam altında biter, oyuncu önünde durur.
+                int sira = Level.Order(at.y - 0.8f);
+                Vector2 alt = at + new Vector2(0f, -1.5f);
+                Level.Draw("Kule", Resources.Load<Sprite>("Kacis/kule"), alt, sira, L.transform);
+                kapi = Level.Draw("Kule kapisi", KapiCiz(), alt + new Vector2(0.03f, 1f), sira + 1, L.transform);
+                kapi.enabled = !Game.I.alarm;
+                Ekle<KuleKapisi>("Kule kapisi", null, at);
             }
             else if (tur == "anahtar" && !Game.I.Var(Anahtar.Kule)) Ekle<BolgeAnahtari>("Kule anahtari", Art.BronzeKey, at).hangi = Anahtar.Kule;
         }
@@ -53,7 +57,7 @@ namespace Ustten
             for (int i = 0; i < 15; i++)
             {
                 int sutun = i / 5, satir = i % 5;
-                var a = SusAsker.Ekle(new Vector2(kule.x - 6.2f - sutun * 1.3f - satir % 2 * 0.6f, kule.y + 0.4f - satir * 1.1f), L.transform);
+                var a = SusAsker.Ekle(new Vector2(kule.x - 6.2f - sutun * 1.3f - satir % 2 * 0.6f, kule.y - satir), L.transform);
                 a.hiz = 3.6f;
                 dizi.Add(a);
             }
@@ -89,7 +93,26 @@ namespace Ustten
             Game.I.Say("Joscelin: Ay bulutun ardına girince göremiyorlar.");
         }
 
-        void KapiAc() { if (kapi != null) kapi.sprite = Cizim("son_kapi_acik", Art.DoorClosed); }
+        void KapiAc() { if (kapi != null) kapi.enabled = false; }
+
+        // Kulenin kemerli kapı boşluğuna oturan demir kuşaklı ahşap kapı
+        static Sprite KapiCiz()
+        {
+            const int en = 19, boy = 22;
+            var t = new Texture2D(en, boy, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+            for (int y = 0; y < boy; y++)
+                for (int x = 0; x < en; x++)
+                {
+                    int kose = Mathf.Min(x, en - 1 - x);
+                    Color32 c = x % 5 == 4 ? new Color32(58, 32, 20, 255) : x % 5 == 0 ? new Color32(134, 84, 46, 255) : new Color32(108, 64, 35, 255);
+                    if (y == 5 || y == 6 || y == 15 || y == 16) c = kose % 4 == 1 ? new Color32(176, 186, 204, 255) : new Color32(98, 108, 128, 255);
+                    if (x >= 7 && x <= 11 && y >= 8 && y <= 12) c = x == 9 && y < 11 ? new Color32(40, 26, 14, 255) : new Color32(226, 176, 62, 255); // kilit
+                    if (kose + (boy - 1 - y) < 5) c = new Color32(0, 0, 0, 0); // kemerin köşeleri
+                    t.SetPixel(x, y, c);
+                }
+            t.Apply();
+            return Sprite.Create(t, new Rect(0, 0, en, boy), new Vector2(0.5f, 0f), 16f);
+        }
 
         public void Kapi(KuleKapisi k)
         {

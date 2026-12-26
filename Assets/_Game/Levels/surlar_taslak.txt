@@ -1,69 +1,71 @@
-############################################################
-############################################################
-############################################################
-############################################################
-############################################################
-##......#.................................................##
-##......#.................................................##
-##......#.................................................##
-##................................................J.......##
-##......#.................................................##
-##......#.................................................##
-##......#.................................................##
-############################################################
-############################################################
-############################################################
+##################################################################################################
+##################################################################################################
+##################################################################################################
+##################################################################################################
+##################################################################################################
+##......#.......................................................................................##
+##......#.......................................................................................##
+##............................................................................J.................##
+##......#.......................................................................................##
+##......#.......................................................................................##
+##################################################################################################
+##################################################################################################
+##################################################################################################
 
 //Surlar taslağı. Mustafa'nın surlar.txt dosyası gelince yerini o alır. Satırların anlamı OKUBENI.md dosyasında.
+//İnce ve uzun yol: her topluluğun iki yanında siper, toplulukların arasında boş yürüme yolu var.
 //gok bulut
-//nokta kule 54,6
+//nokta kule 88,5
 //zemin sur_zemin
-//zemin zemin_mavi_tas 2,5 8,11
-//sira ufuk_gece 7.5,2 60
-//sira korkuluk_kuzey 12,4.4 58
-//sira korkuluk_guney 3,12.6 60
+//zemin zemin_mavi_tas 2,5 8,9
+//sira ufuk_gece 7.5,2 98
+//sira korkuluk_kuzey 12,4.4 96
+//sira korkuluk_guney 3,10.6 98
 //sira ic_duvar 2.5,4.4 6
 //sira ic_duvar 5.5,4.4 6
-//kapali 2,5 8,11
-//isik 5,7
-//nesne kapi 54,4.45
-//esya merdiven_sarmal_tas 51,6 50,6 51,6 52,6
-//yerde hali_buyuk_kirmizi 4.5,8.5
-//esya masa 4,6 3,6 4,6
+//kapali 2,5 8,9
+//isik 5,6
+//nesne kapi 88,4
+//yerde hali_buyuk_kirmizi 4.5,7.3
+//esya masa 4,5 3,5 4,5
 //esya visne_sutun 2,5 2,5
 //esya visne_sutun 7.1,5 7,5
 //esya raf 5.8,5 5,5 6,5
-//esya sedir 5,10.7 3,11 4,11 5,11 6,11
-//nesne anahtar 3,8
-//esya sancak_0 9.6,5.3
-//siper 46,10 48,11
-//esya nobetci_siperi 47,9.2 46,9 47,9 48,9
-//siper 35,10 37,11
-//esya balista 36,9 35,9 36,9 37,9
-//siper 24,10 26,11
-//esya nobetci_siperi 25,9.2 24,9 25,9 26,9
-//siper 13,10 15,11
-//esya ok_ficisi 13,9 13,9
-//esya ok_ficisi 14,9.2 14,9
-//esya ok_ficisi 15,9 15,9
-//asker Nobet 40,6 sol
-//asker Nobet 43,6 sag
-//asker Nobet 41,7 asagi
-//canli sancak 44,5.2
-//asker Nobet 29,6 sol
-//asker Nobet 32,6 sag
-//asker Nobet 30,7 asagi
-//asker Nobet 31,5 asagi
-//canli sancak 33,5.2
-//asker Nobet 18,6 sol
-//asker Nobet 21,6 sag
-//asker Nobet 19,7 asagi
-//asker Nobet 20,5 asagi
-//canli sancak 22,5.2
-//esya kazan 41,5 41,5
-//esya tas_gulle_yigini 28,5.2 28,5
-//yerde su_birikintisi_1 22,10
-//yerde su_birikintisi_2 44,8
-//esya ok_ficisi 57,6 57,6
-//esya tas_gulle_yigini 57,10 57,10
-//hatira buz 57,9 Buz parçası | Harput'taki Buzluk Mağarası'nda buz yazın oluşur, kışın erir.
+//esya sedir 5,8.8 3,9 4,9 5,9 6,9
+//nesne anahtar 3,7
+//siper 71,8 73,9
+//esya nobetci_siperi 72,7.2 71,7 72,7 73,7
+//asker Nobet 65,5 sol
+//asker Nobet 68,5 sag
+//asker Nobet 66,6 asagi
+//canli sancak 69,4.8
+//siper 59,8 61,9
+//esya balista 60,7.2 59,7 60,7 61,7
+//siper 48,8 50,9
+//esya nobetci_siperi 49,7.2 48,7 49,7 50,7
+//asker Nobet 42,5 sol
+//asker Nobet 45,5 sag
+//asker Nobet 43,6 asagi
+//asker Nobet 44,6 asagi
+//canli sancak 46,4.8
+//siper 36,8 38,9
+//esya ok_ficisi 36,7 36,7
+//esya ok_ficisi 37,7 37,7
+//esya ok_ficisi 38,7 38,7
+//siper 25,8 27,9
+//esya balista 26,7.2 25,7 26,7 27,7
+//asker Nobet 19,5 sol
+//asker Nobet 22,5 sag
+//asker Nobet 20,6 asagi
+//asker Nobet 21,6 asagi
+//canli sancak 23,4.8
+//siper 13,8 15,9
+//esya nobetci_siperi 14,7.2 13,7 14,7 15,7
+//esya kazan 66.5,4.9
+//esya tas_gulle_yigini 54,5 54,5
+//esya ok_ficisi 31,5 31,5
+//yerde su_birikintisi_1 55,8
+//yerde su_birikintisi_2 32,7
+//yerde su_birikintisi_1 78,9
+//esya ok_ficisi 82,5 82,5
+//hatira buz 94,9 Buz parçası | Harput'taki Buzluk Mağarası'nda buz yazın oluşur, kışın erir.
