@@ -145,7 +145,13 @@ Uyuyan gardiyan da uyanınca aynı şekilde davranır, yerine dönünce yeniden 
 
 Her anahtar sonraki bölgenin kapısını açar. Son kapı üç anahtarı birden ister.
 
-💡 Toplam süre sınırı 8 dakika. Testte ayarlanır.
+### Süre: gün doğmadan kaç
+
+- ✅ Oyuncu belirli bir sürede kaleden kaçmak zorunda. Süre biterse oyun kaybedilir.
+- 💡 Üç bölge için tek süre: **8 dakika**. Hedef oynanış 5,5 dakika, kalanı hata payı. Testte ayarlanır.
+- 💡 Yakalanınca süre sıfırlanmaz, akmaya devam eder. Duraklatma ve yazı ekranlarında durur.
+- 💡 Köşede sayaç görünür. Gökyüzü geceden şafağa döner; son 1 dakikada sayaç kızarır ve müzik hızlanır.
+- 💡 Süre bitince: "Gün doğdu, kaçışın fark edildi." Oyun baştan başlar.
 
 ### Bölgelerin tarihle bağı 💡
 
