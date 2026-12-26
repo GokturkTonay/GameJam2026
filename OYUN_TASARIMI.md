@@ -88,7 +88,9 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 - ✅ Dövüş yok. Gizlilik ve platform birleşik.
 - ✅ 2D platform: koşma, zıplama, atılma, eğilme
 - 💡 **Eğilme:** Alçak geçitlerden geçilir, sandık arkasında nöbetçinin görüşünden saklanılır. Eğilirken yavaş yürünür.
-- ✅ Gölgede saklanma: karanlıktaki oyuncu görünmez, ışıktaki görünür
+- ✅ **Gölgede saklanma (Bob the Robber gibi):** Karanlıktaki oyuncu görünmez, ışıktaki görünür
+- ✅ **Yuvarlanma:** Oyuncu nöbetçiden yuvarlanarak kaçar, yuvarlanırken yakalanmaz
+- 💡 Yerde atılma tuşu yuvarlanma, havada atılma yapar. Yuvarlanınca nöbetçinin içinden geçilir, sonra kısa bir bekleme olur.
 - ✅ Anahtar bazen bir yerden, bazen nöbetçiden alınır
 - ✅ Işık veya ezber bulmacası
 - ✅ **Uyuyan gardiyan:** 2. anahtar uyuyakalan gardiyandan alınır.
@@ -101,16 +103,28 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 |---|---|
 | Yürüme | A/D veya sol/sağ ok |
 | Zıplama | Space |
-| Atılma | J veya X (yön tuşlarıyla 8 yöne) |
+| Atılma (havada) / yuvarlanma (yerde) | J veya X, yön tuşlarıyla |
 | Eğilme | S veya aşağı ok (basılı tut) |
 | Anahtar alma | E |
 | Duraklatma | Esc |
 
 ## 7. Karakter ve düşmanlar
 
-- **Nöbetçi:** ✅ Devriye gezmez, yerinde durur. 💡 Görüş alanı ekranda görünür, ışıkta görürse yakalar. Belli aralıklarla yön değiştirebilir.
+- **Nöbetçi:** ✅ Yerinde bekler. Oyuncuyu görürse kovalar, gözden kaybederse yerine geri döner.
 - **Oyuncu:** Joscelin mi, adsız mahkûm mu: **karar bekliyor**
-- **Yakalanınca:** 💡 Oda başına dönülür, süre akmaya devam eder. Süre biterse oyun kaybedilir. **Hocaya sorulacak:** Kılavuz yakalanmayı kaybetme sayıyor, bu kabul mü?
+- **Yakalanınca:** 💡 Görülmek yakalanmak değildir, nöbetçi **dokunursa** yakalanılır. O zaman oda başına dönülür, süre akmaya devam eder. Süre biterse oyun kaybedilir. **Hocaya sorulacak:** Kılavuz yakalanmayı kaybetme sayıyor, bu kabul mü?
+
+### Nöbetçi nasıl davranır 💡
+
+| Durum | Ne yapar | Sonraki durum |
+|---|---|---|
+| Bekliyor | Yerinde durur, görüş alanı ekranda görünür | Oyuncuyu ışıkta görürse: Fark etti |
+| Fark etti (?) | Yarım saniye bakar, kaçmak için fırsat verir | Hâlâ görüyorsa: Kovalıyor |
+| Kovalıyor (!) | Oyuncudan biraz yavaş koşar, zıplamaz | Oyuncu gölgeye girer veya uzaklaşırsa: Arıyor |
+| Arıyor | Son gördüğü yerde 2 saniye bakınır | Bulamazsa: Yerine dönüyor |
+| Yerine dönüyor | İlk yerine yürür | Bekliyor |
+
+Uyuyan gardiyan da uyanınca aynı şekilde davranır, yerine dönünce yeniden uyur.
 
 ## 8. Bölgeler ve anahtarlar
 
