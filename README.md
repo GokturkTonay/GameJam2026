@@ -1,4 +1,12 @@
-# GameJam2026
+# Harput Kalesi'nden Kaçış
+
+## [▶ OYUNU OYNA](https://gokturktonay.github.io/harput-kalesinden-kacis/)
+
+Bağlantıya tıkla, oyun yüklenince **Enter**'a bas. İndirme ve kurulum yok. Bilgisayardan oyna.
+
+---
+
+## Geliştirenler için
 
 Unity **6000.3.10f1** (URP, 2D ve 3D'ye uygun). Herkes aynı sürümü kullanmalı.
 
