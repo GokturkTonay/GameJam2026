@@ -61,9 +61,18 @@ namespace Ustten
 
         protected void Set(State s)
         {
-            if (s == State.Noticed && Current != s) Ses.Cal("gardiyan_farketti");
-            if (s == State.Chase && Current != s) Ses.Cal("gardiyan_kovala");
+            bool sakin = Current == State.Patrol || Current == State.Relight;
+            if (sakin && (s == State.Noticed || s == State.Investigate)) Tepki(0, "gardiyan_farketti"); // "?": gördü ya da ses duydu
+            if (s == State.Chase && Current != s) Tepki(1, "gardiyan_kovala"); // "!"
             Current = s; stateTime = 0f; path.Clear(); repathAt = 0f;
+        }
+        // Birkaç gardiyan aynı anda tepki verirse ses üst üste binmesin.
+        static readonly float[] sonTepki = { -1f, -1f };
+        static void Tepki(int i, string ad)
+        {
+            if (Mathf.Abs(Time.unscaledTime - sonTepki[i]) < 0.35f) return;
+            sonTepki[i] = Time.unscaledTime;
+            Ses.Cal(ad);
         }
         protected void Face(Vector2 d) { if (d.sqrMagnitude > 0.001f) look = d.normalized; }
 

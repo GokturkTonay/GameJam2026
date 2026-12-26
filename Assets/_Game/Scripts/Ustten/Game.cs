@@ -25,7 +25,7 @@ namespace Ustten
         public bool Var(Anahtar a) { return (anahtarlar & a) != 0; }
 
         static bool skipTitle;
-        string hint = "", memoryTitle, memoryText;
+        string hint = "", hintKim = "", hintSoz = "", memoryTitle, memoryText;
         float hintUntil, flashUntil, leaving;
 
         void Awake()
@@ -41,7 +41,9 @@ namespace Ustten
             anahtarlar = Tasinan.anahtarlar;
             alarm = Tasinan.alarm;
             if (Tasinan.sureSiniri > 0f) timeLimit = Tasinan.sureSiniri; // ilk sahnedeki süre hepsinde geçerli
-            Ses.Muzik(alarm || sahne == Gecis.Kacis ? "muzik_kacis" : "muzik_gizlilik");
+            Konusma.Sus();
+            Ses.SurekliSus();
+            Ses.Muzik(alarm || sahne == Gecis.Kacis ? "muzik_kacis" : sahne == Gecis.Avlu ? "muzik_avlu" : sahne == Gecis.Surlar ? "muzik_surlar" : sahne == Gecis.Kule ? "muzik_kule" : "muzik_gizlilik");
             Ses.Ortam(sahne == Gecis.Zindan ? "ortam_zindan" : sahne == Gecis.Avlu ? "ortam_kamp" : sahne == Gecis.Surlar ? "ortam_ruzgar" : null);
         }
 
@@ -74,12 +76,18 @@ namespace Ustten
         void Set(State s) { Current = s; Time.timeScale = s == State.Playing ? 1f : 0f; }
 
         public void Begin() { if (Current == State.Title || Current == State.Memory) Set(State.Playing); }
-        public void Say(string text) { hint = text; hintUntil = Time.time + 4f; }
+        public void Say(string text)
+        {
+            hint = text;
+            hintUntil = Time.time + 4f;
+            if (Konusma.Ayir(text, out hintKim, out hintSoz)) { Konusma.Basla(hintKim, hintSoz); hintUntil += hintSoz.Length * 0.03f; }
+            else Konusma.Sus();
+        }
         public void Win() { if (Current != State.Playing) return; Set(State.Won); if (Gecis.Hikayede) { Ses.Muzik("muzik_bitis"); Ses.Ortam(null); } }
         public void Memory(string title, string text) { memoryTitle = title; memoryText = text; Set(State.Memory); }
 
         /// Koşu sahnesinde yakalandı: sayılır ama harita olmadığı için ışınlanma yoktur.
-        public void KosudaYakalandi() { CaughtCount++; Ses.Cal("yakalandin"); }
+        public void KosudaYakalandi() { CaughtCount++; Ses.Cal("yakalandin", 0.5f); }
 
         public void Caught()
         {
@@ -116,7 +124,7 @@ namespace Ustten
         void OnGUI()
         {
             float u = Screen.height / 100f, w = Screen.width;
-            var small = new GUIStyle(GUI.skin.label) { fontSize = (int)(3f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true };
+            var small = new GUIStyle(GUI.skin.label) { richText = true, fontSize = (int)(3f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true };
             var big = new GUIStyle(small) { fontSize = (int)(6.5f * u), fontStyle = FontStyle.Bold };
             small.normal.textColor = big.normal.textColor = Color.white;
             var hero = Level.I != null ? Level.I.hero : null; // koşu sahnesinde harita olmayabilir
@@ -161,7 +169,7 @@ namespace Ustten
                 if (Time.time < hintUntil)
                 {
                     Box(new Rect(w * 0.18f, 87f * u, w * 0.64f, 9f * u), new Color(0f, 0f, 0f, 0.7f));
-                    GUI.Label(new Rect(w * 0.19f, 87f * u, w * 0.62f, 9f * u), hint, small);
+                    GUI.Label(new Rect(w * 0.19f, 87f * u, w * 0.62f, 9f * u), hintKim == "" ? hint : hintKim + ": " + Konusma.Goster(hintSoz), small);
                 }
                 return;
             }
