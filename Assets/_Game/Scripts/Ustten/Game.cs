@@ -13,8 +13,8 @@ namespace Ustten
 
         [TextArea(3, 10), Tooltip("Boşsa zindanın açılış yazısı kullanılır")] public string titleText = "";
 
-        /// Hikâyedeki Harput hatırası sayısı: zindanda 4, avluda 1, surlarda 1. Eski zindanda 2.
-        static int HatiraSayisi { get { return Gecis.Hikayede ? 6 : 2; } }
+        /// Hikâyedeki Harput hatırası sayısı: zindanda 5, avluda 1, surlarda 1. Eski zindanda 2.
+        static int HatiraSayisi { get { return Gecis.Hikayede ? 7 : 2; } }
 
         public State Current { get; private set; }
         public float Elapsed { get; private set; }

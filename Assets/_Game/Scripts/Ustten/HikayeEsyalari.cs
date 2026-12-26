@@ -43,15 +43,15 @@ namespace Ustten
         public override void Use(Hero h) { Hikaye.I.ZehirAlindi(); h.checkpoint = Level.Cell(h.Pos); }
     }
 
-    /// Bileyicinin testisi. Uyku otu katılırsa gardiyan bir sonraki içişinde bayılır.
-    public class IckiTestisi : Thing
+    /// Bileyicinin dibek kahvesi. Uyku otu katılırsa gardiyan bir sonraki içişinde bayılır.
+    public class DibekKahvesi : Thing
     {
         public override bool Blocks { get { return true; } }
-        public override string Prompt { get { return Hikaye.I.Poisoned ? null : Hikaye.I.HasPoison ? "Uyku otunu testiye kat" : "Testiye bak"; } }
+        public override string Prompt { get { return Hikaye.I.Poisoned ? null : Hikaye.I.HasPoison ? "Uyku otunu dibek kahvesine kat" : "Dibek kahvesine bak"; } }
         public override void Use(Hero h)
         {
             if (Hikaye.I.HasPoison) Hikaye.I.ZehirKatildi();
-            else Game.I.Say("Bileyici arada kalkıp bundan içiyor. İçine bir şey katabilsem...");
+            else Game.I.Say("Mis gibi dibek kahvesi. Bileyici arada kalkıp içiyor, içine bir şey katabilsem...");
         }
     }
 
@@ -86,6 +86,21 @@ namespace Ustten
         public override string Prompt { get { return Hikaye.I.MasaAltinda ? "Masanın altından çık" : "Masanın altına saklan"; } }
         public override void Use(Hero h) { if (Hikaye.I.MasaAltinda) Hikaye.I.MasadanCik(Vector2Int.zero); else Hikaye.I.MasayaGir(this); }
         public void Goster(bool dolu) { view.sprite = Hikaye.Cizim(!dolu ? "salonmasa" : sag ? "salonmasa_sag" : "salonmasa_sol", Art.Crate); }
+    }
+
+    /// Uyuyan gardiyanın elindeki orcik. E ile çalınır, Harput hatırası sayılır.
+    public class ElindekiOrcik : Thing
+    {
+        public HikayeGardiyan sahibi;
+        public override string Prompt { get { return sahibi.yok || sahibi.orcikYok ? null : "Orciğini çal"; } }
+        public override void Use(Hero h)
+        {
+            sahibi.orcikYok = true;
+            h.memories++;
+            Ses.Cal("hatira");
+            Game.I.Say("Joscelin: Hani vermiyordun? Nam nam nam.");
+            Game.I.Memory("Orcik", "Harput'un meşhur tatlısı: ipe dizilen cevizler pekmezli bulamaca batırılıp kurutulur.");
+        }
     }
 
     /// Harput hatırası: üstüne gelince alınır, kısa bilgisi çıkar, süre o sırada durur. İsteğe bağlıdır.

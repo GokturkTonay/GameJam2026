@@ -5,7 +5,7 @@ namespace Ustten
     /// Kendi işiyle uğraşan gardiyan. Görmesi, duyması ve kovalaması normal nöbetçiyle (Guard) aynıdır.
     public class HikayeGardiyan : Guard
     {
-        /// Nobet: yerinde bekler. Uyku: ses duyana kadar uyur. Bileyici: kılıç biler, arada içmeye gider.
+        /// Nobet: yerinde bekler. Uyku: orcik yiyip uyumuştur, hiç uyanmaz. Bileyici: kılıç biler, arada içmeye gider.
         /// Kiler: sırtı dönük çalışır, samandan çıkılmadıkça kalkmaz. Kart: oyuna dalmıştır, hiçbir şeye bakmaz.
         /// Devriye: orta salonda daire çizer.
         public enum Tur { Nobet, Uyku, Bileyici, Kiler, Kart, Devriye }
@@ -22,6 +22,8 @@ namespace Ustten
         /// Ara sahnede: olduğu yerde durur, etrafa bakmaz.
         [System.NonSerialized] public bool sahnede;
         [System.NonSerialized] public Vector2 sahneYeri, sahneBak;
+        /// Elindeki orcik çalındı.
+        [System.NonSerialized] public bool orcikYok;
         public bool Asleep { get; private set; }
         public bool Down { get; private set; }
         public bool Grinding { get; private set; }
@@ -58,15 +60,10 @@ namespace Ustten
 
         public override void Hear(Vector2 at, float radius)
         {
-            if (yok || Down || sahnede || Working || Hikaye.I.Sessiz(at)) return; // orta salondaki sesler kimseyi çekmez
+            if (yok || Down || sahnede || tur == Tur.Uyku || Working || Hikaye.I.Sessiz(at)) return; // orta salondaki sesler kimseyi çekmez
             if (Grinding) radius *= 0.6f; // bileyi taşının sesi ayak sesini bastırır
             bool reached = Vector2.Distance(pos, at) <= (L.Clear(pos, at) ? radius : radius * 0.6f);
             if (!reached) return;
-            if (Asleep)
-            {
-                Asleep = false;
-                Game.I.Say("Gardiyan uyandı! Sese bakmaya geliyor.");
-            }
             rest = 0f;
             base.Hear(at, radius);
         }
@@ -106,7 +103,6 @@ namespace Ustten
             if (!GoTo(patrol[0], walkSpeed * dt, out moving)) { rest = 0f; return; }
             Face(bak);
             rest += dt;
-            if (tur == Tur.Uyku && rest >= dinlenme) Asleep = true;
             if (tur == Tur.Kiler && rest >= dinlenme) calm = true;
             if (tur != Tur.Bileyici) return;
             Grinding = true;
@@ -152,7 +148,8 @@ namespace Ustten
             if (tur == Tur.Nobet || tur == Tur.Devriye) return base.Pose(dir, step);
             if (Working && step == 0)
                 return Hikaye.Cizim((tur == Tur.Kart ? "gardiyan_kart" : "gardiyan_is") + (int)(Time.time * (tur == Tur.Kart ? 1.1f : 2.4f) + patrol[0].x * 0.37f) % 2, base.Pose(dir, step));
-            return Hikaye.Cizim(Asleep ? "gardiyan_uyu" + (int)(Time.time * 1.2f) % 2 : "gardiyan_" + step, base.Pose(dir, step));
+            if (dir == 1 && step > 0) return Hikaye.Cizim("gardiyan_arka_" + step, base.Pose(dir, step)); // yukarı yürürken sırtı görünür
+            return Hikaye.Cizim(Asleep ? (orcikYok ? "gardiyan_uyubos" : "gardiyan_uyuorcik") + (int)(Time.time * 1.2f) % 2 : "gardiyan_" + step, base.Pose(dir, step));
         }
 
         protected override void Show(bool moving, float dt)
