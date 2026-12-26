@@ -260,7 +260,7 @@ namespace Ustten
                     col.transform.position = new Vector2(c.x, c.y - 0.45f);
                     Stand(col.transform);
                     break;
-                case 'H': AddGate(c, 9, false); break;
+                case 'H': if (Hikaye.I == null) AddGate(c, 9, false); break; // hikâyeli zindanda H hücre kapısıdır, onu Hikaye ekler
                 case 'X': AddGate(c, 8, true); break;
                 case 's': AddPickup(c, Pickup.Kind.Soot, Art.Soot); break;
                 case 'K': Stand(Add<Crate>("Kutu", Art.Crate, c, obj).transform); break;

@@ -22,7 +22,7 @@ namespace Ustten
         public float noticeTime = 0.5f, loseTime = 0.8f, searchTime = 2.2f, waitTime = 1.1f, relightDelay = 2f;
 
         public State Current { get; private set; }
-        Vector2 pos, look = Vector2.down;
+        protected Vector2 pos, look = Vector2.down;
         float nextTorchLook;
         float lookAngle = -90f, stateTime, unseen, waited, repathAt, walk, workTime;
         int next;
@@ -30,13 +30,13 @@ namespace Ustten
         Vector2Int target;
         List<Vector2Int> path = new List<Vector2Int>();
         Torch torch;
-        TextMesh sign;
+        protected TextMesh sign;
         SpriteRenderer lamp;
         Mesh cone;
-        MeshRenderer coneView;
-        Level L { get { return Level.I; } }
+        protected MeshRenderer coneView;
+        protected Level L { get { return Level.I; } }
 
-        void Start()
+        protected virtual void Start()
         {
             Level.Draw("Golge", Art.Shadow, transform.position, -60, transform);
             var s = new GameObject("Isaret");
@@ -59,7 +59,7 @@ namespace Ustten
             ResetGuard();
         }
 
-        public void ResetGuard()
+        public virtual void ResetGuard()
         {
             pos = patrol[0];
             next = patrol.Length > 1 ? 1 : 0;
@@ -86,8 +86,8 @@ namespace Ustten
             else if (s == State.Relight) Bark(onRelight);
         }
 
-        void Set(State s) { if (s != Current) Talk(s); Current = s; stateTime = 0f; path.Clear(); repathAt = 0f; }
-        void Face(Vector2 d) { if (d.sqrMagnitude > 0.001f) look = d.normalized; }
+        protected void Set(State s) { if (s != Current) Talk(s); Current = s; stateTime = 0f; path.Clear(); repathAt = 0f; }
+        protected void Face(Vector2 d) { if (d.sqrMagnitude > 0.001f) look = d.normalized; }
 
         public static bool AnyoneSees()
         {
@@ -95,7 +95,7 @@ namespace Ustten
             return false;
         }
 
-        public bool CanSee()
+        public virtual bool CanSee()
         {
             var h = L.hero;
             if (h.Diving || Current == State.Sleep) return false;
@@ -107,7 +107,7 @@ namespace Ustten
             return L.Clear(pos, h.Pos);
         }
 
-        public void Hear(Vector2 at, float radius)
+        public virtual void Hear(Vector2 at, float radius)
         {
             if (Current == State.Chase || Current == State.Noticed) return;
             if (!L.Clear(pos, at)) radius *= 0.6f; // duvar sesi boğar
@@ -117,7 +117,7 @@ namespace Ustten
             repathAt = 0f;
         }
 
-        void Update()
+        protected virtual void Update()
         {
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
             if (dt <= 0f) return;
@@ -128,16 +128,8 @@ namespace Ustten
             switch (Current)
             {
                 case State.Patrol:
-                    if (patrol.Length == 1)
-                    {
-                        if (!sleeper && FindDarkTorch()) { Set(State.Relight); workTime = 0f; break; }
-                        if (!GoTo(patrol[0], walkSpeed * dt, out moving)) break;
-                        Face(startLook);
-                        if (sleeper && (waited += dt) >= waitTime) { waited = 0f; Set(State.Sleep); }
-                        break;
-                    }
-                    if (FindDarkTorch()) { Set(State.Relight); workTime = 0f; break; }
-                    if (GoTo(patrol[next], walkSpeed * dt, out moving) && (waited += dt) >= waitTime) { waited = 0f; next = (next + 1) % patrol.Length; }
+                    if (CaresForTorches && FindDarkTorch()) { Set(State.Relight); workTime = 0f; break; }
+                    PatrolStep(dt, out moving);
                     break;
                 case State.Noticed:
                     if (sees) { Face(L.hero.Pos - pos); target = Level.Cell(L.hero.Pos); }
@@ -172,6 +164,32 @@ namespace Ustten
             if (Current != State.Sleep && !L.hero.Diving && Vector2.Distance(pos, L.hero.Pos) < 0.6f) Game.I.Caught();
         }
 
+        /// Sakinken ne yaptığı. Hikâye gardiyanları (HikayeGardiyan) bunu değiştirir.
+        protected virtual void PatrolStep(float dt, out bool moving)
+        {
+            if (patrol.Length > 1)
+            {
+                if (GoTo(patrol[next], walkSpeed * dt, out moving) && (waited += dt) >= waitTime) { waited = 0f; next = (next + 1) % patrol.Length; }
+                return;
+            }
+            if (!GoTo(patrol[0], walkSpeed * dt, out moving)) return;
+            Face(startLook);
+            if (sleeper && (waited += dt) >= waitTime) { waited = 0f; Set(State.Sleep); }
+        }
+
+        /// Sönen meşaleyi yakmaya gider mi?
+        protected virtual bool CaresForTorches { get { return !sleeper || patrol.Length > 1; } }
+
+        /// O anki çizim. dir: 0 aşağı, 1 yukarı, 2 yan. step 0 ise duruyor.
+        protected virtual Sprite Pose(int dir, int step)
+        {
+            string who = sleeper ? "gardiyan_" : "nobetci35_";
+            var drawn = Current == State.Sleep ? Art.Frame(L.hero.hasBronzeKey ? "gardiyan_uyu_anahtarsiz" : "gardiyan_uyu", 2, Time.time, 1.5f)
+                : step == 0 ? Art.Frame(who + "bekle", 4, Time.time, 4f)
+                : Art.Frame(who + (Current == State.Chase ? "kos" : "yuru"), 6, Time.time, Current == State.Chase ? 12f : 8f);
+            return drawn != null ? drawn : Art.Guard(dir, step);
+        }
+
         // Sönmüş meşaleyi yalnız yanına yürüyebiliyorsa yakar.
         bool FindDarkTorch()
         {
@@ -193,7 +211,7 @@ namespace Ustten
         }
 
         /// Hedefe varınca (veya daha fazla yaklaşamayınca) true döner.
-        bool GoTo(Vector2Int to, float step, out bool moving)
+        protected bool GoTo(Vector2Int to, float step, out bool moving)
         {
             moving = false;
             if (Time.time >= repathAt)
@@ -214,18 +232,14 @@ namespace Ustten
             return true;
         }
 
-        void Show(bool moving, float dt)
+        protected virtual void Show(bool moving, float dt)
         {
             transform.position = pos;
             view.sortingOrder = Level.Order(pos.y - 0.1f);
             walk = moving ? walk + dt * (Current == State.Chase ? 10f : 6f) : 0f;
             if (Mathf.Abs(look.x) > 0.2f) facesLeft = look.x < 0f;
-            string who = sleeper ? "gardiyan_" : "nobetci35_";
-            var drawn = Current == State.Sleep ? Art.Frame(L.hero.hasBronzeKey ? "gardiyan_uyu_anahtarsiz" : "gardiyan_uyu", 2, Time.time, 1.5f)
-                : !moving ? Art.Frame(who + "bekle", 4, Time.time, 4f)
-                : Art.Frame(who + (Current == State.Chase ? "kos" : "yuru"), 6, Time.time, Current == State.Chase ? 12f : 8f);
-            view.sprite = drawn != null ? drawn : Art.Guard(Mathf.Abs(look.x) >= Mathf.Abs(look.y) ? 2 : look.y > 0 ? 1 : 0, moving ? (int)walk % 2 + 1 : 0);
-            view.flipX = drawn != null ? facesLeft : look.x < 0 && Mathf.Abs(look.x) >= Mathf.Abs(look.y);
+            view.sprite = Pose(Mathf.Abs(look.x) >= Mathf.Abs(look.y) ? 2 : look.y > 0 ? 1 : 0, moving ? (int)walk % 2 + 1 : 0);
+            view.flipX = facesLeft;
             coneView.enabled = Current != State.Sleep;
             if (lantern)
             {
