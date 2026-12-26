@@ -194,8 +194,15 @@ namespace Ustten
         protected IEnumerator Konus(string kim, string ne)
         {
             konusan = kim; soz = ne; ileri = false;
-            float sure = 1.4f + ne.Length * 0.045f;
-            for (float t = 0f; t < sure && !(ileri && t > 0.15f); t += Time.deltaTime) yield return null;
+            Konusma.Basla(kim, ne);
+            for (float t = 0f; !Konusma.Bitti; t += Time.deltaTime)
+            {
+                if (ileri && t > 0.15f) { ileri = false; Konusma.Tamamla(); } // ilk basış yazıyı tamamlar, ikincisi geçer
+                yield return null;
+            }
+            float sure = 1.3f + ne.Length * 0.018f;
+            for (float t = 0f; t < sure && !ileri; t += Time.deltaTime) yield return null;
+            Ses.Cal("konusma_gec");
             konusan = soz = "";
         }
         /// Space'e basılana kadar bekler.
@@ -210,7 +217,7 @@ namespace Ustten
             if (Sahnede)
             {
                 if (k != null && (k.spaceKey.wasPressedThisFrame || k.eKey.wasPressedThisFrame)) ileri = true;
-                if (k != null && k.enterKey.wasPressedThisFrame) { StopCoroutine(sahne); SahneBitti(); }
+                if (k != null && k.enterKey.wasPressedThisFrame) { StopCoroutine(sahne); Konusma.Sus(); Ses.Cal("konusma_gec"); SahneBitti(); }
                 return;
             }
             var c = Level.Cell(L.hero.Pos);
@@ -231,7 +238,7 @@ namespace Ustten
             if (Game.I.Current != Game.State.Playing) return;
             GUI.depth = -1;
             float u = Screen.height / 100f, w = Screen.width;
-            var yazi = new GUIStyle(GUI.skin.label) { fontSize = (int)(3.2f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true };
+            var yazi = new GUIStyle(GUI.skin.label) { fontSize = (int)(3.2f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true, richText = true };
             yazi.normal.textColor = Color.white;
 
             if (Bulut.I != null) Bulut.I.Ciz(u, w);
@@ -261,7 +268,7 @@ namespace Ustten
                 isim.normal.textColor = konusan != "Joscelin" ? new Color(1f, 0.6f, 0.45f) : new Color(0.65f, 0.85f, 1f);
                 GUI.Label(new Rect(0, 79f * u, w, 5f * u), konusan, isim);
             }
-            GUI.Label(new Rect(w * 0.12f, 84f * u, w * 0.76f, 9f * u), soz, yazi);
+            GUI.Label(new Rect(w * 0.12f, 84f * u, w * 0.76f, 9f * u), Konusma.Goster(soz), yazi);
             var kucuk = new GUIStyle(yazi) { fontSize = (int)(2.3f * u), alignment = TextAnchor.MiddleRight };
             kucuk.normal.textColor = new Color(1f, 1f, 1f, 0.55f);
             GUI.Label(new Rect(w * 0.5f, 94.5f * u, w * 0.48f, 4f * u), "Space: ilerle     Enter: sahneyi geç", kucuk);

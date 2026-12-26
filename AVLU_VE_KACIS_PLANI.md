@@ -173,7 +173,7 @@ GENERALİN    topluluk    topluluk    topluluk    MERDİVEN     KULE
 - Dosya adları **aşağıdaki gibi** olsun. Kod sesi adıyla bulacak: `Resources.Load<AudioClip>("Ses/adim_tas")`. Sesleri kodda çalmak Göktürk'ün (koşuda Mustafa'nın) işi.
 - Efektler `.wav`, müzik ve uzun ortam sesleri `.ogg`. Kısa efektlerin başında boşluk kalmasın, yoksa geç çalıyormuş gibi olur.
 - Yalnız **kullanım izni açık** sesleri al (CC0 en rahatı). İnternetten aldığın her sesin adını ve bağlantısını `Audio/KAYNAKLAR.md` dosyasına yaz.
-- Önce **Şart** olanları bitir. Şu an oyunda gerçek ses dosyası yok, yalnız kodun ürettiği geçici tıkırtılar var.
+- Önce **Şart** olanları bitir. **Listedeki bütün dosyalar klasörde ve oyuna bağlı.** Sonradan eklenenler: her bölgeye ayrı müzik (`muzik_avlu`, `muzik_surlar`, `muzik_kule`), harf harf konuşma sesleri (`konus_*`, `konusma_gec`), `hatira`, `saman_dus`, `esek`. Dinlemek için `Araclar/sesleri_dinle.html`, kaynağı için `Assets/_Game/Audio/KAYNAKLAR.md`. `general_bagir`, `gardiyan_kovala` ve `gardiyan_farketti` bilgisayar sesi, ekipten biri aynı adla yeniden kaydederse daha iyi olur.
 
 ### Müzik ve ortam
 
@@ -237,21 +237,21 @@ GENERALİN    topluluk    topluluk    topluluk    MERDİVEN     KULE
 
 ### Konuşmalar
 
-💡 Taslaklar. Kısa tut, ekranda tek satıra sığsın.
+Hepsinin son hali ve ek yazılar: [KONUSMALAR.md](KONUSMALAR.md)
 
-- [ ] **Avluya giriş:** Joscelin: "Bütün ordu burada... Yukarıdan gitmeliyim."
-- [ ] **Kilitli kule:** Joscelin: "Kilitli. Anahtar generalin odasında olmalı."
-- [ ] **İlk bulut:** Joscelin: "Ay bulutun ardına girince göremiyorlar."
-- [ ] **Harita:** Joscelin: "Surların sonu... Altından nehir geçiyor!"
-- [ ] **General:** "Tutsak kulede! Yakalayın onu!"
-- [ ] **Askerler solda:** Joscelin: "Tek yol sağ taraf."
-- [ ] **Bitiş yazısı.** 💡 Rivayete göre Joscelin kaçarken Fırat'ı şişirilmiş tulumlara tutunarak geçmiş. Nehre atlayışı buna bağlarsak **Harput puanına** yarar. "Rivayete göre" sözü kalsın.
+- [x] **Avluya giriş:** Joscelin: "Bütün ordu burada... Yukarıdan gitmeliyim."
+- [x] **Kilitli kule:** Joscelin: "Kilitli. Anahtar generalin odasında olmalı."
+- [x] **İlk bulut:** Joscelin: "Ay bulutun ardına girince göremiyorlar."
+- [x] **Harita:** Joscelin: "Surların sonu... Altından nehir geçiyor!"
+- [x] **General:** "Tutsak kulede! Yakalayın onu!"
+- [x] **Askerler solda:** Joscelin: "Tek yol sağ taraf."
+- [x] **Bitiş yazısı.** 💡 Rivayete göre Joscelin kaçarken Fırat'ı şişirilmiş tulumlara tutunarak geçmiş. Nehre atlayışı buna bağlarsak **Harput puanına** yarar. "Rivayete göre" sözü kalsın.
 
 ### Test ve sunum
 
 - [ ] Her birleştirmeden sonra oyunu baştan sona oyna, takıldığın yeri yaz
-- [ ] Oyunu hiç görmemiş birine oynat, nerede ne yapacağını anlamadığına bak
-- [ ] Sunum: 1 dakikada hikâye, özgün fikir (gölgeye dalma ve bulut), Harput ögeleri
+- [ ] Oyunu hiç görmemiş birine oynat, nerede ne yapacağını anlamadığına bak ([TEST_LISTESI.md](TEST_LISTESI.md))
+- [x] Sunum metni: 1 dakikada hikâye, özgün fikir (gölgeye dalma ve bulut), Harput ögeleri ([SUNUM.md](SUNUM.md))
 
 ---
 

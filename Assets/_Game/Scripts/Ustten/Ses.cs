@@ -7,6 +7,7 @@ namespace Ustten
     public static class Ses
     {
         static readonly Dictionary<string, List<AudioClip>> bulunan = new Dictionary<string, List<AudioClip>>();
+        static readonly Dictionary<string, AudioSource> surekli = new Dictionary<string, AudioSource>();
         static AudioSource efekt, muzik, ortam;
 
         public static AudioClip Bul(string ad)
@@ -31,8 +32,25 @@ namespace Ustten
         }
 
         /// Döngüler sahne değişince kesilmez, aynı ses istenirse baştan başlamaz. null susturur.
-        public static void Muzik(string ad) { Kur(); Dongu(muzik, ad, 0.45f); }
-        public static void Ortam(string ad) { Kur(); Dongu(ortam, ad, 0.5f); }
+        public static void Muzik(string ad) { Kur(); Dongu(muzik, ad, ad == "muzik_kacis" ? 0.5f : 0.75f); }
+        public static void Ortam(string ad) { Kur(); Dongu(ortam, ad, 0.9f); }
+
+        /// Şiddeti sürekli değişen döngü (koşu ayak sesi, kalabalık). Her karede çağrılır, 0 duraklatır.
+        public static void Surekli(string ad, float siddet, float ton = 1f)
+        {
+            AudioSource s;
+            if (!surekli.TryGetValue(ad, out s) || s == null)
+            {
+                var c = siddet > 0f ? Bul(ad) : null;
+                if (c == null) return;
+                Kur();
+                surekli[ad] = s = efekt.gameObject.AddComponent<AudioSource>();
+                s.clip = c; s.loop = true;
+            }
+            s.volume = siddet; s.pitch = ton;
+            if (siddet <= 0f) s.Pause(); else if (!s.isPlaying) s.Play();
+        }
+        public static void SurekliSus() { foreach (var s in surekli.Values) if (s != null) s.Stop(); }
 
         static void Dongu(AudioSource s, string ad, float siddet)
         {

@@ -137,6 +137,7 @@ namespace Ustten
         void Update()
         {
             float dt = Mathf.Min(Time.deltaTime, 0.04f);
+            DonguSesleri(dt);
             if (dt <= 0f) return;
             var k = Keyboard.current;
             bool bosluk = k != null && (k.spaceKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame || k.upArrowKey.wasPressedThisFrame);
@@ -162,19 +163,33 @@ namespace Ustten
             Goster(dt);
         }
 
+        // Ayak sesi hıza, arkadaki kalabalık askerlerin yakınlığına göre değişir.
+        void DonguSesleri(float dt)
+        {
+            bool kos = dt > 0f && Simdi == Durum.Kosu, kalabalik = dt > 0f && Simdi >= Durum.Kosu && Simdi <= Durum.Kose;
+            Ses.Surekli("kosu", kos && hy <= 0f && sendele <= 0f ? 0.7f : 0f, Mathf.Clamp(Hiz / 7.5f, 0.8f, 1.35f));
+            Ses.Surekli("kalabalik_kovala", kalabalik ? Mathf.Lerp(0.5f, 0.2f, Mathf.InverseLerp(1f, 5.2f, geri)) : 0f);
+        }
+        void OnDestroy() { Ses.SurekliSus(); }
+
+        void Soyle(string ne) { soz = ne; Konusma.Basla("Joscelin", ne); }
+
         void Giris(bool gec)
         {
+            if (gec && bas >= 0f && adim > 0.2f && !Konusma.Bitti) { Konusma.Tamamla(); gec = false; } // ilk basış yazıyı tamamlar
             bool alarm = Game.I != null && Game.I.alarm; // Surlar sahnesinden gelindi, konuşma orada yapıldı
             string[] kimler = alarm ? new[] { "Joscelin" } : new[] { "General", "Joscelin" }, sozler = alarm ? new[] { "Durma, koş!" } : new[] { "Tutsak kulede! Yakalayın onu!", "Yolu kesmişler. Tek kaçış sağ taraf!" };
             int i = (int)bas;
             if (bas < 0f || adim > 2.6f || (gec && adim > 0.2f))
             {
+                if (bas >= 0f) Ses.Cal("konusma_gec");
                 bas = i = bas < 0f ? 0 : i + 1;
                 adim = 0f;
                 if (i >= sozler.Length) { kim = soz = ""; Git(Durum.Kosu); Ses.Muzik("muzik_kacis"); return; }
                 kim = kimler[i];
                 soz = sozler[i];
-                if (i == 0 && !alarm) { Ses.Cal("general_bagir"); Ses.Cal("boru"); }
+                Konusma.Basla(kim, soz);
+                if (i == 0 && !alarm) { Ses.Cal("general_bagir", 0.6f); Ses.Cal("boru", 0.4f); }
             }
         }
 
@@ -209,7 +224,7 @@ namespace Ustten
             temiz += dt;
             if (Carpma == 1 && temiz > toparlanma) Carpma = 0;
             geri = Mathf.MoveTowards(geri, Carpma > 0 ? 2.4f : 5.2f, (Carpma > 0 ? 3f : 0.8f) * dt);
-if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); soz = "Buradan da geliyorlar! Aşağıda samanlık var..."; }
+if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); Soyle("Buradan da geliyorlar! Aşağıda samanlık var..."); }
         }
 
         // Köşede sıkışır: arkadan ve dönüşten asker gelir. Space ile (ya da biraz bekleyince) aşağıdaki samanlığa atlar.
@@ -260,7 +275,7 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); soz 
         {
             e.gecti = true;
             foreach (var s in e.r) s.enabled = false;
-            Ses.Cal("kutu_carp");
+            Ses.Cal("kutu_carp", 0.5f);
             for (int i = 0; i < 14; i++)
                 parcalar.Add(new Parca { r = Ciz("parca", Ekran(e.d), 0.2f + i % 3 * 0.6f, 300), v = new Vector2(2f + (float)zar.NextDouble() * 5f, 3f + (float)zar.NextDouble() * 6f), omur = 0.8f, doner = 500f - i * 80f });
             temiz = 0f;
@@ -297,10 +312,10 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); soz 
         void Samanlik(float dt)
         {
             if (adim < 1f) { ad = SamanD; soz = ""; return; }
-            if (adim - dt < 1f) { Cop(8); soz = "Bir eşek! Tam zamanında."; }
+            if (adim - dt < 1f) { Cop(8); Soyle("Bir eşek! Tam zamanında."); }
             ad = Mathf.MoveTowards(ad, EsekD - 0.2f, 4.4f * dt);
             if (ad < EsekD - 0.25f) return;
-            soz = "Deh! Nehre!";
+            Soyle("Deh! Nehre!");
             Hiz = 0f;
             Git(Durum.Esek);
             Ses.Cal("esek");
@@ -312,7 +327,7 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); soz 
             ad += Hiz * dt;
             if (ad < kiyi - 3f) return;
             Git(Durum.Kiyi);
-            soz = "Köprü yok... Akıntıda bir odun var!";
+            Soyle("Köprü yok... Akıntıda bir odun var!");
         }
 
         // Eşekten iner, kıyıya yürür, akıntıyla gelen odunu bekler.
@@ -484,7 +499,7 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); soz 
         {
             if (Game.I != null && Game.I.Current != Game.State.Playing) return;
             float u = Screen.height / 100f, w = Screen.width;
-            var yazi = new GUIStyle(GUI.skin.label) { fontSize = (int)(3.4f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true };
+            var yazi = new GUIStyle(GUI.skin.label) { richText = true, fontSize = (int)(3.4f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true };
             yazi.normal.textColor = Color.white;
             var buyuk = new GUIStyle(yazi) { fontSize = (int)(7f * u), fontStyle = FontStyle.Bold };
 
@@ -494,7 +509,7 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); soz 
                 var isim = new GUIStyle(yazi) { fontStyle = FontStyle.Bold };
                 isim.normal.textColor = kim == "Joscelin" ? new Color(0.65f, 0.85f, 1f) : new Color(1f, 0.6f, 0.45f);
                 GUI.Label(new Rect(0, 81f * u, w, 6f * u), kim, isim);
-                GUI.Label(new Rect(w * 0.1f, 87f * u, w * 0.8f, 7f * u), soz, yazi);
+                GUI.Label(new Rect(w * 0.1f, 87f * u, w * 0.8f, 7f * u), Konusma.Goster(soz), yazi);
             }
             else if (Simdi == Durum.Kosu)
             {
@@ -509,7 +524,7 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); soz 
             else if (Simdi == Durum.Kose)
             {
                 Kutu(new Rect(0, 80f * u, w, 20f * u), new Color(0f, 0f, 0f, 0.75f));
-                GUI.Label(new Rect(0, 81f * u, w, 7f * u), "Joscelin: " + soz, yazi);
+                GUI.Label(new Rect(0, 81f * u, w, 7f * u), "Joscelin: " + Konusma.Goster(soz), yazi);
                 var tus = new GUIStyle(yazi) { fontStyle = FontStyle.Bold, fontSize = (int)(4.6f * u) };
                 tus.normal.textColor = new Color(1f, 0.85f, 0.35f);
                 if (adim > 0.7f) GUI.Label(new Rect(0, 88f * u, w, 9f * u), "Space: Aşağı atla!", tus);
@@ -518,7 +533,7 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); soz 
             {
                 var kutu = new Rect(w * 0.2f, (Simdi == Durum.Kiyi ? 22f : 88f) * u, w * 0.6f, 8f * u); // odun alttan gelir, üstünü kapatma
                 Kutu(kutu, new Color(0f, 0f, 0f, 0.7f));
-                GUI.Label(kutu, "Joscelin: " + soz, yazi);
+                GUI.Label(kutu, "Joscelin: " + Konusma.Goster(soz), yazi);
             }
             else if (Simdi == Durum.Yakalandi)
             {

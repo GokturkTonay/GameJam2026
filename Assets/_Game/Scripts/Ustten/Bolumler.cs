@@ -62,7 +62,7 @@ namespace Ustten
             general.hiz = 3.6f;
             if (Cizim("general_0") == null) general.GetComponent<SpriteRenderer>().color = new Color(1f, 0.8f, 0.35f); // çizimi gelene kadar altın renkli
             dizi.Add(general);
-            Ses.Cal("boru");
+            Ses.Cal("boru", 0.5f);
             SahneBaslat(Alarm(), () => Gecis.Git(Gecis.Kacis));
         }
 
@@ -146,7 +146,7 @@ namespace Ustten
             yield return Konus("Joscelin", "Surların sonu... Altından nehir geçiyor!");
             yield return Tus();
             harita = false;
-            Ses.Cal("general_bagir");
+            Ses.Cal("general_bagir", 0.7f);
             bagiris = "TUTSAK KULEDE! YAKALAYIN ONU!";
             yield return Konus("General", "Tutsak kulede! Yakalayın onu!");
         }
