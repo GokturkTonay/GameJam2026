@@ -102,11 +102,11 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 ## 8. Bölgeler ve anahtarlar
 
 - ✅ 3 farklı bölge, en az 5 dakika oynanış
-- ✅ Sıra sabit: **Zindan → Kale içi → Surlar**. Rastgelelik sadece bölgenin kendi içinde.
+- ✅ Sıra sabit: **Zindan → Kale içi → Surlar**.
 - ✅ Tarihe uygun olacak
-- ✅ Odalar elle tasarlanır, Dead Cells'teki gibi rastgele birleşir
-- 💡 Bölge başına sabit başlangıç, 3 odalık havuzdan rastgele 2 oda, sabit anahtar odası. Toplam 15 oda, bir oyunda 12'si görünür.
-- 💡 Giriş solda, çıkış sağda, hep aynı yükseklikte. Böylece her oda diğerine uyar.
+- ✅ Harita sabit: odalar elle tasarlanır ve her oyunda aynı sırayla gelir
+- 💡 Bölge başına 4 oda, toplam 12 oda. Her bölgenin son odası anahtar odası.
+- 💡 Her oda tek ekran. Bir odanın çıkışı sonraki odanın girişine denk gelir.
 
 | Bölge | Yeni öğrenilen | Anahtar nasıl alınır | Hedef süre |
 |---|---|---|---|
@@ -146,7 +146,7 @@ Her anahtar sonraki bölgenin kapısını açar. Son kapı üç anahtarı birden
 
 | Kim | İş | Klasör (`Assets/_Game`) |
 |---|---|---|
-| Claude | Hareket, meşale, nöbetçi, anahtar, süre, oda karıştırma kodu | `Scripts` |
+| Claude | Hareket, meşale, nöbetçi, anahtar, süre, oda geçişi kodu | `Scripts` |
 | 1. kişi: ______ | Unity sahnesi, ekranlar, birleştirme, web çıktısı | `Scenes`, `UI` |
 | 2. kişi: ______ | Pixel art ve animasyon | `Art` |
 | 3. kişi: ______ | Oda tasarımı, sesler, test, sunum | `Prefabs`, `Audio` |
