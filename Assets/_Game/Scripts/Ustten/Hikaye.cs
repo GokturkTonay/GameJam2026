@@ -184,6 +184,7 @@ namespace Ustten
         {
             var hero = L.hero;
             hero.transform.rotation = Quaternion.Euler(0f, 0f, 90f); // yerde yatıyor
+            Level.Breathe(hero.transform, false, 0f);
             while (Game.I.Current != Game.State.Playing) yield return null;
             Playing = true;
             bitir = () => { Birak(); Masaya(); };
@@ -292,6 +293,7 @@ namespace Ustten
             speaker = line = shout = "";
             L.hero.transform.rotation = Quaternion.identity;
             L.hero.external = false;
+            L.hero.baslangic = Level.Cell(nokta["hucreonu"]); // yakalanınca hücreye değil, kapının önüne döner
             goal = "Hücrenin kapısını aç";
             Game.I.Say("Anahtar sende. Kapıya yaklaş ve E'ye bas.");
         }

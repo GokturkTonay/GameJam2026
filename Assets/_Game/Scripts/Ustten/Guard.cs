@@ -203,6 +203,11 @@ namespace Ustten
         /// O anki çizim. dir: 0 aşağı, 1 yukarı, 2 yan. step 0 ise duruyor.
         protected virtual Sprite Pose(int dir, int step)
         {
+            if (dir == 1 && !sleeper && Current != State.Sleep) // yukarı bakarken sırtı görünür, yoksa geri geri yürüyor gibi durur
+            {
+                var arka = Hikaye.Cizim("nobetci_arka_" + (step == 0 ? "dur" : ((int)(Time.time * (Current == State.Chase ? 12f : 8f)) % 6).ToString()));
+                if (arka != null) return arka;
+            }
             string who = sleeper ? "gardiyan_" : "nobetci35_";
             var drawn = Current == State.Sleep ? Art.Frame(L.hero.hasBronzeKey ? "gardiyan_uyu_anahtarsiz" : "gardiyan_uyu", 2, Time.time, 1.5f)
                 : step == 0 ? Art.Frame(who + "bekle", 4, Time.time, 4f)

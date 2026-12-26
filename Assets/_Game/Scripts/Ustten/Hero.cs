@@ -12,6 +12,8 @@ namespace Ustten
         [System.NonSerialized] public bool hasHandle, hasIronKey, hasBronzeKey, hasSilverKey, hasClapper;
         [System.NonSerialized] public int memories;
         [System.NonSerialized] public Vector2Int checkpoint;
+        /// Hikâyede yakalanınca dönülen yer: sahnenin başı. Zindanda hücrenin önü (Hikaye değiştirir).
+        [System.NonSerialized] public Vector2Int baslangic;
         public readonly int[] clues = new int[4]; // clues[sıra] = sembol + 1, 0 = bulunmadı
 
         // Girdi. external açıkken klavye okunmaz (test için).
@@ -37,7 +39,7 @@ namespace Ustten
         void Awake()
         {
             Pos = transform.position;
-            checkpoint = Level.Cell(Pos);
+            baslangic = checkpoint = Level.Cell(Pos);
             Facing = Vector2Int.down;
         }
 

@@ -94,11 +94,12 @@ namespace Ustten
                 if (wantPower[i] > 0f) dir[i] = power[i] < 0.03f ? wantDir[i] : Vector2.Lerp(dir[i], wantDir[i], k);
                 power[i] = Mathf.Lerp(power[i], wantPower[i] / total, k);
                 var c = cast[i];
-                c.enabled = body.enabled && power[i] > 0.02f;
+                float dik = Mathf.Clamp01(transform.up.y); // yerde yatanın ayakta duran gölgesi olmaz
+                c.enabled = body.enabled && power[i] * dik > 0.02f;
                 if (!c.enabled) continue;
                 // Alevle birlikte küçük titreme: boyu ve yönü biraz oynar
                 float t = Time.time * 7f + seed + i * 9f;
-                Lay(i, dir[i] * (0.95f + 0.1f * Mathf.PerlinNoise(t, 0.2f)) + new Vector2(Mathf.PerlinNoise(t * 0.8f, 4.1f) - 0.5f, 0f) * 0.07f, Darkest * power[i] * body.color.a);
+                Lay(i, dir[i] * (0.95f + 0.1f * Mathf.PerlinNoise(t, 0.2f)) + new Vector2(Mathf.PerlinNoise(t * 0.8f, 4.1f) - 0.5f, 0f) * 0.07f, Darkest * power[i] * dik * body.color.a);
             }
         }
 

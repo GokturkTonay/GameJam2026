@@ -93,6 +93,7 @@ namespace Ustten
             Sprite s = null;
             if (oturan) { int f = (int)(Time.time * 1.1f + p.x * 0.37f) % 2; s = Bolum.I.Cizim("asker_otur" + f, Bolum.I.Cizim("gardiyan_kart" + f)); }
             else if (cizim != null) s = Bolum.I.Cizim(cizim + "_" + kare);
+            else if (yuruyor && !yan && bak.y > 0f) s = Hikaye.Cizim("nobetci_arka_" + (int)(adim * 1.5f) % 6);
             view.sprite = s != null ? s : Art.Guard(yan ? 2 : bak.y > 0f ? 1 : 0, kare);
         }
     }

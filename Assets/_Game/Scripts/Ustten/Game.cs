@@ -7,7 +7,7 @@ namespace Ustten
     /// Oyun durumu, süre (yaklaşan atlılar) ve geçici arayüz.
     public class Game : MonoBehaviour
     {
-        public enum State { Title, Story, Playing, Paused, Memory, Won, Lost, Leaving }
+        public enum State { Title, Story, Playing, Paused, Memory, Won, Lost, Leaving, Caught }
         public static Game I { get; private set; }
         [Tooltip("Atlıların kaleye varma süresi (saniye)")] public float timeLimit = 600f;
 
@@ -32,6 +32,9 @@ namespace Ustten
         static int carriedCaught, carriedMemories;
         string hint = "", hintKim = "", hintSoz = "", memoryTitle, memoryText;
         float hintUntil, flashUntil, leaving;
+        const float YakalandiSuresi = 2.2f, KacamadinSuresi = 6f; // ekranların kendiliğinden kapandığı süre
+        float ekranAt; // yakalandın veya kaçamadın ekranının açıldığı an
+        bool HikayeBolumu { get { return Gecis.Hikayede && Level.I != null; } }
 
         void Start()
         {
@@ -94,6 +97,7 @@ namespace Ustten
         void Restart()
         {
             bool over = Current != State.Paused && (Gecis.Hikayede || (Current == State.Won && Last));
+            if (Current == State.Lost) carriedTime = carriedCaught = carriedMemories = 0;
             skipTitle = skipStory = Gecis.Hikayede || !over;
             if (!over) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             else SceneManager.LoadScene(Gecis.Zindan);
@@ -139,10 +143,16 @@ namespace Ustten
             if (!Ses.Cal("yakalandin")) Fx.Play(Fx.Sound.Caught, 0.7f);
             CameraRig.Shake(0.5f);
             if (Level.I == null) return;
-            Level.I.hero.Teleport(Level.I.hero.checkpoint);
+            var h = Level.I.hero;
+            if (HikayeBolumu) h.checkpoint = h.baslangic; // hikâyede kayıt noktası yok, sahnenin başına döner
+            h.Teleport(h.checkpoint);
             foreach (var g in Level.I.guards) g.ResetGuard();
             if (Level.I.boss != null) Level.I.boss.ResetBoss();
-            Say("*Yakalandın!* Atlılar yaklaşmaya devam ediyor.");
+            if (!HikayeBolumu) { Say("*Yakalandın!* Atlılar yaklaşmaya devam ediyor."); return; }
+            Say("Seni en başa götürdüler. Atlılar yaklaşıyor!");
+            CameraRig.Atla();
+            ekranAt = Time.unscaledTime;
+            Set(State.Caught);
         }
 
         void Update()
@@ -153,12 +163,16 @@ namespace Ustten
                 bool go = k.enterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame;
                 if (Current == State.Title && go) { if (Opening) Tell(1, () => Set(State.Playing)); else Set(State.Playing); }
                 else if (Current == State.Memory && go) Begin();
+                else if (Current == State.Caught && go && Time.unscaledTime - ekranAt > 0.5f) Devam();
+                else if (Current == State.Lost && go && Time.unscaledTime - ekranAt > 0.8f) { Restart(); return; }
                 else if (Current == State.Won && go && !Last) NextLevel();
                 else if (k.escapeKey.wasPressedThisFrame && Current == State.Playing) Set(State.Paused);
                 else if (k.escapeKey.wasPressedThisFrame && Current == State.Paused) Set(State.Playing);
                 else if (k.rKey.wasPressedThisFrame && (Current == State.Paused || Current == State.Won || Current == State.Lost))
                     Restart();
             }
+            if (Current == State.Caught && Time.unscaledTime - ekranAt > YakalandiSuresi) Devam();
+            if (Current == State.Lost && Time.unscaledTime - ekranAt > KacamadinSuresi) { Restart(); return; }
             if (Current != State.Playing) return;
             bool hunted = false;
             if (Level.I != null) foreach (var guard in Level.I.guards) hunted |= guard.Current == Guard.State.Chase;
@@ -166,7 +180,20 @@ namespace Ustten
             chase = Mathf.MoveTowards(chase, hunted ? 1f : 0f, Time.deltaTime * 3f);
             dive = Mathf.MoveTowards(dive, H != null && H.Diving ? 1f : 0f, Time.deltaTime * 6f);
             Elapsed += Time.deltaTime;
-            if (Elapsed >= timeLimit) Set(State.Lost);
+            if (Elapsed >= timeLimit) Kaybet();
+        }
+
+        /// "Yakalandın" ekranından sonra sahnenin başından sürer.
+        void Devam() { hint = ""; hintUntil = 0f; Set(State.Playing); }
+
+        /// Atlılar kaleye vardı: oyun biter, her şey en baştan başlar.
+        void Kaybet()
+        {
+            Konusma.Sus();
+            Ses.SurekliSus();
+            Ses.Cal("yakalandin");
+            ekranAt = Time.unscaledTime;
+            Set(State.Lost);
         }
 
         /// Sonraki bölgeye geçer. Atlıların süresi sıfırlanmaz, kaldığı yerden sürer.
@@ -326,9 +353,10 @@ namespace Ustten
                     }
                     body = Last ? "Joscelin kaleden kaçtı ve yardım aramaya gitti.\nBelek Gazi geri dönüp Harput'u yeniden aldı.\n\n" + stats + "Baştan oyna: R" : stats + "Sıradaki bölge: " + Level.I.nextTitle + "\n\nDevam: Space     Tekrar oyna: R";
                     break;
-                case State.Lost: title = "Belek Gazi kaleye döndü"; body = "Kaçış yolu kapandı.\n\nTekrar dene: R"; break;
+                case State.Caught: title = "Yakalandın!"; body = hint + "\n\nDevam: Space"; break;
+                case State.Lost: title = "Kaçamadın!"; body = "Belek Gazi'nin atlıları kaleye vardı, bütün kapılar kapandı.\n\nEn baştan başla: Space"; break;
             }
-            TextFx.Draw(Current == State.Lost ? "*" + title + "*" : Current == State.Memory ? "^" + title + "^" : "_" + title + "_", new Rect(0, 15f * u, w, 12f * u), 7f * u);
+            TextFx.Draw(Current == State.Lost || Current == State.Caught ? "*" + title + "*" : Current == State.Memory ? "^" + title + "^" : "_" + title + "_", new Rect(0, 15f * u, w, 12f * u), 7f * u);
             TextFx.Draw(body, new Rect(w * 0.08f, 31f * u, w * 0.84f, 60f * u), 3.1f * u);
         }
     }

@@ -80,6 +80,8 @@ Haritada yalnız `#` `.` `,` `J` `E` `c` yeter, gerisi aşağıdaki satırlarla 
 
 Eşya adları `Art/Ustten` içindeki `Avlu`, `Surlar`, `KaleIci` ve `Merdiven` klasörlerindeki dosya adlarıdır. Yeni çizim ekleyince menüyü yine bir kez çalıştırın. Şu adlar gelince kendiliğinden kullanılır: `kamp_atesi_0` `kamp_atesi_1`, `asker_otur0` `asker_otur1`, `general_0` `general_1` `general_2`, `sandik_acik`, `kacis_haritasi`.
 
+**Yakalanınca:** hikâye sahnelerinde kayıt noktası yoktur, sahnenin başına (`J`) dönülür. Zindanda hücrenin önünden (`//nokta hucreonu`) başlanır. Süre biterse bütün oyun en baştan başlar.
+
 ## Kaçış sahnesi
 
 Sahnenin adı `Kacis` olsun, `Assets/_Game/Scenes` içine kaydedin ve **Oyun > Sahne sırasını düzelt** seçin. Alarmdan sonra kendiliğinden açılır. Sahneye `Ustten.Game` bileşeni koyun (harita gerekmez): süre ve yakalanma sayısı ona gelir. Koşu bitince `Ustten.Game.I.Win()` bitiş ekranını açar. Sesler: `Ustten.Ses.Cal("zipla")`.

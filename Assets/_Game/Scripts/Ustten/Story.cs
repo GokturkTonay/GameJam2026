@@ -10,7 +10,7 @@ namespace Ustten
     {
         enum Set { Castle, Milk, Riders, Dungeon, Voice, Title, InGame, Escape }
         class Line { public Set set; public string who, text; }
-        const string Hero = "Joscelin", Girl = "Uyuyan Kız";
+        const string Hero = "Joscelin", Girl = "Gölge";
 
         static List<Line> Script(int id)
         {
@@ -201,13 +201,19 @@ namespace Ustten
                         Img("mahkum_kos_" + (int)(t * 8f) % 6, 40f + t * 9f, 127f, Color.white, 1f);
                         break;
                     }
-                    for (int i = 0; i < 5; i++)
+                    // Atlılar iki sıra dörtnala gelir, önde ak atıyla Belek Gazi. Çizimler atıyla birlikte tek parçadır.
+                    for (int i = 0; i < 9; i++)
                     {
-                        float x = -40f + i * 62f + t * 16f + 6f * Hash(i), y = 136f + (i % 2) * 6f - Mathf.Abs(Mathf.Sin(t * 9f + i * 1.7f)) * 3f;
-                        Img("at_" + (int)(t * 7f + i) % 2, x, y, new Color(0.8f, 0.7f, 0.68f), 1f);
-                        Img("nobetci35_bekle_" + (int)(t * 4f + i) % 4, x - 3f, y - 15f, new Color(0.9f, 0.82f, 0.8f), 0.8f);
-                        Img("mesale_yanan_" + (int)(t * 9f + i) % 6, x + 10f, y - 27f, Color.white);
-                        for (int d = 0; d < 3; d++) Box(x - 26f - Mathf.Repeat(t * 30f + d * 9f, 26f), 138f + Hash(i * 3 + d) * 5f, 2f, 2f, new Color(0.6f, 0.42f, 0.3f, 0.4f));
+                        bool belek = i == 8, arka = i < 4;
+                        float x = belek ? 178f + t * 7f : (arka ? -28f + i * 66f + t * 9f : -52f + (i - 4) * 62f + t * 11f) + 14f * Hash(i + 0.3f);
+                        float y = belek ? 142f : arka ? 125f + 2f * Hash(i) : 133f + 3f * Hash(i), k = belek ? 1.3f : arka ? 0.8f : 1f;
+                        Color c = belek ? new Color(1f, 0.93f, 0.88f) : arka ? new Color(0.62f, 0.5f, 0.52f) : new Color(0.88f, 0.76f, 0.72f);
+                        for (int d = 0; d < 5; d++) // nalların kaldırdığı toz
+                        {
+                            float yas = Mathf.Repeat(t * 1.6f + d * 0.2f + Hash(i + d * 0.3f), 1f);
+                            Tex(disc, x - (14f + yas * 30f) * k, y - (2f + yas * 7f) * k, (3f + yas * 7f) * k, (3f + yas * 5f) * k, new Color(0.62f, 0.42f, 0.3f, 0.3f * (1f - yas)));
+                        }
+                        Atli(belek ? "Sayac/atli_kos_" : i % 2 == 0 ? "Hikaye/atli_doru_" : "Hikaye/atli_yagiz_", (int)(t * 12f + i * 3) % 8, x, y, k, c);
                     }
                     break;
                 case Set.Dungeon:
@@ -246,6 +252,13 @@ namespace Ustten
                     Box(-120f, 0f, 560f, 180f, Color.black);
                     break;
             }
+        }
+
+        /// Atı ve binicisi tek çizim. bottom: nalların bastığı yer.
+        void Atli(string ad, int kare, float x, float bottom, float k, Color c)
+        {
+            var tex = Resources.Load<Texture2D>(ad + kare);
+            if (tex != null) Tex(tex, x - tex.width * 0.5f * k, bottom - (tex.height - 3f) * k, tex.width * k, tex.height * k, c);
         }
 
         /// Açılış ekranının arkasındaki kale.

@@ -139,6 +139,7 @@ namespace Ustten
             sign.text = "";
             view.sprite = Pose(0, 0);
             transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+            Level.Breathe(transform, false, 0f); // yatınca boyu uzamasın
             view.sortingOrder = Level.Order(pos.y - 0.1f);
             Hikaye.I.Bayildi(Level.Cell(pos), view);
         }

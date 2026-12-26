@@ -24,6 +24,16 @@ namespace Ustten
 
         public static void Look(Vector2 at, float time) { if (I == null) return; I.lookAt = at; I.lookUntil = Time.time + time; }
 
+        /// Oyuncunun yeni yerine kaymadan geçer.
+        public static void Atla()
+        {
+            if (I == null) return;
+            I.lookUntil = I.shake = 0f;
+            I.lead = Vector2.zero;
+            I.vel = Vector3.zero;
+            I.transform.position = I.steady = I.Goal();
+        }
+
         /// Zemin dikeyde basılır; duvar ve karakterler Level.Stand ile aynı oranda uzatıldığı için dik durur.
         void ApplyTilt()
         {

@@ -20,7 +20,14 @@ namespace Ustten
         public static void Breathe(Transform t, bool moving, float seed, float startle = 0f)
         {
             float s = (moving ? 0.022f * Mathf.Abs(Mathf.Sin(Time.time * 11f + seed)) : 0.014f * Mathf.Sin(Time.time * 2.7f + seed)) + 0.16f * startle;
-            t.localScale = new Vector3(1f - s * 0.6f, (1f + s) / Tilt, 1f);
+            Boy(t, 1f - s * 0.6f, 1f + s);
+        }
+        /// Kameranın basmasını dengeler. Yere yatan (dönmüş) gövdede uzatma boya değil ene verilir, boyu uzamaz.
+        static void Boy(Transform t, float en, float boy)
+        {
+            float a = t.eulerAngles.z * Mathf.Deg2Rad, dik = Mathf.Abs(Mathf.Cos(a)), yatik = Mathf.Abs(Mathf.Sin(a));
+            float x = Mathf.Sqrt(dik * dik + yatik * yatik / (Tilt * Tilt)), y = Mathf.Sqrt(dik * dik / (Tilt * Tilt) + yatik * yatik);
+            t.localScale = new Vector3(en * x, boy * y, 1f);
         }
         public static void Stand(Transform t) { t.localScale = new Vector3(t.localScale.x, 1f / Tilt, 1f); }
         [Range(0f, 1f), Tooltip("Karanlık yerlerin koyuluğu")] public float darkness = 0.8f;
