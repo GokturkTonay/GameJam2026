@@ -396,6 +396,9 @@ namespace Ustten
 
         void Update()
         {
+            // Gardiyan orcik yerken: konuşurken kısılır, uzaklaştıkça azalır
+            bool ye = yiyor && oyuncu != null && Time.timeScale > 0f;
+            Ses.Surekli("orcik_ye", ye ? (Konusma.Bitti ? 0.8f : 0.3f) * Mathf.Clamp01(1.3f - Vector2.Distance(oyuncu.transform.position, L.hero.Pos) / 9f) : 0f);
             if (Time.timeScale == 0f) return;
             var k = Keyboard.current;
             if (oyuncu != null && !yuruyor) oyuncu.sprite = Cizim("gardiyan_ye" + (yiyor ? (int)(Time.time * 4f) % 2 + 1 : 0), Art.Guard(0, 0));

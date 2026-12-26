@@ -92,7 +92,14 @@ namespace Ustten
             if (!Active) return;
             int len = TextFx.Length(lines[at].text);
             float shown = Shown;
-            if (shown > 0f && shown < len && shown - blipped >= 2.5f) { blipped = (int)shown; Fx.Play(lines[at].who == Girl || lines[at].who == "???" ? Fx.Sound.VoiceBlip : Fx.Sound.Blip, 0.22f, Random.Range(0.92f, 1.08f)); }
+            string who = lines[at].who;
+            bool girl = who == Girl || who == "???";
+            if (shown > 0f && shown < len && shown - blipped >= (girl ? 4f : 2.5f)) // gölge ağır konuşur
+            {
+                blipped = (int)shown;
+                // Konuşanın kendi sesi: Audio/Resources/Ses/konus_*. Anlatıcı kısa bip.
+                if (who == null || !Ses.Cal(girl ? "konus_golge" : "konus_joscelin", 0.8f)) Fx.Play(girl ? Fx.Sound.VoiceBlip : Fx.Sound.Blip, 0.22f, Random.Range(0.92f, 1.08f));
+            }
             var k = Keyboard.current; var m = Mouse.current;
             if (k != null && k.escapeKey.wasPressedThisFrame) { Stop(); return; }
             bool press = k != null && (k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame || k.eKey.wasPressedThisFrame) || m != null && m.leftButton.wasPressedThisFrame;

@@ -97,7 +97,8 @@ namespace Ustten
         {
             sahibi.orcikYok = true;
             h.memories++;
-            Ses.Cal("hatira");
+            Ses.Cal("hatira", 0.5f);
+            Ses.Cal("joscelin_gul");
             Game.I.Say("Joscelin: Hani vermiyordun? Nam nam nam.");
             Game.I.Memory("Orcik", "Harput'un meşhur tatlısı: ipe dizilen cevizler pekmezli bulamaca batırılıp kurutulur.");
         }

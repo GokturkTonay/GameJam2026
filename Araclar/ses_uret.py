@@ -854,6 +854,47 @@ konusan("general", 0.6, lambda h: yanki(hece(h, 64, 0.11, 0.95, 0.8, 0.3, 27), 0
 konusan("tutsak", 0.32, lambda h: hece(h, 205, 0.065, 0.05, 1.08) + 0.12 * gurultu(0.065, 700, 3500) * dus(0.065, 0.03, 0.01))
 
 
+def golge_sesi(f, harfi):
+    """Gölge: karanlıktan gelen kalın fısıltı. İki kaymış ses üst üste, altta derin titreşim, uzun karanlık yankı."""
+    d = 0.17
+    y = sus(0.5)
+    zarf = np.sin(np.pi * np.linspace(0, 1, N(d)) ** 0.8)
+    for k, g, z in ((1, 0.8, 0), (1.03, 0.5, 0.012), (0.5, 0.6, 0.004)):
+        x = insan([(harfi, d)], (f * k * 1.04, f * k, f * k * 0.92), 0.05, 0.86)
+        koy(y, x[:N(d)] * zarf[:len(x)], z, g)
+    koy(y, gurultu(0.2, 500, 2600) * np.sin(np.pi * np.linspace(0, 1, N(0.2))) ** 2, 0, 0.16)  # fısıltı
+    koy(y, np.sin(2 * np.pi * f * 1.414 * T(0.45)) * dus(0.45, 0.14, 0.05), 0.02, 0.10)  # tekinsiz aralık
+    return yanki(suz(y, 50, 2600), 1.3, 0.5, 1300)
+
+
+for _i, (_f, _h) in enumerate(((123, "u"), (110, "o"), (130, "a")), 1):
+    ses(f"konus_golge_{_i}", 0.45)(lambda f=_f, h=_h: golge_sesi(f, h))
+
+
+@ses("orcik_ye", 0.5, dongu=True)
+def _():
+    """Ağzı dolu dolu orcik yeme: ceviz çıtırtısı, şapırtı, keyifli "nam nam"."""
+    y = sus(3.0)
+    for i, z in enumerate((0.05, 0.42, 0.8, 1.18, 1.62, 2.0, 2.38)):
+        for _ in range(9 if i % 3 == 0 else 4):  # ceviz
+            koy(y, gurultu(0.02, 900, 4200) * dus(0.02, 0.004), z + abs(R.normal(0, 0.035)), R.uniform(0.15, 0.5), True)
+        koy(y, gurultu(0.13, 350, 1700) * np.sin(np.pi * np.linspace(0, 1, N(0.13))) ** 2, z + 0.1, 0.4, True)  # şapırtı
+        koy(y, cal(np.linspace(260, 520, N(0.05))) * dus(0.05, 0.015, 0.004), z + 0.2, 0.22, True)
+    for z, f in ((0.06, 128), (0.44, 118), (1.64, 132), (2.02, 116)):
+        koy(y, insan([("m", 0.07), ("a", 0.12), ("m", 0.12)], (f, f * 1.08, f * 0.92), 0.2, 0.92), z, 0.45, True)
+    return y
+
+
+@ses("joscelin_gul", 0.6)
+def _():
+    """Orciği aşırınca: içinden, muzip "heh heh heh heee"."""
+    y = sus(1.25)
+    for z, f, d, g in ((0, 205, 0.09, 0.8), (0.17, 228, 0.09, 1), (0.34, 214, 0.09, 0.9), (0.51, 196, 0.09, 0.8), (0.70, 182, 0.24, 0.65)):
+        x = insan([("h", 0.04), ("e", d)], (f * 1.08, f, f * 0.88), 0.15, 1.04)
+        koy(y, x * np.clip((len(x) - np.arange(len(x))) / N(0.05), 0, 1), z, g)
+    return yanki(suz(y, 110, 4200), 0.4, 0.12)
+
+
 @ses("konusma_gec", 0.3)
 def _():
     y = sus(0.16)
