@@ -86,12 +86,24 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 ## 6. Mekanikler
 
 - ✅ Dövüş yok. Gizlilik ve platform birleşik.
-- ✅ 2D platform: koşma, zıplama, atılma
+- ✅ 2D platform: koşma, zıplama, atılma, eğilme
+- 💡 **Eğilme:** Alçak geçitlerden geçilir, sandık arkasında nöbetçinin görüşünden saklanılır. Eğilirken yavaş yürünür.
 - ✅ Gölgede saklanma: karanlıktaki oyuncu görünmez, ışıktaki görünür
 - ✅ Anahtar bazen bir yerden, bazen nöbetçiden alınır
 - ✅ Işık veya ezber bulmacası
 - 💡 **Nöbetçiden anahtar:** Karanlıkta arkasından yaklaşıp E ile kemerinden alınır. Nöbetçiye zarar verilmez.
 - 💡 **Işık bulmacası:** Meşaleler belli bir sırayla parlar. Oyuncu sırayı ezberler, meşalelerin içinden aynı sırayla atılır. Yanlışta sıra baştan gösterilir.
+
+### Kontroller 💡
+
+| Hareket | Tuş |
+|---|---|
+| Yürüme | A/D veya sol/sağ ok |
+| Zıplama | Space |
+| Atılma | J veya X (yön tuşlarıyla 8 yöne) |
+| Eğilme | S veya aşağı ok (basılı tut) |
+| Anahtar alma | E |
+| Duraklatma | Esc |
 
 ## 7. Karakter ve düşmanlar
 
