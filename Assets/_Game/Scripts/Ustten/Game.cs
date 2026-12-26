@@ -30,7 +30,7 @@ namespace Ustten
         float hintFrom, caughtAt = -9f, chase, dive;
         static float carriedTime; // önceki bölgelerde geçen süre
         static int carriedCaught, carriedMemories;
-        string hint = "", memoryTitle, memoryText;
+        string hint = "", hintKim = "", hintSoz = "", memoryTitle, memoryText;
         float hintUntil, flashUntil, leaving;
 
         void Start()
@@ -67,7 +67,9 @@ namespace Ustten
             anahtarlar = Tasinan.anahtarlar;
             alarm = Tasinan.alarm;
             if (Tasinan.sureSiniri > 0f) timeLimit = Tasinan.sureSiniri; // ilk sahnedeki süre hepsinde geçerli
-            Ses.Muzik(alarm || sahne == Gecis.Kacis ? "muzik_kacis" : "muzik_gizlilik");
+            Konusma.Sus();
+            Ses.SurekliSus();
+            Ses.Muzik(alarm || sahne == Gecis.Kacis ? "muzik_kacis" : sahne == Gecis.Avlu ? "muzik_avlu" : sahne == Gecis.Surlar ? "muzik_surlar" : sahne == Gecis.Kule ? "muzik_kule" : "muzik_gizlilik");
             Ses.Ortam(sahne == Gecis.Zindan ? "ortam_zindan" : sahne == Gecis.Avlu ? "ortam_kamp" : sahne == Gecis.Surlar ? "ortam_ruzgar" : null);
         }
 
@@ -106,8 +108,16 @@ namespace Ustten
 
         /// Sinematik veya konuşma oynatır, bitince devam eder.
         void Tell(int id, System.Action then) { Set(State.Story); story.Play(id, then); }
-        public void Say(string text) { if (text != hint || Time.time > hintUntil) hintFrom = Time.unscaledTime;
-            hint = text; hintUntil = Time.time + Mathf.Max(3.5f, text.Length * 0.075f); }
+        public void Say(string text)
+        {
+            if (text != hint || Time.time > hintUntil)
+            {
+                hintFrom = Time.unscaledTime;
+                if (Konusma.Ayir(text, out hintKim, out hintSoz)) Konusma.Basla(hintKim, hintSoz); else Konusma.Sus();
+            }
+            hint = text;
+            hintUntil = Time.time + Mathf.Max(3.5f, text.Length * 0.075f);
+        }
         public void Win()
         {
             if (Current != State.Playing) return;
@@ -118,7 +128,7 @@ namespace Ustten
         public void Memory(string title, string text) { Fx.Play(Fx.Sound.Key, 0.5f, 1.2f); memoryTitle = title; memoryText = text; Set(State.Memory); }
 
         /// Koşu sahnesinde yakalandı: sayılır ama harita olmadığı için ışınlanma yoktur.
-        public void KosudaYakalandi() { CaughtCount++; Ses.Cal("yakalandin"); }
+        public void KosudaYakalandi() { CaughtCount++; Ses.Cal("yakalandin", 0.5f); }
 
         public void Caught()
         {
@@ -240,7 +250,7 @@ namespace Ustten
             Edges(dive, new Color(0.3f, 0.12f, 0.75f, 0.5f));
             Edges(chase * (0.7f + 0.3f * Mathf.Sin(Time.time * 9f)), new Color(0.85f, 0.08f, 0.05f, 0.55f));
             if (Current == State.Playing && Level.I != null) { Barks(u); BossBar(u, w); }
-            var small = new GUIStyle(GUI.skin.label) { fontSize = (int)(3f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true };
+            var small = new GUIStyle(GUI.skin.label) { richText = true, fontSize = (int)(3f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true };
             var big = new GUIStyle(small) { fontSize = (int)(6.5f * u), fontStyle = FontStyle.Bold };
             small.normal.textColor = big.normal.textColor = Color.white;
             var hero = Level.I != null ? Level.I.hero : null; // koşu sahnesinde harita olmayabilir
@@ -286,7 +296,7 @@ namespace Ustten
                 if (Time.time < hintUntil)
                 {
                     Box(new Rect(w * 0.18f, 87f * u, w * 0.64f, 9f * u), new Color(0f, 0f, 0f, 0.7f));
-                    TextFx.Draw(hint, new Rect(w * 0.19f, (hint.Length > 78 ? 87.4f : 89.5f) * u, w * 0.62f, 9f * u), 2.9f * u, (Time.unscaledTime - hintFrom) * 55f);
+                    TextFx.Draw(hint, new Rect(w * 0.19f, (hint.Length > 78 ? 87.4f : 89.5f) * u, w * 0.62f, 9f * u), 2.9f * u, hintKim == "" ? (Time.unscaledTime - hintFrom) * 55f : hintKim.Length + 2 + (Time.unscaledTime - hintFrom) * Konusma.Hiz);
                 }
                 return;
             }

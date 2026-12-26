@@ -79,14 +79,23 @@ namespace Ustten
         void Talk(State s)
         {
             if (Time.timeSinceLevelLoad < 0.5f) return;
-            if (s == State.Noticed) { Bark(onNotice); if (!Ses.Cal("gardiyan_farketti")) Fx.Play(Fx.Sound.Seen, 0.4f); }
-            else if (s == State.Chase) { Bark(onChase); Ses.Cal("gardiyan_kovala"); CameraRig.Shake(0.15f); }
+            bool sakin = Current == State.Patrol || Current == State.Relight;
+            if (s == State.Noticed) { Bark(onNotice); if (sakin) Tepki(0, "gardiyan_farketti"); }
+            else if (s == State.Chase) { Bark(onChase); Tepki(1, "gardiyan_kovala"); CameraRig.Shake(0.15f); }
             else if (s == State.Search) Bark(onSearch);
-            else if (s == State.Investigate && Time.time > barkUntil) Bark(onNoise);
+            else if (s == State.Investigate) { if (sakin) Tepki(0, "gardiyan_farketti"); if (Time.time > barkUntil) Bark(onNoise); }
             else if (s == State.Relight) Bark(onRelight);
         }
 
         protected void Set(State s) { if (s != Current) Talk(s); Current = s; stateTime = 0f; path.Clear(); repathAt = 0f; }
+        // Birkaç gardiyan aynı anda tepki verirse ses üst üste binmesin.
+        static readonly float[] sonTepki = { -1f, -1f };
+        static void Tepki(int i, string ad)
+        {
+            if (Mathf.Abs(Time.unscaledTime - sonTepki[i]) < 0.35f) return;
+            sonTepki[i] = Time.unscaledTime;
+            Ses.Cal(ad);
+        }
         protected void Face(Vector2 d) { if (d.sqrMagnitude > 0.001f) look = d.normalized; }
 
         public static bool AnyoneSees()

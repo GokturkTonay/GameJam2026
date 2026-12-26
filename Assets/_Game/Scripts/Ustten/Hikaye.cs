@@ -212,6 +212,7 @@ namespace Ustten
                 oyuncu.flipX = false; // sese, koridora döner
                 speaker = "Gardiyan";
                 line = first ? "O ses de ne? Kim var orada?" : "Yine mi? Kim var orada?";
+                Konusma.Basla(speaker, line);
                 yield return Bekle(0.5f);
                 StealTime = true;
                 bool stolen = false;
@@ -242,8 +243,15 @@ namespace Ustten
         IEnumerator Konus(string kim, string soz)
         {
             speaker = kim; line = soz; next = false;
-            float sure = 1.4f + soz.Length * 0.045f;
-            for (float t = 0f; t < sure && !(next && t > 0.15f); t += Time.deltaTime) yield return null;
+            Konusma.Basla(kim, soz);
+            for (float t = 0f; !Konusma.Bitti; t += Time.deltaTime)
+            {
+                if (next && t > 0.15f) { next = false; Konusma.Tamamla(); } // ilk basış yazıyı tamamlar, ikincisi geçer
+                yield return null;
+            }
+            float sure = 1.3f + soz.Length * 0.018f;
+            for (float t = 0f; t < sure && !next; t += Time.deltaTime) yield return null;
+            Ses.Cal("konusma_gec");
             speaker = line = "";
             next = false;
         }
@@ -384,6 +392,8 @@ namespace Ustten
                 if (k.enterKey.wasPressedThisFrame) // ara sahneyi geç
                 {
                     StopCoroutine(sahne);
+                    Konusma.Sus();
+                    Ses.Cal("konusma_gec");
                     bitir();
                 }
             }
@@ -436,7 +446,7 @@ namespace Ustten
             if (Game.I.Current != Game.State.Playing) return;
             GUI.depth = -1;
             float u = Screen.height / 100f, w = Screen.width;
-            var yazi = new GUIStyle(GUI.skin.label) { fontSize = (int)(3.2f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true };
+            var yazi = new GUIStyle(GUI.skin.label) { fontSize = (int)(3.2f * u), alignment = TextAnchor.MiddleCenter, wordWrap = true, richText = true };
             yazi.normal.textColor = Color.white;
             var buyuk = new GUIStyle(yazi) { fontSize = (int)(5.5f * u), fontStyle = FontStyle.Bold };
 
@@ -476,7 +486,7 @@ namespace Ustten
                 isim.normal.textColor = speaker != "Joscelin" ? new Color(1f, 0.6f, 0.45f) : new Color(0.65f, 0.85f, 1f);
                 GUI.Label(new Rect(0, 79f * u, w, 5f * u), speaker, isim);
             }
-            GUI.Label(new Rect(w * 0.12f, 84f * u, w * 0.76f, 9f * u), line, yazi);
+            GUI.Label(new Rect(w * 0.12f, 84f * u, w * 0.76f, 9f * u), Konusma.Goster(line), yazi);
             var kucuk = new GUIStyle(yazi) { fontSize = (int)(2.3f * u), alignment = TextAnchor.MiddleRight };
             kucuk.normal.textColor = new Color(1f, 1f, 1f, 0.55f);
             GUI.Label(new Rect(w * 0.5f, 94.5f * u, w * 0.48f, 4f * u), "Space: ilerle     Enter: sahneyi geç", kucuk);
