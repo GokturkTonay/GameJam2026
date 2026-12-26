@@ -6,12 +6,12 @@ using UnityEngine.SceneManagement;
 namespace Ustten
 {
     /// Surlarda kaçış koşusu (Kacis sahnesi). Joscelin dar surda koşar, yolu kapatan yığınların üstünden atlar.
-    /// Sur köşede döner, oradan da asker gelir: iki yandan sıkışınca aşağıdaki samanlığa atlar,
-    /// eşeğe binip nehre kaçar, bir odun parçasına tutunup uzaklaşır.
+    /// Sur köşede aşağı döner, oradan da asker gelir: iki yandan sıkışınca surun dibindeki samanlığa atlar,
+    /// eşeğe binip ağaçların arasından nehre kaçar, akıntıyla gelen oduna atlayıp uzaklaşır.
     /// Harita (Level) gerekmez. Sahnede Game varsa süre ve bitiş ekranı ondan gelir. Çizimler Art/Resources/Kacis içindedir.
     public class Kacis : MonoBehaviour
     {
-        public enum Durum { Giris, Kosu, Yakalandi, Kose, Atlama, Saman, Esek, Su, Bitti }
+        public enum Durum { Giris, Kosu, Yakalandi, Kose, Atlama, Saman, Esek, Kiyi, Su, Bitti }
 
         [Header("Koşu")]
         [Tooltip("Kutuların geldiği süre (saniye)")] public float sure = 30f;
@@ -31,18 +31,23 @@ namespace Ustten
         class Engel { public float d, w; public SpriteRenderer[] r; public bool gecti; }
         class Parca { public SpriteRenderer r; public Vector2 v; public float omur, doner; }
 
-        const float HX = 0f, Boy = 24f, EngelBoyu = 0.75f, YerY = -5.9f, SuY = -6.2f, SurY = -0.875f, KoseOrta = 7f; // Joscelin'in ekrandaki yeri, sur parçasının boyu
+        const float HX = 0f, Boy = 24f, EngelBoyu = 0.75f, YerY = -5.9f, SuY = -6.2f, SurY = -0.875f, KoseOrta = 8.6f; // Joscelin'in ekrandaki yeri, sur parçasının boyu
+        const float OdunX = 3.4f, Akinti = 1.6f, IlkOdunY = -10.2f; // odunun kıyıya uzaklığı, akıntının hızı, odunun geldiği yer
         readonly List<Engel> engeller = new List<Engel>();
         readonly List<Parca> parcalar = new List<Parca>();
-        readonly List<SpriteRenderer> sur = new List<SpriteRenderer>(), ufuk = new List<SpriteRenderer>(), su = new List<SpriteRenderer>(), orta = new List<SpriteRenderer>(), mesale = new List<SpriteRenderer>(), isik = new List<SpriteRenderer>(), asker = new List<SpriteRenderer>(), karsi = new List<SpriteRenderer>();
+        readonly List<SpriteRenderer> sur = new List<SpriteRenderer>(), ufuk = new List<SpriteRenderer>(), orta = new List<SpriteRenderer>(), mesale = new List<SpriteRenderer>(), isik = new List<SpriteRenderer>(), asker = new List<SpriteRenderer>(), karsi = new List<SpriteRenderer>();
         static readonly float[] askerY = { 0.9f, 0f, -0.6f, 1.1f, 0.3f, -0.5f, 0.9f, 0f, -0.6f }, askerX = { 0f, 0.5f, 0.1f, 1.4f, 1.9f, 1.5f, 2.8f, 3.3f, 2.9f };
         static readonly float[] siraY = { 1.25f, 0.4f, -0.45f }; // bir yığının üç sırası: yolu boydan boya kapatır
-        SpriteRenderer adam, golge, kose, kule, general, sicrama, saman, samanOn, esek, kiyiR;
-        readonly List<SpriteRenderer> cayir = new List<SpriteRenderer>();
+        SpriteRenderer adam, golge, kose, kule, general, sicrama, saman, samanOn, esek, dere, odun;
+        readonly List<SpriteRenderer> akinti = new List<SpriteRenderer>();
+        readonly List<KeyValuePair<float, SpriteRenderer>> bitki = new List<KeyValuePair<float, SpriteRenderer>>(); // surun dışındaki ağaçlar
+        float odunY, koseYol;
+        readonly List<SpriteRenderer> cayir = new List<SpriteRenderer>(), yerGolge = new List<SpriteRenderer>();
         Camera cam;
         System.Random zar;
         float yol, zaman, hy, vy, vx, bas, sonraki, bitis, kiyi, ad, geri, sendele, temiz, adim;
         string kim = "", soz = "";
+        bool ekili;
 
         static Sprite C(string ad) { return Resources.Load<Sprite>("Kacis/" + ad); }
         SpriteRenderer Ciz(string ad, float x, float y, int sira) { return Level.Draw(ad, C(ad), new Vector2(x, y), sira, transform); }
@@ -58,17 +63,19 @@ namespace Ustten
             for (int i = 0; i < 3; i++) ufuk.Add(Ciz("ufuk", 0f, 7.6f, -300));
             Ciz("ay", 6.5f, 6f, -299);
             for (int i = 0; i < 2; i++) orta.Add(Ciz("orta", 0f, 5.4f, -250));
-            for (int i = 0; i < 3; i++) su.Add(Ciz("nehir", 0f, 1.7f, -200));
             for (int i = 0; i < 3; i++) cayir.Add(Ciz("cayir", 0f, 1.9f, -190));
-            kiyiR = Ciz("kiyi", 0f, 1.9f, -189);
+            dere = Ciz("dere", 0f, 1.9f, -189);
+            for (int i = 0; i < 16; i++) akinti.Add(Ciz("akinti_" + i % 3, 0f, 20f, -188));
+            odun = Ciz("odun_bos", 0f, SuY, 540);
             for (int i = 0; i < 3; i++) sur.Add(Ciz("sur", 0f, SurY, -100));
-            kose = Ciz("kose", 0f, SurY + 35f / 16f, -99);
-            for (int i = 0; i < 3; i++) { mesale.Add(Ciz("mesale_0", 0f, 1.45f, -50)); isik.Add(Ciz("isik", 0f, 3.2f, 500)); }
+            kose = Ciz("kose", 0f, KoseY, -99);
+            for (int i = 0; i < 3; i++) { mesale.Add(Ciz("mesale_0", 0f, 1.45f, -50)); isik.Add(Ciz("isik", 0f, 2.5f, 500)); }
             kule = Ciz("kule", 0f, 0f, -60);
             for (int i = 0; i < askerX.Length; i++) asker.Add(Ciz(i % 2 == 0 ? "asker_a_dur" : "asker_b_dur", 0f, askerY[i], Sira(askerY[i])));
             for (int i = 0; i < 6; i++) karsi.Add(Ciz(i % 2 == 0 ? "asker_b_dur" : "asker_a_dur", 0f, 20f, 0));
             general = Ciz("general_0", 0f, 0.4f, Sira(0.4f) + 1);
             golge = Level.Draw("Golge", Art.Shadow, new Vector2(HX, 0f), -40, transform);
+            for (int i = 0; i < asker.Count + karsi.Count + 1; i++) yerGolge.Add(Level.Draw("Golge", Art.Shadow, new Vector2(0f, 40f), -41, transform));
             adam = Ciz("dur", HX, 0f, Sira(0f));
             sicrama = Ciz("sicrama_0", 0f, SuY, 600);
             sicrama.enabled = false;
@@ -76,6 +83,27 @@ namespace Ustten
             samanOn = Ciz("saman_on", 0f, YerY, 560);
             esek = Ciz("esek_dur", 0f, YerY, 520);
             Basla(Durum.Giris);
+        }
+
+        const float KoseY = SurY + 4.25f - 7.75f; // üst kenarı surunkiyle aynı hizada
+
+        // Surun dışı: arkada ve önde ağaç, çalı, taş. Patikanın önü ve dere açık kalır.
+        void AgacDik()
+        {
+            foreach (var b in bitki) Destroy(b.Value.gameObject);
+            bitki.Clear();
+            var r = new System.Random(7);
+            float sol = bitis + 14f, sag = kiyi + 26f, dereSol = kiyi - 2.6f, dereSag = kiyi + 11f;
+            float[] sira = { 1.1f, -0.6f, -2.2f, -8.6f }; // son sıra önde
+            for (int s = 0; s < sira.Length; s++)
+                for (float d = sol + (float)r.NextDouble() * 2f; d < sag; d += 2.3f + (float)r.NextDouble() * (s == 0 ? 1.4f : 3.2f))
+                {
+                    if (d > dereSol && d < dereSag) continue;
+                    double z = r.NextDouble();
+                    string ad = s == 3 ? (z < 0.6 ? "cali" : "tas") : z < 0.3 ? "agac_0" : z < 0.55 ? "agac_1" : z < 0.8 ? "agac_2" : z < 0.92 ? "cali" : "tas";
+                    float y = sira[s] - (float)r.NextDouble() * 0.9f;
+                    bitki.Add(new KeyValuePair<float, SpriteRenderer>(d, Ciz(ad, 40f, y, s == 3 ? 620 : 400 - (int)(y * 10f))));
+                }
         }
 
         void Sil(Engel e) { foreach (var r in e.r) Destroy(r.gameObject); }
@@ -90,6 +118,8 @@ namespace Ustten
             parcalar.Clear();
             zar = new System.Random(1122); // her denemede aynı kutular gelir, oyuncu öğrenebilsin
             yol = zaman = hy = vy = sendele = temiz = 0f;
+            ekili = false;
+            odunY = IlkOdunY;
             bas = -1f;
             sonraki = 13f;
             bitis = kiyi = float.MaxValue;
@@ -125,6 +155,7 @@ namespace Ustten
                 case Durum.Atlama: Atlama(dt); break;
                 case Durum.Saman: Samanlik(dt); break;
                 case Durum.Esek: EsekleKac(dt); break;
+                case Durum.Kiyi: Kiyida(dt); break;
                 case Durum.Su: Suda(dt); break;
                 case Durum.Bitti:
                     if (k != null && k.rKey.wasPressedThisFrame) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
@@ -194,22 +225,22 @@ namespace Ustten
             temiz += dt;
             if (Carpma == 1 && temiz > toparlanma) Carpma = 0;
             geri = Mathf.MoveTowards(geri, Carpma > 0 ? 2.4f : 5.2f, (Carpma > 0 ? 3f : 0.8f) * dt);
-if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 0.5f) { Git(Durum.Kose); Soyle("Buradan da geliyorlar! Aşağıda samanlık var..."); }
+if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 2f) { Git(Durum.Kose); Soyle("Buradan da geliyorlar! Aşağıda samanlık var..."); }
         }
 
         // Köşede sıkışır: arkadan ve dönüşten asker gelir. Space ile (ya da biraz bekleyince) aşağıdaki samanlığa atlar.
         void Kose(float dt, bool bosluk)
         {
             if (hy > 0f) { float g = 8f * ziplamaBoyu / (ziplamaSuresi * ziplamaSuresi); vy -= g * dt; hy = Mathf.Max(0f, hy + vy * dt); }
-            Hiz = Mathf.MoveTowards(Hiz, 0f, 16f * dt);
-            yol += Hiz * dt;
+            Hiz = Mathf.MoveTowards(Hiz, 0f, 28f * dt);
+            yol = Mathf.Min(yol + Hiz * dt, bitis + KoseOrta + 0.4f);
             geri = Mathf.MoveTowards(geri, 1.7f, 1.5f * dt);
             if (!(bosluk && adim > 0.7f) && adim < 4f) return;
             Git(Durum.Atlama);
-            vx = 1.75f;
             vy = 10f;
             hy = 0.01f;
-            ad = yol;
+            ad = koseYol = yol;
+            vx = (SamanD - ad) / 1.32f; // düşüş bu kadar sürer
             soz = "";
             Ses.Cal("zipla");
         }
@@ -220,7 +251,8 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 0.5f) { Git(Durum.Kose); So
             {
                 if (zaman >= sure)
                 {
-                    if (bitis == float.MaxValue) bitis = Mathf.Ceil((yol + 14f) / Boy) * Boy; kiyi = Mathf.Ceil((bitis + KoseOrta + 24f) / 16f) * 16f; // sur bir parça sonra biter
+                    if (bitis == float.MaxValue) bitis = Mathf.Ceil((yol + 14f) / Boy) * Boy; kiyi = Mathf.Ceil((bitis + KoseOrta + 26f) / 16f) * 16f; // sur bir parça sonra biter
+                    if (bitki.Count == 0 || !ekili) { ekili = true; AgacDik(); }
                     return;
                 }
                 float t = zaman / sure, v = Mathf.Lerp(ilkHiz, sonHiz, t);
@@ -262,7 +294,7 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 0.5f) { Git(Durum.Kose); So
                 parcalar.Add(new Parca { r = Ciz("toz_" + i % 3, HX - 0.2f - i * 0.25f, 0.1f, 5), v = new Vector2(-Hiz * 0.5f - i, 0.8f + i * 0.4f), omur = 0.3f });
         }
 
-        float SamanD { get { return bitis + KoseOrta + 2f; } }
+        float SamanD { get { return bitis + 14.2f; } }
         float EsekD { get { return SamanD + 5f; } }
 
         void Atlama(float dt)
@@ -294,19 +326,29 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 0.5f) { Git(Durum.Kose); So
         {
             Hiz = Mathf.MoveTowards(Hiz, 8.5f, 9f * dt);
             ad += Hiz * dt;
-            if (ad < kiyi - 1.2f) return;
+            if (ad < kiyi - 3f) return;
+            Git(Durum.Kiyi);
+            Soyle("Köprü yok... Akıntıda bir odun var!");
+        }
+
+        // Eşekten iner, kıyıya yürür, akıntıyla gelen odunu bekler.
+        void Kiyida(float dt)
+        {
+            odunY += Akinti * dt;
+            ad = adim < 0.35f ? kiyi + Mathf.Lerp(-3f, -2f, adim / 0.35f) : Mathf.MoveTowards(ad, kiyi - 0.4f, 3f * dt);
+            if (adim < 1.2f || odunY < SuY - 0.6f) return;
             Git(Durum.Su);
             soz = "";
             sicrama.enabled = true;
             Ses.Cal("suya_atlama");
         }
 
-        // Odun parçasına tutunur, akıntıyla uzaklaşır.
+        // Odunun üstüne atlar, akıntıyla uzaklaşır.
         void Suda(float dt)
         {
-            if (adim < 0.45f) ad = kiyi + Mathf.Lerp(-1.2f, 2.2f, adim / 0.45f);
-            else ad += Mathf.Lerp(0.6f, 2.6f, (adim - 0.45f) / 2f) * dt;
-            if (adim > 5f && Simdi == Durum.Su) { Git(Durum.Bitti); if (Game.I != null) Game.I.Win(); else Ses.Muzik("muzik_bitis"); }
+            odunY += Akinti * dt;
+            ad = kiyi + Mathf.Lerp(-0.4f, OdunX, adim / 0.5f);
+            if (adim > 4.4f && Simdi == Durum.Su) { Git(Durum.Bitti); if (Game.I != null) Game.I.Win(); else Ses.Muzik("muzik_bitis"); }
         }
 
         void Cop(int n)
@@ -319,8 +361,8 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 0.5f) { Git(Durum.Kose); So
         {
             float t = Time.time;
             bool asagida = Simdi >= Durum.Saman;
-            if (asagida && Simdi < Durum.Su) yol += (ad + 1f - yol) * (1f - Mathf.Exp(-5f * dt)); // kamera artık onu izler
-            else if (Simdi == Durum.Bitti) ad += 2.6f * dt;
+            if (asagida && Simdi < Durum.Bitti) yol += ((Simdi >= Durum.Kiyi ? kiyi + 1.5f : ad + 1f) - yol) * (1f - Mathf.Exp(-5f * dt)); // kamera artık onu izler
+            else if (Simdi == Durum.Bitti && odunY < 0.6f) odunY += Akinti * dt;
             // Tekrarlanan katmanlar
             int ilk = Mathf.FloorToInt((yol - 12f) / Boy);
             for (int i = 0; i < sur.Count; i++)
@@ -332,26 +374,33 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 0.5f) { Git(Durum.Kose); So
                 mesale[i].enabled = isik[i].enabled = var;
                 mesale[i].transform.position = new Vector2(Ekran(d + 15f), 1.45f);
                 mesale[i].sprite = C("mesale_" + (int)(t * 7f + i) % 2);
-                isik[i].transform.position = new Vector2(Ekran(d + 15f), 3.3f);
+                isik[i].transform.position = new Vector2(Ekran(d + 15f), 2.5f);
             }
             kose.enabled = bitis < float.MaxValue;
-            kose.transform.position = new Vector2(Ekran(bitis) + 7.5f, SurY + 35f / 16f);
+            kose.transform.position = new Vector2(Ekran(bitis) + 7.5f, KoseY);
             Kaydir(ufuk, yol * 0.04f, 16f, 7.6f);
             Kaydir(orta, yol * 0.16f, 32f, 5.4f);
-            Kaydir(su, yol - t * 0.9f, 16f, 1.7f);
             int ilkC = Mathf.FloorToInt((yol - 12f) / 16f);
             for (int i = 0; i < cayir.Count; i++)
             {
-                cayir[i].enabled = (ilkC + i + 1) * 16f <= kiyi + 0.01f;
                 cayir[i].transform.position = new Vector2(Ekran((ilkC + i) * 16f + 8f), 1.9f);
             }
             bool son = bitis < float.MaxValue;
-            kiyiR.enabled = saman.enabled = samanOn.enabled = esek.enabled = son;
-            kiyiR.transform.position = new Vector2(Ekran(kiyi) + 0.4f, 1.9f);
+            dere.enabled = saman.enabled = samanOn.enabled = esek.enabled = son;
+            float dx = Ekran(kiyi);
+            dere.transform.position = new Vector2(dx + 4.25f, 1.9f);
+            for (int i = 0; i < akinti.Count; i++) // su yukarı, uzağa akar
+            {
+                akinti[i].enabled = son;
+                akinti[i].transform.position = new Vector2(dx + 1.3f + i * 2.9f % 6.2f, -9f + Mathf.Repeat(i * 3.7f + t * Akinti, 10.6f));
+            }
+            odun.enabled = son && (Simdi == Durum.Kiyi || (Simdi == Durum.Su && adim < 0.5f));
+            odun.transform.position = new Vector2(dx + OdunX, odunY + Mathf.Sin(t * 2.4f) * 0.08f);
+            foreach (var b in bitki) b.Value.transform.position = new Vector2(Ekran(b.Key), b.Value.transform.position.y);
             saman.transform.position = new Vector2(Ekran(SamanD), YerY);
             samanOn.transform.position = new Vector2(Ekran(SamanD), YerY);
             samanOn.enabled = Simdi == Durum.Saman && adim < 1f;
-            if (Simdi != Durum.Esek && son) { esek.sprite = C("esek_dur"); esek.transform.position = new Vector2(Ekran(Simdi >= Durum.Su ? kiyi - 1.6f : EsekD), YerY); }
+            if (Simdi != Durum.Esek && son) { esek.sprite = C("esek_dur"); esek.transform.position = new Vector2(Ekran(Simdi > Durum.Esek ? kiyi - 3.2f : EsekD), YerY); }
             else esek.enabled = false;
             kule.transform.position = new Vector2(Ekran(-0.4f), -0.8f);
 
@@ -372,27 +421,31 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 0.5f) { Git(Durum.Kose); So
             {
                 string tur = i % 2 == 0 ? "asker_a_" : "asker_b_";
                 asker[i].sprite = C(tur + (kosuyor ? ((int)(t * 11f + i * 1.7f) % 6).ToString() : "dur"));
-                float x = (Simdi >= Durum.Atlama ? Ekran(bitis + KoseOrta) : HX) - geri - askerX[i];
-                asker[i].transform.position = new Vector2(x, askerY[i] + (Simdi == Durum.Kosu ? Hop(x) : 0f));
+                float x = (Simdi >= Durum.Atlama ? Ekran(koseYol) : HX) - geri - askerX[i];
+                float hop = Simdi == Durum.Kosu ? Hop(x) : 0f;
+                asker[i].transform.position = new Vector2(x, askerY[i] + hop);
+                YerGolgesi(i, asker[i], x, askerY[i], hop);
             }
             // Dönüşten gelenler
             bool sikisti = Simdi >= Durum.Kose;
             for (int i = 0; i < karsi.Count; i++)
             {
                 karsi[i].enabled = bitis < float.MaxValue;
-                float y0 = 2.6f + i / 3 * 1.3f + i % 3 * 0.25f, y = sikisti ? Mathf.MoveTowards(karsi[i].transform.position.y, y0, 6.5f * dt) : 9.5f + i * 0.6f;
+                float y0 = -2.7f - i / 3 * 1.3f - i % 3 * 0.25f, y = sikisti ? Mathf.MoveTowards(karsi[i].transform.position.y, y0, 6.5f * dt) : -10f - i * 0.6f; // aşağıdan yukarı koşarlar
                 karsi[i].transform.position = new Vector2(Ekran(bitis) + 5.2f + i % 3 * 1.7f, y);
-                karsi[i].flipX = true;
+                karsi[i].flipX = false;
+                YerGolgesi(asker.Count + i, karsi[i], karsi[i].transform.position.x, y, 0f);
                 karsi[i].sortingOrder = Sira(y);
-                karsi[i].sprite = C((i % 2 == 0 ? "asker_b_" : "asker_a_") + (y > y0 ? ((int)(t * 11f + i * 1.7f) % 6).ToString() : "dur"));
+                karsi[i].sprite = C((i % 2 == 0 ? "asker_b_" : "asker_a_") + (y < y0 ? ((int)(t * 11f + i * 1.7f) % 6).ToString() : "dur"));
             }
             general.sprite = C("general_" + (int)(t * 2f) % 2);
             general.transform.position = new Vector2(Ekran(-4.4f), 0.4f);
+            YerGolgesi(asker.Count + karsi.Count, general, Ekran(-4.4f), 0.4f, 0f);
 
             // Joscelin
             bool havada = Simdi == Durum.Atlama;
             adam.enabled = !(Simdi == Durum.Saman && adim < 1f);
-            golge.enabled = adam.enabled && !havada && Simdi < Durum.Esek;
+            golge.enabled = adam.enabled && !havada && Simdi != Durum.Esek && Simdi <= Durum.Kiyi;
             golge.transform.position = new Vector2(asagida ? Ekran(ad) : HX, asagida ? YerY : 0.03f);
             golge.sortingOrder = asagida ? 505 : -40;
             float ay = hy;
@@ -404,27 +457,38 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 0.5f) { Git(Durum.Kose); So
             else if (Simdi == Durum.Esek) cizim = "esek_bin_" + (int)(t * 11f) % 6;
             else if (asagida)
             {
-                bool atliyor = Simdi == Durum.Su && adim < 0.45f;
-                cizim = atliyor ? "atla_1" : "odun_" + (int)(t * 2.2f) % 2;
-                ay = atliyor ? YerY + Mathf.Sin(adim / 0.45f * Mathf.PI) * 1.6f : SuY + Mathf.Sin(t * 2.4f) * 0.12f;
+                bool iner = Simdi == Durum.Kiyi && adim < 0.35f, atliyor = Simdi == Durum.Su && adim < 0.5f;
+                cizim = iner ? "atla_1" : Simdi == Durum.Kiyi ? (ad < kiyi - 0.45f ? "kos_" + (int)(t * 11f) % 6 : "dur") : atliyor ? (adim < 0.25f ? "atla_0" : "atla_1") : "odun_" + (int)(t * 2.2f) % 2;
+                ay = iner ? YerY + (1f - adim / 0.35f) * 0.9f + Mathf.Sin(adim / 0.35f * Mathf.PI) * 0.5f : Simdi == Durum.Kiyi ? YerY
+                    : atliyor ? Mathf.Lerp(YerY, odunY, adim / 0.5f) + Mathf.Sin(adim / 0.5f * Mathf.PI) * 1.7f : odunY + Mathf.Sin(t * 2.4f) * 0.08f;
             }
             else cizim = sendele > 0f ? "sendele" : hy > 0f ? (vy > 0f ? "atla_0" : "atla_1") : "kos_" + (int)(yol * 1.55f) % 6;
             adam.sprite = C(cizim);
+            float uzak = Simdi >= Durum.Su ? Mathf.Lerp(1f, 0.7f, Mathf.InverseLerp(-5f, 1f, odunY)) : 1f; // uzaklaştıkça küçülür
+            adam.transform.localScale = new Vector3(uzak, uzak, 1f);
             adam.transform.position = new Vector2(havada || asagida ? Ekran(ad) : HX, ay);
             adam.sortingOrder = havada || asagida ? 550 : hy > 0.4f ? 60 : Sira(0f);
             adam.flipX = Simdi == Durum.Giris && kim == "General"; // önce askerlere bakar, sonra arkasını döner
             if (sicrama.enabled)
             {
-                int f = (int)((adim - 0.4f) * 9f);
-                sicrama.transform.position = new Vector2(Ekran(kiyi + 2.2f), SuY);
+                int f = (int)((adim - 0.45f) * 9f);
+                sicrama.transform.position = new Vector2(Ekran(kiyi + OdunX), odunY - 0.2f);
                 if (f < 0) sicrama.sprite = null; else if (f < 4) sicrama.sprite = C("sicrama_" + f); else sicrama.enabled = false;
             }
 
             // Kamera: atlayınca aşağı iner
             Vector3 c = cam.transform.position;
-            Vector2 h = Simdi >= Durum.Atlama ? new Vector2(0f, -2.6f) : new Vector2(0f, 0.8f);
+            Vector2 h = Simdi >= Durum.Atlama ? new Vector2(0f, -2.6f) : Simdi == Durum.Kose ? new Vector2(0f, -1.9f) : new Vector2(0f, 0.8f);
             float yum = 1f - Mathf.Exp(-4f * dt);
-            cam.transform.position = Simdi < Durum.Atlama ? new Vector3(h.x, h.y, -10f) : new Vector3(Mathf.Lerp(c.x, h.x, yum), Mathf.Lerp(c.y, h.y, yum), -10f);
+            cam.transform.position = Simdi < Durum.Kose ? new Vector3(h.x, h.y, -10f) : new Vector3(Mathf.Lerp(c.x, h.x, yum), Mathf.Lerp(c.y, h.y, yum), -10f);
+        }
+
+        // Gölge yerde kalır: asker zıplarken küçülür.
+        void YerGolgesi(int i, SpriteRenderer kim, float x, float y, float yukseklik)
+        {
+            yerGolge[i].enabled = kim.enabled;
+            yerGolge[i].transform.position = new Vector2(x, y + 0.03f);
+            yerGolge[i].transform.localScale = Vector3.one * (1f - 0.18f * yukseklik);
         }
 
         // Askerler de yığınların üstünden atlar.
@@ -478,10 +542,11 @@ if (Simdi == Durum.Kosu && yol >= bitis + KoseOrta - 0.5f) { Git(Durum.Kose); So
                 tus.normal.textColor = new Color(1f, 0.85f, 0.35f);
                 if (adim > 0.7f) GUI.Label(new Rect(0, 88f * u, w, 9f * u), "Space: Aşağı atla!", tus);
             }
-            else if ((Simdi == Durum.Saman || Simdi == Durum.Esek) && soz != "")
+            else if ((Simdi == Durum.Saman || Simdi == Durum.Esek || Simdi == Durum.Kiyi) && soz != "")
             {
-                Kutu(new Rect(w * 0.2f, 88f * u, w * 0.6f, 8f * u), new Color(0f, 0f, 0f, 0.7f));
-                GUI.Label(new Rect(w * 0.2f, 88f * u, w * 0.6f, 8f * u), "Joscelin: " + Konusma.Goster(soz), yazi);
+                var kutu = new Rect(w * 0.2f, (Simdi == Durum.Kiyi ? 22f : 88f) * u, w * 0.6f, 8f * u); // odun alttan gelir, üstünü kapatma
+                Kutu(kutu, new Color(0f, 0f, 0f, 0.7f));
+                GUI.Label(kutu, "Joscelin: " + Konusma.Goster(soz), yazi);
             }
             else if (Simdi == Durum.Yakalandi)
             {

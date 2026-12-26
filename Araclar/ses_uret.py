@@ -767,13 +767,15 @@ def _(): return citirti(8, 15)
 def _(): return yanki(suz(mirilti(12, 3), 130, 2000), 0.5, 0.2, 2000, True)
 
 
-@ses("merdiven", 0.28)
+@ses("merdiven", 0.20)
 def _():
-    y = sus(1.9)  # yumuşak taban sesi: tiz yok, adımlar uzaklaşır
+    y = sus(1.9)  # taşa basan taban: tok gövde + net ama yumuşak temas, adımlar uzaklaşır
     for i in range(6):
-        x = gum(0.2, 120 + 6 * (i % 2), 72, 0.035) + 0.35 * gurultu(0.2, 120, 650) * dus(0.2, 0.03, 0.006)
+        x = 0.7 * gum(0.2, 150 + 10 * (i % 2), 85, 0.03)
+        x += 0.8 * gurultu(0.2, 350, 1500) * dus(0.2, 0.028, 0.003)  # taşın sesi
+        x += 0.35 * gurultu(0.2, 1500, 3200) * dus(0.2, 0.012, 0.003)  # tabanın sürtünmesi
         koy(y, x, i * 0.27 + R.uniform(0, 0.015), 1 - 0.12 * i)
-    return suz(yanki(y, 0.7, 0.18, 900), 40, 900)
+    return suz(yanki(y, 0.5, 0.12, 2200), 60, 3400)
 
 
 @ses("sandik_ac", 0.7)

@@ -35,7 +35,7 @@
 //nokta giris 17,8
 //nokta hucreonu 7,7
 //yasak 2,14 13,19
-//soz 15,6 Tutsak: Kilerdeki rafta uyku otu var. Bileyici de durmadan testisinden içer. Gerisi sende...
+//soz 15,6 Tutsak: Kilerdeki rafta uyku otu var. Bileyici de durmadan dibek kahvesi içer. Gerisi sende...
 //gardiyan Uyku 24,6 asagi
 //sessiz 14,10 34,22
 //kiler 10,23 22,28
@@ -60,7 +60,7 @@
 //gardiyan Kiler 13,25 sol
 //esya masa 25.8,6.3 25,6 26,6
 //esya bileyi0 43.1,14.1 43,14
-//esya testi 37,19.1
+//esya dibek 37,19.1
 //esya silahlik 38,12 37,12 38,12 39,12
 //esya fici 44,19.8 44,20 44,19
 //esya fici 43,20.2 43,20

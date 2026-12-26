@@ -72,9 +72,65 @@ namespace Ustten
         RectInt Alan(string[] p, int i) { Vector2 a = P(p[i]), b = P(p[i + 1]); return new RectInt((int)a.x, (int)b.y, (int)(b.x - a.x) + 1, (int)(a.y - b.y) + 1); }
         static Vector2 Yon(string s) { return s == "sag" ? Vector2.right : s == "sol" ? Vector2.left : s == "yukari" ? Vector2.up : Vector2.down; }
 
+        /// Duvara konan çizim, duvarın en alt karesine göre sıralanır: önünde duran karakter hep önde kalır.
+        protected int Sira(Vector2 at, int ust = 1)
+        {
+            var c = Level.Cell(at);
+            if (!L.In(c) || !L.IsWall(c)) return Level.Order(at.y);
+            while (c.y > 0 && L.IsWall(c + Vector2Int.down)) c.y--;
+            return Level.Order(c.y - 0.5f) + 5 + ust;
+        }
+
+        /// Ayakta duran çizim. Kamera zemini bastığı için aynı oranda uzatılır (Level.Stand).
+        protected SpriteRenderer Dik(string ad, Sprite s, Vector2 at, int ust = 1)
+        {
+            var r = Level.Draw(ad, s, at, Sira(at, ust), L.transform);
+            Level.Stand(r.transform);
+            return r;
+        }
+
+        void Esya(string ad, Vector2 at)
+        {
+            var s = Cizim(ad);
+            Dik(ad, s, at);
+            if (s != null && !L.IsWall(Level.Cell(at))) Level.Contact(L.transform, at + new Vector2(0f, -0.1f), s.rect.width / 16f * 0.75f);
+        }
+
+        // Bu duvar karesinden o yöne kaç karede zemine varılır? Kare duvar değilse 0, harita bitiyorsa -1.
+        int Zemine(Vector2 at, Vector2Int yon)
+        {
+            var c = Level.Cell(at);
+            int n = 0;
+            for (; L.In(c); c += yon, n++) if (!L.IsWall(c)) return n;
+            return -1;
+        }
+
+        /// Yan yana dizilen duvar, korkuluk ve ufuk çizimleri.
+        void SiraDiz(string ad, Vector2 at, float son)
+        {
+            var s = Cizim(ad);
+            float en = s.rect.width / 16f;
+            for (; at.x <= son; at.x += en)
+            {
+                // Çizimin kapladığı sütunlarda duvarın altında zemin var mı, kaç kare aşağıda veya yukarıda?
+                int y = Level.Cell(at).y, alt = -1, ust = -1;
+                for (float x = at.x - en * 0.5f + 0.5f; x < at.x + en * 0.5f; x++)
+                {
+                    int d = Zemine(new Vector2(x, y), Vector2Int.down), e = Zemine(new Vector2(x, y), Vector2Int.up);
+                    if (d > 0 && (alt < 0 || d < alt)) alt = d;
+                    if (e > 0 && (ust < 0 || e < ust)) ust = e;
+                }
+                if (alt < 0 && ust < 0) { Dik(ad, s, at); continue; }
+                bool guney = alt < 0, arka = alt > 1; // arka: duvarın gerisinde kalan ufuk
+                var r = Dik(ad, s, arka ? at + Vector2.down * 1.4f : at);
+                r.sortingOrder = guney ? Level.Order(-0.5f) + 5 : Level.Order(y - alt + 0.5f) + (arka ? 1 : 5);
+                if (!arka) L.DuvarGizle(at.x - en * 0.5f - 0.1f, at.x + en * 0.5f + 0.1f, y - 0.6f, y + (guney ? ust - 0.4f : 3.6f));
+            }
+        }
+
         protected T Ekle<T>(string ad, Sprite s, Vector2 at) where T : Thing
         {
-            var r = Level.Draw(ad, s, at, Level.Order(at.y), L.transform);
+            var r = Dik(ad, s, at);
             var t = r.gameObject.AddComponent<T>();
             t.cell = Level.Cell(at);
             t.view = r;
@@ -95,6 +151,7 @@ namespace Ustten
                 try { if (p[0] == "hatira") HarputHatirasi.Ekle(raw); else Satir(p, ref gok); }
                 catch (System.Exception e) { Debug.LogError(L.map.name + ": '" + raw + "' satırı okunamadı: " + e.Message); }
             }
+            L.YuksekDuvar();
             if (gok == null) return;
             L.AcikHava(c => !Icinde(kapali, c) && !Icinde(siper, c));
             if (gok == "bulut" && GetComponent<Bulut>() == null) gameObject.AddComponent<Bulut>();
@@ -110,16 +167,13 @@ namespace Ustten
                 case "siper": siper.Add(Alan(p, 1)); break;
                 case "yasak": yasak.Add(new KeyValuePair<RectInt, string>(Alan(p, 1), string.Join(" ", p, 3, p.Length - 3))); break;
                 case "zemin": Zemin(p[1], p.Length > 3 ? Alan(p, 2) : new RectInt(0, 0, L.W, L.H)); break;
-                case "esya": Level.Draw(p[1], Cizim(p[1]), P(p[2]), Level.Order(P(p[2]).y), L.transform); Engeller(p, 3); break;
+                case "esya": Esya(p[1], P(p[2])); Engeller(p, 3); break;
                 case "yerde": Level.Draw(p[1], Cizim(p[1]), P(p[2]), -70, L.transform); break;
-                case "sira":
-                    var s = Cizim(p[1]);
-                    for (Vector2 at = P(p[2]); at.x <= F(p[3]); at.x += s.rect.width / 16f) Level.Draw(p[1], s, at, Level.Order(at.y), L.transform);
-                    break;
+                case "sira": SiraDiz(p[1], P(p[2]), F(p[3])); break;
                 case "canli":
                     var k = new List<Sprite>();
                     for (Sprite kare; (kare = Cizim(p[1] + "_" + k.Count)) != null;) k.Add(kare);
-                    Level.Draw(p[1], k[0], P(p[2]), Level.Order(P(p[2]).y), L.transform).gameObject.AddComponent<Canli>().kareler = k.ToArray();
+                    Dik(p[1], k[0], P(p[2])).gameObject.AddComponent<Canli>().kareler = k.ToArray();
                     Engeller(p, 3);
                     break;
                 case "isik": Ekle<Ates>("Isik", null, P(p[1])); break;

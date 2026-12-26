@@ -29,7 +29,7 @@ public static class AvluSahneleri
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var oyun = new GameObject("Oyun").AddComponent<Ustten.Game>();
         oyun.timeLimit = SureSiniri;
-        oyun.titleText = ad + " bölümü (deneme)\n\nYürü: WASD veya oklar     Sessiz yürü: Shift\nE: kullan     Q: gölgeye dal\n\nBaşla: Space veya Enter";
+        oyun.titleText = ad + " bölümü (deneme)\n\nYürü: WASD veya oklar\nE: kullan     Q: gölgeye dal\n\nBaşla: Space veya Enter";
 
         var g = new GameObject("Harita");
         var level = g.AddComponent<Ustten.Level>();

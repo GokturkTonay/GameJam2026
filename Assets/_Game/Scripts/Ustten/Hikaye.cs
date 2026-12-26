@@ -42,7 +42,7 @@ namespace Ustten
         Coroutine sahne;
         string speaker = "", line = "", goal = "", shout = "";
         float fade = 1f, stealLeft;
-        bool next;
+        bool next, yiyor, yuruyor; // yiyor: ara sahnedeki gardiyan orcik yiyor
         Level L { get { return Level.I; } }
 
         void Awake() { I = this; }
@@ -52,7 +52,7 @@ namespace Ustten
         {
             Oku();
             if (string.IsNullOrEmpty(Game.I.titleText))
-                Game.I.titleText = "Harput Kalesi'nin zindanı, gece.\nBelek Gazi'nin atlıları dönüş yolunda. Onlar varmadan kaç.\n\nYürü: WASD veya oklar     Sessiz yürü: Shift\nE: al, konuş, kapı aç, meşale söndür\nQ: mor gölgenin içine dal, görünmez ol\nKutu: üstüne yürü, it     E basılı tut, geri çek\n\nKoşarsan ve kırık çömleğe basarsan duyulursun. Saman sessizdir.\n\nBaşla: Space veya Enter";
+                Game.I.titleText = "Harput Kalesi'nin zindanı, gece.\nBelek Gazi'nin atlıları dönüş yolunda. Onlar varmadan kaç.\n\nYürü: WASD veya oklar\nE: al, konuş, kapı aç, meşale söndür\nQ: koyu gölgenin içine dal\nKutu: üstüne yürü, it     E basılı tut, geri çek\n\nBaşla: Space veya Enter";
             L.hero.external = true;
             L.hero.move = Vector2.zero;
             sahne = StartCoroutine(Acilis());
@@ -134,7 +134,7 @@ namespace Ustten
                 Vector2 at = P(p[2]);
                 Sprite s = Cizim(p[1]);
                 if (p[1] == "raf") Ekle<ZehirRafi>("Raf", s, Level.Cell(at), at);
-                else if (p[1] == "testi") { Ekle<IckiTestisi>("Testi", s, Level.Cell(at), at); IckiYeri = at; }
+                else if (p[1] == "dibek") { Ekle<DibekKahvesi>("Dibek kahvesi", s, Level.Cell(at), at); IckiYeri = at; }
                 else
                 {
                     var r = Level.Draw(p[1], s, at, Level.Order(at.y), L.transform);
@@ -166,7 +166,7 @@ namespace Ustten
                 }
                 g.bak = p[3] == "sag" ? Vector2.right : p[3] == "sol" ? Vector2.left : p[3] == "yukari" ? Vector2.up : Vector2.down;
                 if (tur == HikayeGardiyan.Tur.Bileyici) g.icki = Level.Cell(P(p[4]));
-                if (tur == HikayeGardiyan.Tur.Uyku) { uyuyan = g; g.yok = true; }
+                if (tur == HikayeGardiyan.Tur.Uyku) { uyuyan = g; g.yok = true; var o = Ekle<ElindekiOrcik>("Orcik", null, c, c); o.sahibi = g; o.view = r; }
                 if (tur == HikayeGardiyan.Tur.Bileyici) bileyici = g;
                 L.guards.Add(g);
             }
@@ -198,14 +198,19 @@ namespace Ustten
 
             Vector2 giris = nokta["giris"], onu = nokta["hucreonu"];
             oyuncu = Level.Draw("Ara sahne gardiyani", Cizim("gardiyan_0", Art.Guard(0, 0)), giris, 0, L.transform);
+            yiyor = true;
+            speaker = "Gardiyan";
+            line = "Nam nam nam...";
             yield return Yuru(onu);
-            yield return Konus("Gardiyan", "Uyandın mı Kont? Saman yatak rahat mı?");
+            yield return Konus("Gardiyan", "Ooo, uyandın mı Kont? Nam nam... Orcik bu, cevizli. İster misin?");
+            yield return Konus("Gardiyan", "Şaka şaka, vermem! Nam nam nam. Oh, ne güzelmiş.");
             yield return Konus("Gardiyan", "Dün şatodaydın, bugün farelerle kalıyorsun. Yakıştı sana!");
             yield return Konus("Gardiyan", "Belek Gazi'nin atlıları yolda. Dönünce seninle kendisi ilgilenecek.");
 
             for (bool first = true; ; first = false)
             {
                 shout = "TANGIR!";
+                yiyor = false;
                 if (!Ses.Cal("tangir")) global::Noise.Play(Surface.Kind.Pottery, giris, 0.7f);
                 yield return Bekle(0.7f);
                 shout = "";
@@ -225,14 +230,16 @@ namespace Ustten
                 StealTime = false;
                 if (stolen) break;
                 oyuncu.flipX = true;
+                yiyor = true;
                 yield return Konus("Gardiyan", "Ne bakıyorsun öyle? Otur yerine!");
             }
             HasCellKey = true;
             Ses.Cal("anahtar_al");
-            yield return Konus("Joscelin", "(Anahtar bende. Sakın belli etme.)");
-            yield return Konus("Gardiyan", "Fareler yine... Masama döneyim, gözlerim kapanıyor.");
-            // Gardiyan uzaklaşınca kontrol oyuncuya geçer, o yürümeye devam eder
-            Vector2 son = giris + new Vector2(2f, 0f);
+            yield return Konus("Joscelin", "(Anahtar bende. Sırada o orcik var...)");
+            yield return Konus("Gardiyan", "Fareler yine... Karnım doydu, gözlerim kapanıyor. Nam nam...");
+            yiyor = true;
+            // Gardiyan uzaklaşınca kontrol oyuncuya geçer, o masasına kadar yürür
+            Vector2 son = uyuyan.patrol[0];
             float brakX = Mathf.Lerp(onu.x, giris.x, 0.7f);
             while (Adim(son)) { if (Playing && oyuncu.transform.position.x > brakX) Birak(); yield return null; }
             Masaya();
@@ -268,8 +275,11 @@ namespace Ustten
             oyuncu.transform.position = p;
             oyuncu.sortingOrder = Level.Order(p.y - 0.1f);
             if (gidiyor && Mathf.Abs(to.x - p.x) > 0.01f) oyuncu.flipX = to.x < p.x;
-            int f = gidiyor ? (int)(Time.time * 7f) % 2 + 1 : 0;
-            oyuncu.sprite = Cizim("gardiyan_" + f, Art.Guard(0, f));
+            yuruyor = gidiyor;
+            if (!gidiyor) return false;
+            int f = (int)(Time.time * 7f) % 2;
+            bool yukari = Mathf.Abs(to.x - p.x) <= 0.01f && to.y > p.y; // yukarı yürürken sırtı görünür
+            oyuncu.sprite = yukari ? Cizim("gardiyan_arka_" + (f + 1), Art.Guard(1, f + 1)) : Cizim("gardiyan_yeyuru" + f, Art.Guard(0, f + 1));
             return gidiyor;
         }
 
@@ -303,7 +313,7 @@ namespace Ustten
                 verilen.transform.position = Vector2.Lerp(a, b, t / 0.9f) + Vector2.up * Mathf.Sin(t / 0.9f * Mathf.PI) * 0.5f;
                 yield return null;
             }
-            yield return Konus("Bileyici", "Tamam, bende. Kılıcımı bileyip şerbetimi içeceğim, bir yere gitmem.");
+            yield return Konus("Bileyici", "Tamam, bende. Kılıcımı bileyip dibek kahvemi içeceğim, bir yere gitmem.");
             Destroy(verilen.gameObject);
             bileyici.sahnede = false; // odasına yürür
             yield return Bekle(1.2f);
@@ -386,6 +396,7 @@ namespace Ustten
         {
             if (Time.timeScale == 0f) return;
             var k = Keyboard.current;
+            if (oyuncu != null && !yuruyor) oyuncu.sprite = Cizim("gardiyan_ye" + (yiyor ? (int)(Time.time * 4f) % 2 + 1 : 0), Art.Guard(0, 0));
             if (Playing && k != null)
             {
                 if (k.spaceKey.wasPressedThisFrame) next = true;
@@ -417,10 +428,10 @@ namespace Ustten
         }
 
         // --- Hikâyenin ilerleyişi ---
-        public void KapiAcildi() { goal = "Sessizce çık: Shift ile yavaş yürü"; Game.I.Say("Kapı açıldı. Yandaki odada gardiyan uyuyor, koşma."); }
+        public void KapiAcildi() { goal = "Sağdan salona çık"; Game.I.Say("Kapı açıldı. Yandaki gardiyan top atsan uyanmaz. Orciği de elinde kalmış..."); }
         public void Konustu() { konusuldu = true; if (!HasPoison && !Poisoned) goal = "Kilerden uyku otunu al"; }
-        public void ZehirAlindi() { HasPoison = true; goal = "Bileyicinin testisine uyku otunu kat"; Game.I.Say("Uyku otu! Birinin içeceğine katılırsa derin uyutur."); }
-        public void ZehirKatildi() { Ses.Cal("ot_katma"); HasPoison = false; Poisoned = true; goal = "Saklan ve gardiyanın içmesini bekle"; Game.I.Say("Uyku otu testide. Şimdi gözden kaybol."); }
+        public void ZehirAlindi() { HasPoison = true; goal = "Bileyicinin dibek kahvesine uyku otunu kat"; Game.I.Say("Uyku otu! Birinin içeceğine katılırsa derin uyutur."); }
+        public void ZehirKatildi() { Ses.Cal("ot_katma"); HasPoison = false; Poisoned = true; goal = "Saklan ve gardiyanın içmesini bekle"; Game.I.Say("Uyku otu kahveye karıştı. Şimdi gözden kaybol."); }
 
         public void Bayildi(Vector2Int c, SpriteRenderer govde)
         {
@@ -432,7 +443,7 @@ namespace Ustten
             t.view = govde;
             L.things.Add(t);
             goal = "Bayılan gardiyandan anahtarı al";
-            Game.I.Say("Gardiyan: Bu şerbetin tadı bir... Güm!");
+            Game.I.Say("Gardiyan: Bu dibek kahvesinin tadı bir... Güm!");
             CameraRig.Look(c, 1.2f);
         }
 
@@ -462,6 +473,14 @@ namespace Ustten
                 var ot = HasPoison ? Cizim("uyku_otu") : null;
                 if (ot != null) GUI.DrawTexture(new Rect(10f * u, ((AtliSayac.Aktif ? AtliSayac.Alt + 1.5f : 2f)) * u, 7f * u, 7f * u), ot.texture, ScaleMode.ScaleToFit);
                 return;
+            }
+
+            if (yiyor && oyuncu != null && Camera.main != null)
+            {
+                var e = Camera.main.WorldToScreenPoint(oyuncu.transform.position + new Vector3(0f, 2.3f + 0.12f * Mathf.Sin(Time.time * 9f), 0f));
+                var nam = new GUIStyle(yazi) { fontStyle = FontStyle.Bold };
+                nam.normal.textColor = new Color(1f, 0.75f, 0.4f);
+                GUI.Label(new Rect(e.x - 15f * u, Screen.height - e.y - 3f * u, 30f * u, 6f * u), (int)(Time.time * 2f) % 3 == 2 ? "hart!" : "nam nam", nam);
             }
 
             // Ara sahne: sinema bantları ve konuşma
