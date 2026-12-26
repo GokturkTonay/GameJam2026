@@ -81,21 +81,51 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 
 ## 5. Özgün fikir
 
-💡 **Meşale söndürme:** Meşalenin içinden atılınca meşale söner. Atılma hakkı yenilenir (platform), çevre 3 saniye karanlık olur ve nöbetçiler oyuncuyu göremez (gizlilik). Sonra meşale yeniden yanar.
+💡 **Işık, gölge ve ses dengesi:** Işık uzağı gösterir ama seni ele verir. Karanlık seni saklar ama görüşünü kısar. Bastığın zemin de yerini belli eder.
 
 ## 6. Mekanikler
 
-- ✅ Dövüş yok. Gizlilik ve platform birleşik.
-- ✅ 2D platform: koşma, zıplama, atılma, eğilme
-- 💡 **Eğilme:** Alçak geçitlerden geçilir, sandık arkasında nöbetçinin görüşünden saklanılır. Eğilirken yavaş yürünür.
-- ✅ **Gölgede saklanma (Bob the Robber gibi):** Karanlıktaki oyuncu görünmez, ışıktaki görünür
-- ✅ **Yuvarlanma:** Oyuncu nöbetçiden yuvarlanarak kaçar, yuvarlanırken yakalanmaz
-- 💡 Yerde atılma tuşu yuvarlanma, havada atılma yapar. Yuvarlanınca nöbetçinin içinden geçilir, sonra kısa bir bekleme olur.
-- ✅ Anahtar bazen bir yerden, bazen nöbetçiden alınır
-- ✅ Işık veya ezber bulmacası
-- ✅ **Uyuyan gardiyan:** 2. anahtar uyuyakalan gardiyandan alınır.
-- 💡 Yanına eğilerek yaklaşılır. Koşma, zıplama ve atılma ses çıkarır ve onu uyandırır. Anahtar E ile alınır, gardiyana zarar verilmez.
-- 💡 **Işık bulmacası:** Meşaleler belli bir sırayla parlar. Oyuncu sırayı ezberler, meşalelerin içinden aynı sırayla atılır. Yanlışta sıra baştan gösterilir. Zindanda 3, surlarda 5 meşale.
+- ✅ Dövüş yok. Gizlilik ve bulmaca önde, parkur az ve kolay.
+- ✅ Koşma, zıplama, eğilme ve **tek atılma hakkı**. 💡 Yerde yuvarlanma, havada atılma; hak yere basınca yenilenir.
+
+### Işık
+
+- ✅ Meşaleler **E** ile söndürülür ve yakılır.
+- ✅ Karanlık tamamen kör etmez, sadece görüş mesafesini kısar.
+- 💡 Işıkta bütün ekran, karanlıkta Joscelin'in çevresinde yaklaşık 4 kare görünür. Daha uzağı koyu siluet olur.
+- 💡 Nöbetçi sönen meşaleyi fark ederse gelip yeniden yakar. Bu, onu yerinden çekmek için de kullanılır.
+
+### Gölgeye girme (Bob the Robber gibi)
+
+- ✅ Karakter hareketsiz kalınca arkasında gölge varsa kendiliğinden gölgenin içine geçer.
+- 💡 Yaklaşık yarım saniye durmak yeter. İçindeyken nöbetçi önünden geçse de görmez. Hareket edince çıkılır.
+- 💡 Nöbetçi kovalarken görüyorsa gölgeye girilemez, önce gözden kaybolmak gerekir.
+- ✅ Bazı eşyaların içine girilebilir. 💡 Fıçı, saman arabası, dolap: E ile girilir ve çıkılır.
+
+### Ses ve zeminler
+
+✅ Farklı zeminler farklı ses çıkarır. Ses, nöbetçiye ulaşırsa nöbetçi sesin geldiği yere bakmaya gelir.
+
+💡 Sesin ulaştığı mesafe (kare):
+
+| Zemin | Koşarken | Eğilirken | Nerede |
+|---|---|---|---|
+| Toprak, saman | 2 | 0 | Ahır, avlu kenarı |
+| Taş | 4 | 1 | Her yer |
+| Gıcırdayan ahşap | 7 | 2 | Merdiven, sur iskelesi |
+| Su birikintisi | 8 | 3 | Zindan |
+| Kırık çömlek | 10 | 5 | Depo, gardiyanın çevresi |
+
+- 💡 Zıplayıp inmek ve yuvarlanmak, koşmaktan 2 kare daha uzağa duyulur.
+- 💡 Ses çıkınca ayaktan büyüyen bir halka görünür. Oyuncu ne kadar uzağa duyulduğunu anlar.
+- 💡 Bilerek ses çıkarmak: Gürültülü zemine basıp saklanarak nöbetçi oraya çekilir.
+- 💡 Vakit kalırsa: Kırık zincir parçası fırlatıp uzakta ses çıkarma.
+
+### Anahtarlar ve bulmacalar
+
+- ✅ Her bölgede 1 bulmaca (ayrıntısı 8. başlıkta)
+- ✅ Anahtar bazen bir yerden, bazen nöbetçiden alınır.
+- ✅ **Uyuyan gardiyan:** 2. anahtar uyuyakalan gardiyandan alınır. Ses ona ulaşırsa uyanır.
 
 ### Kontroller 💡
 
@@ -103,9 +133,9 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 |---|---|
 | Yürüme | A/D veya sol/sağ ok |
 | Zıplama | Space |
-| Atılma (havada) / yuvarlanma (yerde) | J veya X, yön tuşlarıyla |
+| Atılma (havada) / yuvarlanma (yerde), tek hak | J veya X, yön tuşlarıyla |
 | Eğilme | S veya aşağı ok (basılı tut) |
-| Anahtar alma | E |
+| Meşale söndür/yak, saklan, anahtar al, kol çek | E |
 | Duraklatma | Esc |
 
 ## 7. Karakter ve düşmanlar
@@ -118,7 +148,8 @@ Kılavuza göre oyunun hikâyesi kurgudur, bu olaydan esinlenir. Oyunda yıl 112
 
 | Durum | Ne yapar | Sonraki durum |
 |---|---|---|
-| Bekliyor | Yerinde durur, görüş alanı ekranda görünür | Oyuncuyu ışıkta görürse: Fark etti |
+| Bekliyor | Yerinde durur, görüş alanı ekranda görünür | Işıkta görürse: Fark etti. Ses duyarsa: Sese gidiyor |
+| Sese gidiyor (?) | Sesin geldiği yere yürür | Oyuncuyu görürse: Kovalıyor. Görmezse: Arıyor |
 | Fark etti (?) | Yarım saniye bakar, kaçmak için fırsat verir | Hâlâ görüyorsa: Kovalıyor |
 | Kovalıyor (!) | Oyuncudan biraz yavaş koşar, zıplamaz | Oyuncu gölgeye girer veya uzaklaşırsa: Arıyor |
 | Arıyor | Son gördüğü yerde 2 saniye bakınır | Bulamazsa: Yerine dönüyor |
@@ -137,9 +168,9 @@ Uyuyan gardiyan da uyanınca aynı şekilde davranır, yerine dönünce yeniden 
 
 | Bölge | Yeni öğrenilen | Anahtar nasıl alınır | Hedef süre |
 |---|---|---|---|
-| 1. Zindan | Zıplama, atılma, eğilme, meşale söndürme | **Yerden:** Zor bir çıkıntıda. Sonra 3 meşaleli bulmaca çıkış kapısını açar | 1,5 dk |
-| 2. Kale içi | Yerinde duran nöbetçiler, gölgede ve sessiz ilerleme | **Gardiyandan:** Uyurken sessizce | 2 dk |
-| 3. Surlar | Art arda atılma, az gölge | **Bulmacadan:** 5 meşalenin sırasını ezberleyerek | 2 dk |
+| 1. Zindan | Işık ve gölge | **Yerden.** Bulmaca: plakaların yanma sırasını ezberleyip çıkış kapısını açma | 1,5 dk |
+| 2. Kale içi | Ses, zeminler ve eşyaların içine saklanma | **Uyuyan gardiyandan.** Bulmaca: nöbetçiyi sesle yerinden çekip sessiz zeminlerden gardiyana ulaşma | 2 dk |
+| 3. Surlar | Hepsi birlikte | **Bulmacadan:** Meşaleleri doğru düzende yakıp söndürerek anahtar bölmesini açma | 2 dk |
 
 **Akış:** 1. anahtar → bulmaca → zindandan çıkış → uyuyan gardiyandan 2. anahtar → surlar → bulmacayla 3. anahtar → son kapı
 
